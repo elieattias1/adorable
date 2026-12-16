@@ -44,21 +44,6 @@ export async function middleware(request: NextRequest) {
     )
   }
 
-  // ── Site-wide password protection ────────────────────────────────────────────
-  const SITE_PASSWORD = process.env.SITE_PASSWORD
-  const isUnlockRoute = pathname.startsWith('/unlock') || pathname.startsWith('/api/unlock')
-  const isPublicSite  = pathname.startsWith('/s/')
-
-  if (SITE_PASSWORD && !isUnlockRoute && !isPublicSite) {
-    const cookie = request.cookies.get('site_unlocked')
-    if (cookie?.value !== SITE_PASSWORD) {
-      const url = request.nextUrl.clone()
-      url.pathname = '/unlock'
-      url.searchParams.set('redirect', pathname)
-      return NextResponse.redirect(url)
-    }
-  }
-
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
