@@ -98,7 +98,7 @@ This site is being migrated — open the editor to regenerate it.
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${siteName}</title>
   <link rel="icon" type="image/png" href="${(site as any).favicon_url || getFavicon((site as any).type)}" />
-  <script id="babel-script" src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script id="babel-script" src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />

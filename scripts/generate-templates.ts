@@ -244,7 +244,7 @@ function buildHtml(reactCode: string): string {
 
   return `<!DOCTYPE html><html lang="fr"><head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <style>*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}[id]{scroll-margin-top:80px}

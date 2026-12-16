@@ -11,7 +11,7 @@ function ensureBabel(): Promise<void> {
   if (_babelPromise) return _babelPromise
   _babelPromise = new Promise((resolve, reject) => {
     const s = document.createElement('script')
-    s.src = 'https://unpkg.com/@babel/standalone/babel.min.js'
+    s.src = 'https://unpkg.com/@babel/standalone@7/babel.min.js'
     s.onload  = () => { _babelReady = true; resolve() }
     s.onerror = () => reject(new Error('Babel CDN failed to load'))
     document.head.appendChild(s)
