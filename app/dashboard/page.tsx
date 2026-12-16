@@ -34,27 +34,27 @@ function UpgradeChecker({ onUpgraded, onOpenProfile }: { onUpgraded: () => void;
 const PLANS = [
   {
     id: 'free',
-    name: 'Gratuit',
-    price: '0€',
+    name: 'Free',
+    price: '$0',
     period: '',
-    features: ['1 site', '5 générations IA / jour', 'Sous-domaine Adorable'],
+    features: ['1 site', '5 AI generations / day', 'Adorable subdomain'],
   },
   {
     id: 'starter',
     name: 'Starter',
-    price: '49€',
-    period: '/mois',
-    features: ['5 sites', '100 générations IA / jour', 'Domaine personnalisé', 'Commandes & boutique', 'Versions illimitées'],
-    cta: 'Passer à Starter',
+    price: '$49',
+    period: '/mo',
+    features: ['5 sites', '100 AI generations / day', 'Custom domain', 'Online orders & shop', 'Unlimited versions'],
+    cta: 'Upgrade to Starter',
     highlighted: true,
   },
   {
     id: 'pro',
     name: 'Pro',
-    price: '89€',
-    period: '/mois',
-    features: ['Sites illimités', 'IA illimitée', 'Domaine personnalisé', 'Commandes & boutique', 'Support prioritaire'],
-    cta: 'Passer à Pro',
+    price: '$89',
+    period: '/mo',
+    features: ['Unlimited sites', 'Unlimited AI', 'Custom domain', 'Online orders & shop', 'Priority support'],
+    cta: 'Upgrade to Pro',
   },
 ]
 
@@ -86,11 +86,11 @@ function ProfileModal({
   const [savingPassword, setSavingPassword] = useState(false)
 
   const handlePasswordChange = async () => {
-    if (newPassword.length < 6) { onToast('Mot de passe trop court (min 6 caractères)', 'error'); return }
+    if (newPassword.length < 6) { onToast('Password too short (min 6 characters)', 'error'); return }
     setSavingPassword(true)
     const { error } = await supabase.auth.updateUser({ password: newPassword })
     if (error) onToast(error.message, 'error')
-    else { onToast('Mot de passe mis à jour', 'success'); setNewPassword('') }
+    else { onToast('Password updated', 'success'); setNewPassword('') }
     setSavingPassword(false)
   }
 
@@ -110,7 +110,7 @@ function ProfileModal({
       <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="font-bold text-base text-gray-950">Mon profil</h2>
+          <h2 className="font-bold text-base text-gray-950">My profile</h2>
           <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-all">
             <X className="w-4 h-4" />
           </button>
@@ -130,7 +130,7 @@ function ProfileModal({
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1.5">Changer le mot de passe</label>
+                <label className="block text-xs font-medium text-gray-500 mb-1.5">Change password</label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
                     <input
@@ -138,7 +138,7 @@ function ProfileModal({
                       value={newPassword}
                       onChange={e => setNewPassword(e.target.value)}
                       onKeyDown={e => e.key === 'Enter' && handlePasswordChange()}
-                      placeholder="Minimum 6 caractères"
+                      placeholder="Minimum 6 characters"
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-200 focus:border-violet-500 text-sm outline-none text-gray-900 placeholder-gray-400 pr-10 transition-colors"
                     />
                     <button
@@ -155,7 +155,7 @@ function ProfileModal({
                     className="px-4 py-2.5 rounded-xl bg-violet-700 hover:bg-violet-600 disabled:opacity-40 text-white text-sm font-semibold transition-colors flex items-center gap-2 whitespace-nowrap"
                   >
                     {savingPassword && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                    Enregistrer
+                    Save
                   </button>
                 </div>
               </div>
@@ -172,15 +172,15 @@ function ProfileModal({
             {isPro && !isAdmin && (
               <div className="bg-violet-50 border border-violet-200 rounded-xl p-4 mb-4 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs text-gray-500 mb-0.5">Plan actuel</p>
-                  <p className="font-bold text-sm capitalize text-gray-900">{currentPlan} <span className="text-gray-500 font-normal">— actif</span></p>
-                  <p className="text-[11px] text-gray-500 mt-1">Modifie, change ou annule ton abonnement directement via Stripe.</p>
+                  <p className="text-xs text-gray-500 mb-0.5">Current plan</p>
+                  <p className="font-bold text-sm capitalize text-gray-900">{currentPlan} <span className="text-gray-500 font-normal">— active</span></p>
+                  <p className="text-[11px] text-gray-500 mt-1">Update, change or cancel your subscription directly in Stripe.</p>
                 </div>
                 <button
                   onClick={openPortal}
                   className="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-700 transition-all whitespace-nowrap"
                 >
-                  Gérer <ExternalLink className="w-3.5 h-3.5" />
+                  Manage <ExternalLink className="w-3.5 h-3.5" />
                 </button>
               </div>
             )}
@@ -203,12 +203,12 @@ function ProfileModal({
                   >
                     {isCurrent && (
                       <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-700 text-white whitespace-nowrap">
-                        Plan actuel
+                        Current plan
                       </span>
                     )}
                     {!isCurrent && plan.highlighted && currentPlan === 'free' && (
                       <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-600 text-white whitespace-nowrap">
-                        Recommandé
+                        Recommended
                       </span>
                     )}
 
@@ -236,11 +236,11 @@ function ProfileModal({
                           isCurrent ? 'bg-green-900/40 text-green-400 cursor-default' : 'bg-amber-600 hover:bg-amber-500 text-white'
                         }`}
                       >
-                        {isCurrent ? 'Actif' : switchingPlan ? '…' : 'Activer (admin)'}
+                        {isCurrent ? 'Active' : switchingPlan ? '…' : 'Activate (admin)'}
                       </button>
                     ) : isCurrent ? (
                       <div className="w-full py-2 rounded-lg text-xs font-bold text-center text-green-700 bg-green-100">
-                        Plan actuel
+                        Current plan
                       </div>
                     ) : canCheckout ? (
                       <button
@@ -258,7 +258,7 @@ function ProfileModal({
                         onClick={openPortal}
                         className="w-full py-2 rounded-lg text-xs font-bold text-gray-500 hover:text-gray-900 border border-gray-200 hover:border-gray-300 transition-all"
                       >
-                        Changer via Stripe
+                        Change in Stripe
                       </button>
                     ) : null}
                   </div>
@@ -309,10 +309,10 @@ export default function DashboardPage() {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error ?? `HTTP ${res.status}`)
-      setToast({ msg: `Plan changé → ${plan}`, type: 'success' })
+      setToast({ msg: `Plan changed → ${plan}`, type: 'success' })
       setTimeout(() => window.location.reload(), 1000)
     } catch (e: any) {
-      setToast({ msg: `Erreur: ${e.message}`, type: 'error' })
+      setToast({ msg: `Error: ${e.message}`, type: 'error' })
     } finally {
       setSwitchingPlan(false)
     }
@@ -331,7 +331,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-[#fafaf9] text-gray-900 flex flex-col">
       <Suspense fallback={null}>
         <UpgradeChecker
-          onUpgraded={() => setToast({ msg: 'Bienvenue sur Pro ! 🎉 Ton abonnement est actif.', type: 'success' })}
+          onUpgraded={() => setToast({ msg: 'Welcome to Pro! 🎉 Your subscription is active.', type: 'success' })}
           onOpenProfile={() => setShowProfile(true)}
         />
       </Suspense>
@@ -354,7 +354,7 @@ export default function DashboardPage() {
                 : 'bg-gray-100 border-gray-200 text-gray-500'
             }`}>
               {isPro && <Crown className="w-3 h-3" />}
-              {isPro ? 'Pro' : 'Gratuit'}
+              {isPro ? 'Pro' : 'Free'}
             </div>
           )}
           {isAdmin && (
@@ -379,7 +379,7 @@ export default function DashboardPage() {
           <button
             onClick={() => setShowProfile(true)}
             className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-pink-600 flex items-center justify-center text-xs font-bold text-white hover:ring-2 hover:ring-violet-500/60 transition-all"
-            title="Mon profil"
+            title="My profile"
           >
             {initials}
           </button>
@@ -402,11 +402,11 @@ export default function DashboardPage() {
 
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-black">Mes sites</h1>
+            <h1 className="text-2xl font-black">My sites</h1>
             {!loading && (
               <p className="text-sm text-gray-500 mt-0.5">
                 {sites.length === 0
-                  ? 'Aucun site pour l\'instant'
+                  ? 'No sites yet'
                   : `${sites.length} site${sites.length > 1 ? 's' : ''}`}
               </p>
             )}
@@ -436,19 +436,19 @@ export default function DashboardPage() {
             <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-violet-600/20 to-pink-600/20 border border-violet-500/20 flex items-center justify-center mb-6">
               <Zap className="w-9 h-9 text-violet-400" />
             </div>
-            <h2 className="text-2xl font-black mb-2">Bienvenue sur Adorable !</h2>
+            <h2 className="text-2xl font-black mb-2">Welcome to Adorable!</h2>
             <p className="text-gray-500 text-sm mb-2 max-w-sm leading-relaxed">
-              Décris ton projet en quelques mots — Adorable génère un site complet en quelques secondes grâce à l'IA.
+              Describe your project in a few words — Adorable's AI builds a complete website in seconds.
             </p>
-            <p className="text-gray-600 text-xs mb-8">Restaurant, portfolio, boutique, SaaS, blog…</p>
+            <p className="text-gray-600 text-xs mb-8">Restaurant, portfolio, online store, SaaS, blog…</p>
             <button
               onClick={() => setShowNewSite(true)}
               className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white font-bold text-sm transition-all shadow-lg shadow-violet-950/40"
             >
-              <Plus className="w-4 h-4" /> Créer mon premier site
+              <Plus className="w-4 h-4" /> Create my first site
             </button>
             <div className="flex gap-3 mt-10 flex-wrap justify-center">
-              {[['🍽️','Restaurant'],['🎨','Portfolio'],['🛍️','Boutique'],['⚡','SaaS'],['✍️','Blog'],['🏢','Business']].map(([e,l]) => (
+              {[['🍽️','Restaurant'],['🎨','Portfolio'],['🛍️','Online store'],['⚡','SaaS'],['✍️','Blog'],['🏢','Business']].map(([e,l]) => (
                 <button key={l} onClick={() => setShowNewSite(true)}
                   className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs text-gray-500 hover:text-gray-900 hover:border-violet-400 hover:bg-violet-50 transition-all">
                   <span>{e}</span> {l}
@@ -464,7 +464,7 @@ export default function DashboardPage() {
                 site={site}
                 onDelete={async (id) => {
                   await deleteSite(id)
-                  setToast({ msg: 'Site supprimé', type: 'success' })
+                  setToast({ msg: 'Site deleted', type: 'success' })
                 }}
                 onViewSubmissions={id => setSubmissionsSite({ id, name: site.name })}
               />
@@ -476,7 +476,7 @@ export default function DashboardPage() {
               <div className="w-10 h-10 rounded-xl border-2 border-dashed border-current flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Plus className="w-5 h-5" />
               </div>
-              <span className="text-xs font-medium">Nouveau site</span>
+              <span className="text-xs font-medium">New site</span>
             </button>
           </div>
         )}

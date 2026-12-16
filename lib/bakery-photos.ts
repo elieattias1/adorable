@@ -14,9 +14,9 @@
 
 export type BakeryProduct = {
   slug:        string
-  name:        string       // French display name
+  name:        string       // Display name
   category:    'pain' | 'viennoiserie' | 'patisserie' | 'entremet' | 'snack' | 'boisson' | 'service'
-  price:       number       // Default price in EUR (indicative)
+  price:       number       // Default price in USD (indicative)
   emoji:       string
   searchQuery: string       // English Unsplash search terms for AI tool
   photos:      string[]     // Verified Unsplash URLs, w=800&h=800&fit=crop
@@ -37,9 +37,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
 
   {
     slug: 'baguette',
-    name: 'Baguette Tradition',
+    name: 'Classic Baguette',
     category: 'pain',
-    price: 1.20,
+    price: 4.00,
     emoji: '🥖',
     searchQuery: 'french baguette bread',
     photos: [
@@ -51,9 +51,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-levain',
-    name: 'Pain au levain',
+    name: 'Sourdough Loaf',
     category: 'pain',
-    price: 4.50,
+    price: 9.00,
     emoji: '🍞',
     searchQuery: 'sourdough bread artisan',
     photos: [
@@ -65,9 +65,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-complet',
-    name: 'Pain complet bio',
+    name: 'Organic Whole Wheat Loaf',
     category: 'pain',
-    price: 4.80,
+    price: 8.50,
     emoji: '🌾',
     searchQuery: 'whole wheat bread organic',
     photos: [
@@ -78,9 +78,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-cereales',
-    name: 'Pain aux céréales',
+    name: 'Multigrain Loaf',
     category: 'pain',
-    price: 5.20,
+    price: 9.00,
     emoji: '🌿',
     searchQuery: 'multigrain bread seeds',
     photos: [
@@ -91,9 +91,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-seigle',
-    name: 'Pain de seigle',
+    name: 'Rye Loaf',
     category: 'pain',
-    price: 5.50,
+    price: 8.00,
     emoji: '🌑',
     searchQuery: 'rye bread dark',
     photos: [
@@ -104,9 +104,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-noix',
-    name: 'Pain aux noix',
+    name: 'Walnut Loaf',
     category: 'pain',
-    price: 6.00,
+    price: 10.00,
     emoji: '🌰',
     searchQuery: 'walnut bread artisan',
     photos: [
@@ -120,9 +120,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
 
   {
     slug: 'croissant',
-    name: 'Croissant au beurre',
+    name: 'Butter Croissant',
     category: 'viennoiserie',
-    price: 1.40,
+    price: 4.25,
     emoji: '🥐',
     searchQuery: 'butter croissant french bakery',
     photos: [
@@ -134,9 +134,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-au-chocolat',
-    name: 'Pain au chocolat',
+    name: 'Pain au Chocolat',
     category: 'viennoiserie',
-    price: 1.50,
+    price: 4.75,
     emoji: '🍫',
     searchQuery: 'pain au chocolat chocolate croissant pastry',
     photos: [
@@ -148,9 +148,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'brioche',
-    name: 'Brioche maison',
+    name: 'House Brioche',
     category: 'viennoiserie',
-    price: 3.20,
+    price: 10.00,
     emoji: '🧈',
     searchQuery: 'brioche bread french butter',
     photos: [
@@ -161,9 +161,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'chausson-pommes',
-    name: 'Chausson aux pommes',
+    name: 'Apple Turnover',
     category: 'viennoiserie',
-    price: 1.80,
+    price: 5.00,
     emoji: '🍎',
     searchQuery: 'apple turnover pastry',
     photos: [
@@ -174,9 +174,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-raisin',
-    name: 'Pain aux raisins',
+    name: 'Raisin Swirl',
     category: 'viennoiserie',
-    price: 1.60,
+    price: 4.75,
     emoji: '🍇',
     searchQuery: 'pain aux raisins danish pastry swirl',
     photos: [
@@ -187,9 +187,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pain-suisse',
-    name: 'Pain suisse',
+    name: 'Chocolate Custard Pastry',
     category: 'viennoiserie',
-    price: 1.90,
+    price: 5.00,
     emoji: '🍩',
     searchQuery: 'pain suisse custard pastry',
     photos: [
@@ -200,9 +200,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'kouign-amann',
-    name: 'Kouign-amann',
+    name: 'Kouign-Amann',
     category: 'viennoiserie',
-    price: 3.80,
+    price: 5.50,
     emoji: '🥮',
     searchQuery: 'kouign amann breton pastry caramel',
     photos: [
@@ -216,9 +216,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
 
   {
     slug: 'eclair-chocolat',
-    name: 'Éclair au chocolat',
+    name: 'Chocolate Éclair',
     category: 'patisserie',
-    price: 3.50,
+    price: 6.50,
     emoji: '🍫',
     // NOTE: photo-1559181567-c3190ca9959b was showing a cherry tart — replaced
     searchQuery: 'eclair chocolate french pastry',
@@ -231,9 +231,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'eclair-cafe',
-    name: 'Éclair au café',
+    name: 'Coffee Éclair',
     category: 'patisserie',
-    price: 3.50,
+    price: 6.50,
     emoji: '☕',
     searchQuery: 'eclair coffee pastry french',
     photos: [
@@ -244,9 +244,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'tarte-citron',
-    name: 'Tarte au citron meringuée',
+    name: 'Lemon Meringue Tart',
     category: 'patisserie',
-    price: 4.20,
+    price: 7.00,
     emoji: '🍋',
     searchQuery: 'lemon meringue tart french pastry',
     photos: [
@@ -258,9 +258,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'tarte-fraises',
-    name: 'Tarte aux fraises',
+    name: 'Strawberry Tart',
     category: 'patisserie',
-    price: 4.50,
+    price: 7.00,
     emoji: '🍓',
     searchQuery: 'strawberry tart pastry french',
     photos: [
@@ -271,9 +271,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'tarte-framboise',
-    name: 'Tarte aux framboises',
+    name: 'Raspberry Tart',
     category: 'patisserie',
-    price: 4.50,
+    price: 7.00,
     emoji: '🫐',
     searchQuery: 'raspberry tart pastry french',
     photos: [
@@ -284,9 +284,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'macaron',
-    name: 'Macaron (x3)',
+    name: 'Macarons (box of 3)',
     category: 'patisserie',
-    price: 4.50,
+    price: 7.50,
     emoji: '🟣',
     searchQuery: 'french macarons colorful pastry',
     photos: [
@@ -298,9 +298,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'mille-feuille',
-    name: 'Mille-feuille',
+    name: 'Mille-Feuille',
     category: 'patisserie',
-    price: 4.80,
+    price: 7.50,
     emoji: '🍰',
     searchQuery: 'mille feuille napoleon pastry',
     photos: [
@@ -313,7 +313,7 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
     slug: 'paris-brest',
     name: 'Paris-Brest',
     category: 'patisserie',
-    price: 4.80,
+    price: 8.00,
     emoji: '⭕',
     searchQuery: 'paris brest pastry praline',
     photos: [
@@ -326,7 +326,7 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
     slug: 'religieuse',
     name: 'Religieuse',
     category: 'patisserie',
-    price: 3.80,
+    price: 6.00,
     emoji: '⚫',
     searchQuery: 'religieuse pastry chocolate cream puff',
     photos: [
@@ -337,9 +337,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'financier',
-    name: 'Financier amande',
+    name: 'Almond Financier',
     category: 'patisserie',
-    price: 2.20,
+    price: 3.75,
     emoji: '🟡',
     searchQuery: 'financier almond french petit four',
     photos: [
@@ -350,9 +350,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'cannele',
-    name: 'Cannelé bordelais',
+    name: 'Canelé',
     category: 'patisserie',
-    price: 1.80,
+    price: 3.50,
     emoji: '🍯',
     searchQuery: 'canele bordeaux french pastry caramel',
     photos: [
@@ -363,9 +363,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'galette-roi',
-    name: 'Galette des rois',
+    name: 'King Cake',
     category: 'patisserie',
-    price: 18.00,
+    price: 32.00,
     emoji: '👑',
     searchQuery: 'galette des rois king cake french',
     photos: [
@@ -379,9 +379,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
 
   {
     slug: 'opera',
-    name: 'Opéra',
+    name: 'Opera Cake',
     category: 'entremet',
-    price: 5.50,
+    price: 8.50,
     emoji: '🎂',
     searchQuery: 'opera cake french patisserie chocolate coffee layers',
     photos: [
@@ -392,9 +392,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'entremet-chocolat',
-    name: 'Entremet chocolat',
+    name: 'Chocolate Mousse Cake',
     category: 'entremet',
-    price: 5.80,
+    price: 8.50,
     emoji: '🍫',
     searchQuery: 'chocolate entremet mousse cake patisserie',
     photos: [
@@ -405,9 +405,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'fraisier',
-    name: 'Fraisier',
+    name: 'Strawberry Cream Cake',
     category: 'entremet',
-    price: 5.50,
+    price: 8.50,
     emoji: '🍓',
     searchQuery: 'fraisier french strawberry cream cake',
     photos: [
@@ -418,9 +418,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'buche-noel',
-    name: 'Bûche de Noël',
+    name: 'Yule Log Cake',
     category: 'entremet',
-    price: 32.00,
+    price: 55.00,
     emoji: '🪵',
     searchQuery: 'buche de noel yule log cake christmas',
     photos: [
@@ -434,9 +434,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
 
   {
     slug: 'sandwich-jambon',
-    name: 'Sandwich jambon-beurre',
+    name: 'Ham & Butter Baguette Sandwich',
     category: 'snack',
-    price: 4.50,
+    price: 11.00,
     emoji: '🥪',
     searchQuery: 'french sandwich baguette ham butter',
     photos: [
@@ -447,9 +447,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'quiche-lorraine',
-    name: 'Quiche lorraine',
+    name: 'Quiche Lorraine',
     category: 'snack',
-    price: 4.80,
+    price: 8.50,
     emoji: '🥧',
     searchQuery: 'quiche lorraine french savory tart',
     photos: [
@@ -460,9 +460,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'croissant-jambon',
-    name: 'Croissant jambon-fromage',
+    name: 'Ham & Cheese Croissant',
     category: 'snack',
-    price: 5.20,
+    price: 7.50,
     emoji: '🧀',
     searchQuery: 'croissant ham cheese savory baked',
     photos: [
@@ -473,9 +473,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'pizza-part',
-    name: 'Part de pizza',
+    name: 'Pizza Slice',
     category: 'snack',
-    price: 3.50,
+    price: 5.00,
     emoji: '🍕',
     searchQuery: 'pizza slice artisan bakery',
     photos: [
@@ -486,9 +486,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'fougasse',
-    name: 'Fougasse olives',
+    name: 'Olive Fougasse',
     category: 'snack',
-    price: 4.20,
+    price: 7.00,
     emoji: '🫒',
     searchQuery: 'fougasse olive bread provencal',
     photos: [
@@ -502,9 +502,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
 
   {
     slug: 'cafe',
-    name: 'Café expresso',
+    name: 'Espresso',
     category: 'boisson',
-    price: 1.80,
+    price: 3.50,
     emoji: '☕',
     searchQuery: 'espresso coffee cup french cafe',
     photos: [
@@ -515,9 +515,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'cafe-lait',
-    name: 'Café au lait',
+    name: 'Café au Lait',
     category: 'boisson',
-    price: 2.50,
+    price: 4.75,
     emoji: '🥛',
     searchQuery: 'cafe au lait latte french breakfast',
     photos: [
@@ -528,9 +528,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'jus-orange',
-    name: 'Jus d\'orange frais',
+    name: 'Fresh Orange Juice',
     category: 'boisson',
-    price: 3.50,
+    price: 5.50,
     emoji: '🍊',
     searchQuery: 'fresh orange juice glass',
     photos: [
@@ -541,9 +541,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'chocolat-chaud',
-    name: 'Chocolat chaud',
+    name: 'Hot Chocolate',
     category: 'boisson',
-    price: 3.00,
+    price: 4.50,
     emoji: '🍫',
     searchQuery: 'hot chocolate mug warm drink',
     photos: [
@@ -557,9 +557,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
 
   {
     slug: 'commande-gateau',
-    name: 'Gâteaux sur commande',
+    name: 'Custom Cakes',
     category: 'service',
-    price: 45.00,
+    price: 75.00,
     emoji: '🎂',
     searchQuery: 'custom cake artisan wedding celebration',
     photos: [
@@ -570,9 +570,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'plateau-petits-fours',
-    name: 'Plateau petits fours (12p)',
+    name: 'Petit Four Platter (12 pcs)',
     category: 'service',
-    price: 22.00,
+    price: 40.00,
     emoji: '🍭',
     searchQuery: 'petit four assortment french pastry platter',
     photos: [
@@ -583,9 +583,9 @@ export const BAKERY_PRODUCTS: BakeryProduct[] = [
   },
   {
     slug: 'corbeille-pain',
-    name: 'Corbeille de pains (événement)',
+    name: 'Bread Basket (events)',
     category: 'service',
-    price: 15.00,
+    price: 30.00,
     emoji: '🧺',
     searchQuery: 'bread basket assortment bakery',
     photos: [
@@ -622,28 +622,28 @@ export function buildProductLibraryContext(): string {
   }
 
   const categoryLabels: Record<string, string> = {
-    pain: 'PAINS',
-    viennoiserie: 'VIENNOISERIES',
-    patisserie: 'PÂTISSERIES',
-    entremet: 'ENTREMETS / GÂTEAUX',
-    snack: 'SNACKS / SALÉ',
-    boisson: 'BOISSONS',
-    service: 'SERVICES / COMMANDES',
+    pain: 'BREADS',
+    viennoiserie: 'PASTRIES',
+    patisserie: 'DESSERTS',
+    entremet: 'CAKES',
+    snack: 'SAVORY',
+    boisson: 'DRINKS',
+    service: 'SERVICES / SPECIAL ORDERS',
   }
 
   const lines: string[] = [
-    'CATALOGUE BOULANGERIE — produits et photos :',
-    '⚠️  Pour chaque produit, utilise EXACTEMENT la photo indiquée — ne jamais substituer',
-    '    (ex: "Éclair au chocolat" → photo d\'éclair, pas une tarte aux cerises)',
+    'BAKERY CATALOG — products and photos:',
+    '⚠️  For each product, use EXACTLY the photo listed — never substitute',
+    '    (e.g. "Chocolate Éclair" → an éclair photo, not a cherry tart)',
     '',
   ]
 
   for (const [cat, products] of Object.entries(byCategory)) {
-    lines.push(`${categoryLabels[cat] ?? cat.toUpperCase()} :`)
+    lines.push(`${categoryLabels[cat] ?? cat.toUpperCase()}:`)
     for (const p of products) {
-      lines.push(`• ${p.name} — ${p.price.toFixed(2).replace('.', ',')}€`)
-      lines.push(`  Photo principale : ${p.photos[0]}`)
-      if (p.photos[1]) lines.push(`  Photo alternative : ${p.photos[1]}`)
+      lines.push(`• ${p.name} — $${p.price.toFixed(2)}`)
+      lines.push(`  Main photo: ${p.photos[0]}`)
+      if (p.photos[1]) lines.push(`  Alternate photo: ${p.photos[1]}`)
     }
     lines.push('')
   }

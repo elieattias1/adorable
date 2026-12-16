@@ -16,8 +16,8 @@ export default function ResetPasswordPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (password.length < 6) { setError('Minimum 6 caractères'); return }
-    if (password !== password2) { setError('Les mots de passe ne correspondent pas'); return }
+    if (password.length < 6) { setError('Minimum 6 characters'); return }
+    if (password !== password2) { setError('Passwords do not match'); return }
     setLoading(true)
     setError('')
     const { error } = await supabase.auth.updateUser({ password })
@@ -37,13 +37,13 @@ export default function ResetPasswordPage() {
         </div>
 
         <div className="bg-gray-900 border border-white/10 rounded-2xl p-8">
-          <h1 className="text-lg font-bold text-white mb-1">Nouveau mot de passe</h1>
-          <p className="text-sm text-gray-500 mb-6">Choisis un nouveau mot de passe pour ton compte.</p>
+          <h1 className="text-lg font-bold text-white mb-1">New password</h1>
+          <p className="text-sm text-gray-500 mb-6">Choose a new password for your account.</p>
 
           {done ? (
             <div className="text-center py-4">
-              <div className="text-green-400 font-semibold mb-1">✓ Mot de passe mis à jour</div>
-              <p className="text-sm text-gray-500">Redirection…</p>
+              <div className="text-green-400 font-semibold mb-1">✓ Password updated</div>
+              <p className="text-sm text-gray-500">Redirecting…</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-3">
@@ -51,7 +51,7 @@ export default function ResetPasswordPage() {
                 type="password"
                 value={password}
                 onChange={e => { setPassword(e.target.value); setError('') }}
-                placeholder="Nouveau mot de passe"
+                placeholder="New password"
                 autoFocus
                 className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-violet-500/60 text-white placeholder-gray-600 text-sm outline-none transition-all"
               />
@@ -59,7 +59,7 @@ export default function ResetPasswordPage() {
                 type="password"
                 value={password2}
                 onChange={e => { setPassword2(e.target.value); setError('') }}
-                placeholder="Confirmer le mot de passe"
+                placeholder="Confirm password"
                 className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-violet-500/60 text-white placeholder-gray-600 text-sm outline-none transition-all"
               />
               {error && <p className="text-xs text-red-400">{error}</p>}
@@ -68,7 +68,7 @@ export default function ResetPasswordPage() {
                 disabled={loading || !password || !password2}
                 className="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 disabled:opacity-50 text-white font-semibold text-sm transition-all"
               >
-                {loading ? 'Mise à jour…' : 'Mettre à jour'}
+                {loading ? 'Updating…' : 'Update'}
               </button>
             </form>
           )}

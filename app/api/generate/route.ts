@@ -116,9 +116,9 @@ async function runSequentialGeneration(opts: {
 
   // ── Phase 1: Manifest ──────────────────────────────────────────────────────
   console.log(`${tag} 📋 manifest phase`)
-  safeSend({ chunk: `Analyse de ta demande pour **${siteName}**…\n` })
+  safeSend({ chunk: `Analyzing your request for **${siteName}**…\n` })
 
-  const userContent = `Business : ${siteName}\nType : ${siteType}\nDemande : ${message}`
+  const userContent = `Business: ${siteName}\nType: ${siteType}\nRequest: ${message}`
 
   const manifestRes = await anthropic.messages.create({
     model:       HAIKU,
@@ -141,7 +141,7 @@ async function runSequentialGeneration(opts: {
     .filter(s => s.id !== 'nav' && s.id !== 'footer')
     .map((s, i) => `${'①②③④⑤⑥⑦⑧'[i] ?? `${i + 1}.`} ${s.spec.split('.')[0]}`)
     .join('\n')
-  safeSend({ chunk: `\nVoici ce que je construis pour **${manifest.businessName}** :\n\n${plan}\n\nGénération en cours ⚡\n` })
+  safeSend({ chunk: `\nHere's what I'm building for **${manifest.businessName}**:\n\n${plan}\n\nGenerating now ⚡\n` })
 
   // ── Phase 2: Sequential sections ──────────────────────────────────────────
   const completed: Array<{ component: string; code: string }> = []
@@ -171,7 +171,7 @@ async function runSequentialGeneration(opts: {
           system:      sectionPrompt,
           tools:       [SECTION_TOOL],
           tool_choice: { type: 'tool', name: 'write_section' },
-          messages:    [{ role: 'user', content: `Écris le composant ${section.component} maintenant.` }],
+          messages:    [{ role: 'user', content: `Write the ${section.component} component now.` }],
         })
 
         let sectionPartialJson = ''
@@ -266,7 +266,7 @@ export async function POST(req: NextRequest) {
         // ── Auth ──────────────────────────────────────────────────────────
         const supabase = await createServerSupabaseClient()
         const { data: { user }, error: authError } = await supabase.auth.getUser()
-        if (authError || !user) { safeSend({ error: 'Non autorisé' }); safeClose(); return }
+        if (authError || !user) { safeSend({ error: 'Unauthorized' }); safeClose(); return }
 
         // ── Validate ──────────────────────────────────────────────────────
         const body = await req.json()
@@ -277,7 +277,7 @@ export async function POST(req: NextRequest) {
         // ── Rate limit ────────────────────────────────────────────────────
         const { allowed, limit } = await checkRateLimit(user.id)
         if (!allowed) {
-          safeSend({ error: `Limite journalière atteinte (${limit} générations/jour). Passe à Pro pour des générations illimitées.`, upgrade: true })
+          safeSend({ error: `Daily limit reached (${limit} generations/day). Upgrade to Pro for unlimited generations.`, upgrade: true })
           safeClose(); return
         }
 
@@ -285,7 +285,7 @@ export async function POST(req: NextRequest) {
         const { data: site } = await supabaseAdmin
           .from('sites').select('id, html, user_id, type, name')
           .eq('id', siteId).eq('user_id', user.id).single()
-        if (!site) { safeSend({ error: 'Site introuvable' }); safeClose(); return }
+        if (!site) { safeSend({ error: 'Site not found' }); safeClose(); return }
 
         const tag = `[agent:${siteId.slice(0, 8)}]`
         const isInitial = !site.html
@@ -293,7 +293,7 @@ export async function POST(req: NextRequest) {
         console.log(`${tag} ▶ START  initial=${isInitial}  msg="${message.slice(0, 80)}"`)
 
         let finalCode: string | null = null
-        let finalNote = 'Site mis à jour.'
+        let finalNote = 'Site updated.'
         let askQuestion: string | null = null
         let fullText = ''   // accumulates all streamed text for message save
 
@@ -313,8 +313,8 @@ export async function POST(req: NextRequest) {
           })
 
           if (finalCode) {
-            finalNote = `Site ${site.name} généré`
-            safeSendTracked({ chunk: `\n\n✓ Site prêt ! Voici quelques améliorations possibles :\n• Ajouter une galerie photo\n• Intégrer un formulaire de contact\n• Personnaliser les couleurs et textes` })
+            finalNote = `${site.name} site generated`
+            safeSendTracked({ chunk: `\n\n✓ Your site is ready! A few things I can do next:\n• Add a photo gallery\n• Add a contact form\n• Customize the colors and copy` })
           }
 
         // ── EDIT: existing agent loop ─────────────────────────────────────
@@ -332,14 +332,14 @@ export async function POST(req: NextRequest) {
               userContent.push({ type: 'image', source: { type: 'base64', media_type: img.mimeType, data: img.base64 } })
             }
             userContent.push({ type: 'text', text: [
-              message ? `Instruction : ${message}` : '',
-              `URLs publiques : ${allImages.map(img => img.url).join(', ')}`,
-              `Utilise ${allImages.length > 1 ? 'ces images' : 'cette image'} dans le site si pertinent.`,
+              message ? `Instruction: ${message}` : '',
+              `Public URLs: ${allImages.map(img => img.url).join(', ')}`,
+              `Use ${allImages.length > 1 ? 'these images' : 'this image'} in the site where relevant.`,
             ].filter(Boolean).join('\n') })
           } else {
             const detectedUrl = extractUrl(message)
             const urlContext  = detectedUrl ? await scrapeUrl(detectedUrl) : null
-            const text = urlContext ? `${message}\n\n---\n[Contenu extrait]\n${urlContext}` : message
+            const text = urlContext ? `${message}\n\n---\n[Extracted content]\n${urlContext}` : message
             userContent.push({ type: 'text', text })
           }
 
@@ -395,8 +395,8 @@ export async function POST(req: NextRequest) {
               agentMessages.push({
                 role: 'user',
                 content: partialTools.length > 0
-                  ? partialTools.map(t => ({ type: 'tool_result' as const, tool_use_id: t.id, content: 'Interrompu — réécris en version plus courte.', is_error: true }))
-                  : 'Limite de tokens. Continue avec write_code en version compacte (max 800 lignes).',
+                  ? partialTools.map(t => ({ type: 'tool_result' as const, tool_use_id: t.id, content: 'Interrupted — rewrite a shorter version.', is_error: true }))
+                  : 'Token limit reached. Continue with a compact write_code version (max 800 lines).',
               })
               continue
             }
@@ -420,9 +420,9 @@ export async function POST(req: NextRequest) {
 
                 if (tb.name === 'ask_user') {
                   askQuestion = result.askQuestion || null
-                  toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: 'Question posée.' })
+                  toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: 'Question asked.' })
                 } else if (result.error) {
-                  toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: `Erreur : ${result.error}`, is_error: true })
+                  toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: `Error: ${result.error}`, is_error: true })
                 } else if (result.info) {
                   // Informational result (e.g. search_unsplash) — no code change, pass data back to agent
                   toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: result.info })
@@ -433,17 +433,17 @@ export async function POST(req: NextRequest) {
                     console.warn(`${tag}  ⚠️  ${tb.name} syntax error: ${syntaxErr}`)
                     toolResults.push({
                       type: 'tool_result', tool_use_id: tb.id, is_error: true,
-                      content: `Erreur de syntaxe TSX — le code a été rejeté par le parser :\n${syntaxErr}\n\nCauses fréquentes : apostrophes non échappées dans des strings single-quotées (utilise des backticks \`...\`), virgules manquantes, JSX mal fermé. Corrige et rappelle le tool.`,
+                      content: `TSX syntax error — the code was rejected by the parser:\n${syntaxErr}\n\nCommon causes: unescaped apostrophes inside single-quoted strings (use backticks \`...\`), missing commas, unclosed JSX. Fix it and call the tool again.`,
                     })
                   } else {
                     currentCode = result.code
                     finalCode   = result.code
                     if (result.note) finalNote = result.note
                     safeSend({ code_update: result.code })
-                    toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: 'Succès.' })
+                    toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: 'Success.' })
                   }
                 } else {
-                  toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: 'Succès.' })
+                  toolResults.push({ type: 'tool_result', tool_use_id: tb.id, content: 'Success.' })
                 }
               }
 
@@ -468,7 +468,7 @@ export async function POST(req: NextRequest) {
             .single()
           if (siteErr) {
             console.error(`${tag} ❌ site save error:`, siteErr)
-            safeSend({ saveError: `Erreur lors de la sauvegarde : ${siteErr.message}` })
+            safeSend({ saveError: `Error while saving: ${siteErr.message}` })
           } else {
             console.log(`${tag} 💾 saved  codeLen=${finalCode.length}  id=${savedSite?.id}`)
           }
@@ -518,8 +518,8 @@ export async function POST(req: NextRequest) {
 
       } catch (err) {
         console.error('[generate] error:', err)
-        const msg = err instanceof z.ZodError ? 'Entrée invalide'
-          : err instanceof Error ? err.message : 'Erreur serveur'
+        const msg = err instanceof z.ZodError ? 'Invalid input'
+          : err instanceof Error ? err.message : 'Server error'
         safeSend({ error: msg })
         safeClose()
       }
@@ -547,11 +547,11 @@ export async function PUT(req: NextRequest) {
     if (!site) return NextResponse.json({ error: 'Site not found' }, { status: 404 })
 
     const { generateInitialSite } = await import('@/lib/anthropic')
-    const desc     = templateSchema ? `Template fourni: ${templateSchema.slice(0, 500)}` : description
+    const desc     = templateSchema ? `Provided template: ${templateSchema.slice(0, 500)}` : description
     const siteCode = await generateInitialSite({ name, type, description: desc, siteId })
 
     await Promise.all([
-      supabaseAdmin.from('versions').insert({ site_id: siteId, user_id: user.id, html: siteCode, note: 'Version initiale' }),
+      supabaseAdmin.from('versions').insert({ site_id: siteId, user_id: user.id, html: siteCode, note: 'Initial version' }),
       supabaseAdmin.from('sites').update({ html: sanitizeCode(siteCode) }).eq('id', siteId),
       // note: siteCode itself is not mutated here — versions insert uses the same value
     ])

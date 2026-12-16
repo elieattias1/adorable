@@ -24,22 +24,22 @@ interface ScrapedTemplate {
 // label → list of `industry` DB values that match this filter
 
 const BUSINESS_FILTERS: { label: string; emoji: string; industries: string[] }[] = [
-  { label: 'Tous',         emoji: '',   industries: [] },
-  { label: 'Boulangerie',  emoji: '🥐', industries: ['Boulangerie'] },
+  { label: 'All',          emoji: '',   industries: [] },
+  { label: 'Bakery',       emoji: '🥐', industries: ['Boulangerie'] },
   { label: 'Café',         emoji: '☕', industries: ['Café', 'Coffee'] },
   { label: 'Restaurant',   emoji: '🍽️', industries: ['Restaurant', 'Food & Beverage', 'Food & Grocery', 'Food'] },
-  { label: 'Pâtisserie',   emoji: '🎂', industries: ['Pâtisserie', 'Patisserie'] },
-  { label: 'Coiffeur',     emoji: '✂️', industries: ['Salon', 'Beauty & Wellness', 'Wellness', 'Hair'] },
-  { label: 'Beauté',       emoji: '💅', industries: ['Beauty', 'Beauty & Wellness', 'Wellness', 'Spa'] },
+  { label: 'Pastry',       emoji: '🎂', industries: ['Pâtisserie', 'Patisserie'] },
+  { label: 'Hair salon',   emoji: '✂️', industries: ['Salon', 'Beauty & Wellness', 'Wellness', 'Hair'] },
+  { label: 'Beauty',       emoji: '💅', industries: ['Beauty', 'Beauty & Wellness', 'Wellness', 'Spa'] },
   { label: 'Shop',         emoji: '🛍️', industries: ['E-commerce', 'Shop', 'Retail'] },
   { label: 'SaaS',         emoji: '💻', industries: ['SaaS', 'Technology', 'Tech'] },
-  { label: 'Agence',       emoji: '🏢', industries: ['Agency', 'Agency / Portfolio', 'Design & Creative'] },
-  { label: 'Immo',         emoji: '🏠', industries: ['Real Estate', 'Immobilier'] },
-  { label: 'Santé',        emoji: '🏥', industries: ['Health & Wellness', 'Healthcare', 'Medical'] },
-  { label: 'Éducation',    emoji: '🎓', industries: ['Education'] },
+  { label: 'Agency',       emoji: '🏢', industries: ['Agency', 'Agency / Portfolio', 'Design & Creative'] },
+  { label: 'Real estate',  emoji: '🏠', industries: ['Real Estate', 'Immobilier'] },
+  { label: 'Health',       emoji: '🏥', industries: ['Health & Wellness', 'Healthcare', 'Medical'] },
+  { label: 'Education',    emoji: '🎓', industries: ['Education'] },
   { label: 'Finance',      emoji: '💰', industries: ['Finance', 'Fintech'] },
-  { label: 'Voyage',       emoji: '✈️', industries: ['Travel', 'Hotel', 'Tourism'] },
-  { label: 'ONG',          emoji: '🤝', industries: ['Non-profit', 'NGO', 'Association'] },
+  { label: 'Travel',       emoji: '✈️', industries: ['Travel', 'Hotel', 'Tourism'] },
+  { label: 'Nonprofit',    emoji: '🤝', industries: ['Non-profit', 'NGO', 'Association'] },
 ]
 
 // ─── Modal ────────────────────────────────────────────────────────────────────
@@ -60,7 +60,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
   const [selectedSlug,  setSelectedSlug] = useState<string | null>(null)  // null = scratch
   const [templates,     setTemplates]    = useState<ScrapedTemplate[]>([])
   const [tplLoading,    setTplLoading]   = useState(false)
-  const [activeIndustry,setActiveIndustry] = useState<string>('Tous')
+  const [activeIndustry,setActiveIndustry] = useState<string>('All')
 
   // Fetch templates from Supabase when modal opens
   useEffect(() => {
@@ -94,7 +94,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
   })
 
   const reset = () => {
-    setName(''); setError(null); setSelectedSlug(null); setActiveIndustry('Tous')
+    setName(''); setError(null); setSelectedSlug(null); setActiveIndustry('All')
   }
 
   const handleClose = () => { reset(); onClose() }
@@ -124,7 +124,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
         onClose()
         onPlanLimit()
       } else {
-        setError(err.message || 'Une erreur est survenue')
+        setError(err.message || 'Something went wrong')
       }
     } finally {
       setLoading(false)
@@ -141,7 +141,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
 
           {/* Header */}
           <div className="flex items-center justify-between px-6 pt-6 pb-4 flex-shrink-0">
-            <Dialog.Title className="text-lg font-bold text-gray-950">Nouveau site</Dialog.Title>
+            <Dialog.Title className="text-lg font-bold text-gray-950">New site</Dialog.Title>
             <Dialog.Close asChild>
               <button className="p-1.5 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors">
                 <X className="w-4 h-4" />
@@ -155,14 +155,14 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
 
             {/* Name */}
             <div>
-              <label className="text-xs text-gray-500 mb-1.5 block font-medium">Nom du site *</label>
+              <label className="text-xs text-gray-500 mb-1.5 block font-medium">Site name *</label>
               <input
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
                 required
                 maxLength={80}
-                placeholder="Ma Boulangerie Dupont"
+                placeholder="Sunrise Bakery"
                 className="w-full bg-white border border-gray-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/10 rounded-xl px-4 py-3 text-gray-900 outline-none transition-colors text-sm"
                 autoFocus
               />
@@ -189,13 +189,13 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
             <div>
               <div className="flex items-center justify-between mb-3">
                 <label className="text-xs text-gray-500 font-medium">
-                  Choisis un style de référence
-                  <span className="text-gray-400 ml-1">— optionnel</span>
+                  Pick a reference style
+                  <span className="text-gray-400 ml-1">— optional</span>
                 </label>
                 {selectedSlug && (
                   <button type="button" onClick={() => setSelectedSlug(null)}
                     className="text-[11px] text-gray-400 hover:text-gray-700 transition-colors">
-                    Effacer la sélection
+                    Clear selection
                   </button>
                 )}
               </div>
@@ -204,7 +204,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
               <div className="grid grid-cols-3 gap-2.5">
 
                 {/* From scratch card */}
-                {activeIndustry === 'Tous' && (
+                {activeIndustry === 'All' && (
                   <button
                     type="button"
                     onClick={() => setSelectedSlug(null)}
@@ -220,8 +220,8 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
                       </div>
                     )}
                     <Sparkles className="w-6 h-6 text-violet-400" />
-                    <span className="text-xs font-semibold text-gray-900">Depuis zéro</span>
-                    <span className="text-[10px] text-gray-400">L'IA décide du style</span>
+                    <span className="text-xs font-semibold text-gray-900">From scratch</span>
+                    <span className="text-[10px] text-gray-400">AI picks the style</span>
                   </button>
                 )}
 
@@ -278,7 +278,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
               {/* Selection label */}
               {selectedTpl && (
                 <p className="mt-2 text-[11px] text-violet-600">
-                  Référence : <span className="font-medium">{selectedTpl.name}</span>
+                  Reference: <span className="font-medium">{selectedTpl.name}</span>
                   <span className="text-gray-400 ml-1">— {selectedTpl.url}</span>
                 </p>
               )}
@@ -298,7 +298,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
               onClick={handleClose}
               className="flex-1 py-3 rounded-xl border border-gray-200 text-gray-500 hover:text-gray-900 hover:border-gray-300 text-sm font-medium transition-colors"
             >
-              Annuler
+              Cancel
             </button>
             <button
               type="submit"
@@ -310,7 +310,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
               ) : (
                 <>
                   <Zap className="w-4 h-4" />
-                  Créer et générer
+                  Create & generate
                 </>
               )}
             </button>
@@ -355,9 +355,9 @@ export function PaywallModal({ open, onClose, onUpgrade }: PaywallModalProps) {
             <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-pink-600 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-violet-950/50">
               <Crown className="w-6 h-6 text-white" />
             </div>
-            <Dialog.Title className="text-xl font-black mb-2 text-gray-950">Passe à la vitesse supérieure</Dialog.Title>
+            <Dialog.Title className="text-xl font-black mb-2 text-gray-950">Take it to the next level</Dialog.Title>
             <p className="text-gray-500 text-sm leading-relaxed">
-              Tu as atteint la limite du plan gratuit. Choisis le plan qui te convient.
+              You've reached the limit of the free plan. Choose the plan that fits you.
             </p>
           </div>
 
@@ -368,12 +368,12 @@ export function PaywallModal({ open, onClose, onUpgrade }: PaywallModalProps) {
             <div className="flex flex-col rounded-2xl border border-gray-200 bg-gray-50 p-5">
               <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Starter</p>
               <div className="flex items-end gap-1 mb-1">
-                <span className="text-3xl font-black">6€</span>
-                <span className="text-gray-500 text-xs mb-1">/mois</span>
+                <span className="text-3xl font-black">$49</span>
+                <span className="text-gray-500 text-xs mb-1">/mo</span>
               </div>
-              <p className="text-[11px] text-gray-400 mb-4">Sans engagement</p>
+              <p className="text-[11px] text-gray-400 mb-4">Cancel anytime</p>
               <ul className="flex-1 space-y-2 mb-5">
-                {['5 sites', '100 générations / jour', 'Versions illimitées', 'Hébergement Adorable'].map(f => (
+                {['5 sites', '100 generations / day', 'Unlimited versions', 'Adorable hosting'].map(f => (
                   <li key={f} className="flex items-center gap-2 text-xs text-gray-500">
                     <Check className="w-3 h-3 text-gray-400 flex-shrink-0" />{f}
                   </li>
@@ -385,8 +385,8 @@ export function PaywallModal({ open, onClose, onUpgrade }: PaywallModalProps) {
                 className="w-full py-2.5 rounded-xl border border-gray-200 hover:border-gray-300 text-gray-700 hover:text-gray-900 bg-white text-xs font-bold transition-all disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {loading === 'starter'
-                  ? <><div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Redirection…</>
-                  : 'Passer à Starter'
+                  ? <><div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Redirecting…</>
+                  : 'Upgrade to Starter'
                 }
               </button>
             </div>
@@ -394,16 +394,16 @@ export function PaywallModal({ open, onClose, onUpgrade }: PaywallModalProps) {
             {/* Pro */}
             <div className="relative flex flex-col rounded-2xl border border-violet-500/60 bg-violet-950/40 p-5">
               <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 text-[10px] font-black text-white bg-gradient-to-r from-violet-600 to-pink-600 px-3 py-0.5 rounded-full uppercase tracking-widest whitespace-nowrap">
-                Recommandé
+                Recommended
               </div>
               <p className="text-xs font-bold text-violet-400 uppercase tracking-widest mb-3">Pro</p>
               <div className="flex items-end gap-1 mb-1">
-                <span className="text-3xl font-black">19€</span>
-                <span className="text-gray-500 text-xs mb-1">/mois</span>
+                <span className="text-3xl font-black">$89</span>
+                <span className="text-gray-500 text-xs mb-1">/mo</span>
               </div>
-              <p className="text-[11px] text-green-400 mb-4">7 jours gratuits · sans CB</p>
+              <p className="text-[11px] text-green-400 mb-4">7 days free · no credit card</p>
               <ul className="flex-1 space-y-2 mb-5">
-                {['Sites illimités', 'IA illimitée', 'Domaine personnalisé', 'Support prioritaire'].map(f => (
+                {['Unlimited sites', 'Unlimited AI', 'Custom domain', 'Priority support'].map(f => (
                   <li key={f} className="flex items-center gap-2 text-xs text-violet-900">
                     <Check className="w-3 h-3 text-violet-500 flex-shrink-0" />{f}
                   </li>
@@ -415,15 +415,15 @@ export function PaywallModal({ open, onClose, onUpgrade }: PaywallModalProps) {
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white text-xs font-bold transition-all disabled:opacity-60 flex items-center justify-center gap-2 shadow-lg shadow-violet-950/40"
               >
                 {loading === 'pro'
-                  ? <><div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Redirection…</>
-                  : <><Zap className="w-3.5 h-3.5" /> Essai gratuit 7 jours</>
+                  ? <><div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Redirecting…</>
+                  : <><Zap className="w-3.5 h-3.5" /> Start 7-day free trial</>
                 }
               </button>
             </div>
           </div>
 
           <button onClick={onClose} className="w-full pb-5 text-xs text-gray-400 hover:text-gray-700 transition-colors">
-            Rester sur le plan gratuit
+            Stay on the free plan
           </button>
         </Dialog.Content>
       </Dialog.Portal>

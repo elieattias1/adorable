@@ -182,15 +182,15 @@ export function buildTemplateContext(templates: ScrapedTemplate[]): string {
   })
 
   const codeBlocks = withCode.map(t =>
-    `### Référence : ${t.name} (${t.industry})\n\`\`\`tsx\n${(t.react_code ?? '').slice(0, 6000)}\n\`\`\``
+    `### Reference: ${t.name} (${t.industry})\n\`\`\`tsx\n${(t.react_code ?? '').slice(0, 6000)}\n\`\`\``
   )
 
   const metaSection = lines.length > 0
-    ? `\nRéférences visuelles réelles observées dans cette industrie :\n${lines.join('\n')}\n→ Inspire-toi de leurs patterns de mise en page et typographies, pas de leurs contenus.\n`
+    ? `\nReal visual references observed in this industry:\n${lines.join('\n')}\n→ Draw on their layout patterns and typography, not their content.\n`
     : ''
 
   const codeSection = codeBlocks.length > 0
-    ? `\n━━ SITES DE RÉFÉRENCE — CODE REACT RÉEL (style anonymisé) ━━\nInspire-toi STRICTEMENT de ces patterns de layout, composants et style Tailwind. Adapte le contenu pour le nouveau business.\n\n${codeBlocks.join('\n\n')}\n`
+    ? `\n━━ REFERENCE SITES — REAL REACT CODE (anonymized style) ━━\nFollow these layout patterns, components and Tailwind styling STRICTLY. Adapt the content to the new business, and write all copy in English (even if the reference code is in another language).\n\n${codeBlocks.join('\n\n')}\n`
     : ''
 
   return metaSection + codeSection

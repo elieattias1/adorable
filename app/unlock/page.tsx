@@ -62,15 +62,15 @@ function UnlockForm() {
             </div>
           </div>
 
-          <h1 className="text-center text-lg font-bold text-white mb-1">Accès privé</h1>
-          <p className="text-center text-sm text-gray-500 mb-6">Entrez le mot de passe pour continuer</p>
+          <h1 className="text-center text-lg font-bold text-white mb-1">Private access</h1>
+          <p className="text-center text-sm text-gray-500 mb-6">Enter the password to continue</p>
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <input
               type="password"
               value={password}
               onChange={e => { setPassword(e.target.value); setError(false) }}
-              placeholder="Mot de passe"
+              placeholder="Password"
               autoFocus
               className={`w-full px-4 py-3 rounded-xl bg-white/5 border text-white placeholder-gray-600 text-sm outline-none transition-all ${
                 error
@@ -79,14 +79,14 @@ function UnlockForm() {
               }`}
             />
             {error && (
-              <p className="text-xs text-red-400 text-center">Mot de passe incorrect</p>
+              <p className="text-xs text-red-400 text-center">Incorrect password</p>
             )}
             <button
               type="submit"
               disabled={loading || !password}
               className="w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 disabled:opacity-50 text-white font-semibold text-sm transition-all"
             >
-              {loading ? 'Vérification…' : 'Entrer'}
+              {loading ? 'Checking…' : 'Enter'}
             </button>
           </form>
         </div>

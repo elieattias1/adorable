@@ -35,7 +35,7 @@ export default function PreviewPage() {
       }}>
         <div style={{ textAlign: 'center' }}>
           <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: '2px solid #7c3aed', borderTopColor: 'transparent', animation: 'spin 0.8s linear infinite', margin: '0 auto 1rem' }} />
-          <p style={{ margin: 0 }}>Prêt à afficher…</p>
+          <p style={{ margin: 0 }}>Ready to display…</p>
           <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
         </div>
       </div>

@@ -53,14 +53,14 @@ export async function scrapeUrl(url: string): Promise<string | null> {
     const primaryColor = colorMatch?.[1]?.trim() || ''
 
     const parts = [
-      `URL de référence : ${url}`,
-      title       && `Titre : ${title}`,
-      ogTitle     && ogTitle !== title && `OG Titre : ${ogTitle}`,
-      desc        && `Description : ${desc}`,
-      ogDesc      && ogDesc !== desc && `OG Description : ${ogDesc}`,
-      primaryColor && `Couleur principale détectée : ${primaryColor}`,
-      headings.length > 0 && `Titres de la page :\n${headings.map(h => `- ${h}`).join('\n')}`,
-      bodyText    && `Contenu textuel :\n${bodyText}`,
+      `Reference URL: ${url}`,
+      title       && `Title: ${title}`,
+      ogTitle     && ogTitle !== title && `OG title: ${ogTitle}`,
+      desc        && `Description: ${desc}`,
+      ogDesc      && ogDesc !== desc && `OG description: ${ogDesc}`,
+      primaryColor && `Detected primary color: ${primaryColor}`,
+      headings.length > 0 && `Page headings:\n${headings.map(h => `- ${h}`).join('\n')}`,
+      bodyText    && `Text content:\n${bodyText}`,
     ].filter(Boolean)
 
     return parts.join('\n\n')
@@ -114,13 +114,13 @@ function cleanHTML(raw: string): string {
 }
 
 function friendlyError(msg: string): string {
-  if (msg.includes('ERR_NAME_NOT_RESOLVED'))  return 'Impossible de résoudre le domaine — vérifiez l\'URL'
-  if (msg.includes('ERR_CONNECTION_REFUSED')) return 'Connexion refusée — le site est peut-être hors ligne'
-  if (msg.includes('ERR_TOO_MANY_REDIRECTS')) return 'Trop de redirections — le site boucle sur lui-même'
-  if (msg.includes('403') || msg.includes('Forbidden')) return 'Accès refusé (403) — le site bloque les bots'
-  if (msg.includes('Timeout') || msg.includes('timeout')) return 'Délai dépassé (30s) — le site est trop lent ou bloque les bots'
+  if (msg.includes('ERR_NAME_NOT_RESOLVED'))  return 'Could not resolve the domain — check the URL'
+  if (msg.includes('ERR_CONNECTION_REFUSED')) return 'Connection refused — the site may be offline'
+  if (msg.includes('ERR_TOO_MANY_REDIRECTS')) return 'Too many redirects — the site is looping'
+  if (msg.includes('403') || msg.includes('Forbidden')) return 'Access denied (403) — the site blocks bots'
+  if (msg.includes('Timeout') || msg.includes('timeout')) return 'Timed out (30s) — the site is too slow or blocks bots'
   if (msg.includes('Executable') || msg.includes('MODULE_NOT_FOUND') || msg.includes('browserType.launch')) {
-    return 'Playwright non disponible dans cet environnement — scraping impossible en production'
+    return 'Playwright is not available in this environment — scraping is not possible in production'
   }
   return msg.slice(0, 200)
 }
@@ -245,41 +245,41 @@ export function formatScrapeForAgent(r: ScrapeSuccess, url: string): string {
   const lines: string[] = []
 
   lines.push(`═══ SITE SCRAPED: ${url} ═══`)
-  lines.push(`Titre : ${r.title}`)
-  if (r.metaDescription) lines.push(`Description : ${r.metaDescription}`)
+  lines.push(`Title: ${r.title}`)
+  if (r.metaDescription) lines.push(`Description: ${r.metaDescription}`)
   lines.push('')
 
-  lines.push('THÈME VISUEL :')
-  lines.push(`• Fond sombre : ${r.hasDarkBg ? 'oui' : 'non'}`)
-  lines.push(`• Couleurs de fond dominantes : ${r.backgroundColors.slice(0, 5).join(', ')}`)
-  lines.push(`• Couleurs de texte : ${r.textColors.slice(0, 3).join(', ')}`)
-  lines.push(`• Polices : ${r.fonts.join(', ')}`)
-  if (r.hasVideo) lines.push('• Contient une vidéo hero')
+  lines.push('VISUAL THEME:')
+  lines.push(`• Dark background: ${r.hasDarkBg ? 'yes' : 'no'}`)
+  lines.push(`• Dominant background colors: ${r.backgroundColors.slice(0, 5).join(', ')}`)
+  lines.push(`• Text colors: ${r.textColors.slice(0, 3).join(', ')}`)
+  lines.push(`• Fonts: ${r.fonts.join(', ')}`)
+  if (r.hasVideo) lines.push('• Has a hero video')
   lines.push('')
 
   if (r.navLinks.length > 0) {
-    lines.push(`NAVIGATION : ${r.navLinks.join(' | ')}`)
+    lines.push(`NAVIGATION: ${r.navLinks.join(' | ')}`)
     lines.push('')
   }
 
   if (r.headings.length > 0) {
-    lines.push('TITRES ET SOUS-TITRES :')
+    lines.push('HEADINGS AND SUBHEADINGS:')
     r.headings.forEach(h => lines.push(`  ${h.tag}: "${h.text}"`))
     lines.push('')
   }
 
   if (r.ctaTexts.length > 0) {
-    lines.push(`BOUTONS CTA : ${r.ctaTexts.join(' | ')}`)
+    lines.push(`CTA BUTTONS: ${r.ctaTexts.join(' | ')}`)
     lines.push('')
   }
 
   if (r.bodyTexts.length > 0) {
-    lines.push('CONTENU TEXTUEL (extraits) :')
+    lines.push('TEXT CONTENT (excerpts):')
     r.bodyTexts.slice(0, 10).forEach(t => lines.push(`  • ${t}`))
     lines.push('')
   }
 
-  lines.push('STRUCTURE HTML (extrait nettoyé) :')
+  lines.push('HTML STRUCTURE (cleaned excerpt):')
   lines.push(r.htmlSnippet)
 
   return lines.join('\n')

@@ -8,7 +8,7 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 // ─── Plan config ──────────────────────────────────────────────────────────────
 export const PLANS = {
   free: {
-    name: 'Gratuit',
+    name: 'Free',
     price: 0,
     maxSites: 1,
     maxVersionsPerSite: 3,
@@ -163,7 +163,7 @@ export async function createShopCheckoutSession({
     payment_method_types: ['card'],
     line_items: lineItems.map(item => ({
       price_data: {
-        currency: 'eur',
+        currency: (process.env.SHOP_CURRENCY ?? 'usd').toLowerCase(),
         product_data: {
           name: item.name,
           ...(item.images?.length ? { images: item.images.slice(0, 1) } : {}),

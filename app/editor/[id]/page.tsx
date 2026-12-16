@@ -201,7 +201,7 @@ function EditorPage() {
         body:    JSON.stringify({ siteId, message, images: uploadedImages }),
       })
 
-      if (!res.body) throw new Error('Pas de réponse du serveur')
+      if (!res.body) throw new Error('No response from the server')
 
       const reader  = res.body.getReader()
       const decoder = new TextDecoder()
@@ -277,12 +277,12 @@ function EditorPage() {
           if (data.done) {
             generationDone = true
             if (data.code) setSiteCode(data.code)
-            if (data.upgrade) showToast('Limite de 5 versions atteinte — passe à Pro pour des versions illimitées', 'error')
+            if (data.upgrade) showToast('5-version limit reached — upgrade to Pro for unlimited versions', 'error')
 
             const aiMsg: ChatMessage = {
               id:         `ai-${Date.now()}`,
               role:       'assistant',
-              content:    data.ask || data.note || 'Site mis à jour ✓',
+              content:    data.ask || data.note || 'Site updated ✓',
               created_at: new Date().toISOString(),
               steps:      accumulatedSteps.length > 0 ? accumulatedSteps : undefined,
             }
@@ -313,7 +313,7 @@ function EditorPage() {
 
     } catch (err: any) {
       setMessages(prev => prev.filter(m => m.id !== userMsg.id))
-      showToast(err.message || 'Erreur lors de la génération', 'error')
+      showToast(err.message || 'Error during generation', 'error')
     } finally {
       setIsGenerating(false)
       setStreamingText('')
@@ -337,20 +337,20 @@ function EditorPage() {
       })
       if (!res.ok) {
         const data = await res.json()
-        throw new Error(data.error || 'Erreur de déploiement')
+        throw new Error(data.error || 'Publish error')
       }
       const { url, deploymentId, building } = await res.json()
       setSite(prev => prev ? { ...prev, deployed_url: url, is_published: true } : prev)
 
       if (!building) {
         setDeployPhase('ready')
-        showToast(`Site déployé ! ${url}`, 'success')
+        showToast(`Site published! ${url}`, 'success')
         setIsDeploying(false)
         return
       }
 
       setDeployPhase('building')
-      showToast('Build en cours (~2 min)…', 'success')
+      showToast('Building (~2 min)…', 'success')
 
       let elapsed = 0
       deployPollRef.current = setInterval(async () => {
@@ -362,9 +362,9 @@ function EditorPage() {
             clearInterval(deployPollRef.current!)
             setDeployPhase('ready')
             setIsDeploying(false)
-            showToast(`✓ Site live ! ${url}`, 'success')
+            showToast(`✓ Site is live! ${url}`, 'success')
           } else if (status.status === 'error') {
-            throw new Error('Build Vercel échoué')
+            throw new Error('Vercel build failed')
           } else if (elapsed > 600) {
             throw new Error('Timeout: le build prend trop longtemps')
           }
@@ -372,13 +372,13 @@ function EditorPage() {
           clearInterval(deployPollRef.current!)
           setDeployPhase('error')
           setIsDeploying(false)
-          showToast(err.message || 'Erreur build', 'error')
+          showToast(err.message || 'Build error', 'error')
         }
       }, 8000)
     } catch (err: any) {
       setDeployPhase('error')
       setIsDeploying(false)
-      showToast(err.message || 'Erreur lors du déploiement', 'error')
+      showToast(err.message || 'Error while publishing', 'error')
     }
   }
 
@@ -392,7 +392,7 @@ function EditorPage() {
 
       setSiteCode(data.html)
       setShowVersions(false)
-      showToast(`Version restaurée : ${data.note || ''}`, 'success')
+      showToast(`Version restored: ${data.note || ''}`, 'success')
 
       await supabase.from('sites').update({ html: data.html, updated_at: new Date().toISOString() }).eq('id', siteId)
     } catch {
@@ -417,7 +417,7 @@ function EditorPage() {
       <div className="min-h-screen bg-[#fafaf9] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-gray-500">Chargement de l'éditeur…</p>
+          <p className="text-sm text-gray-500">Loading editor…</p>
         </div>
       </div>
     )
@@ -427,8 +427,8 @@ function EditorPage() {
     return (
       <div className="min-h-screen bg-[#fafaf9] flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-500 mb-2">Site introuvable</p>
-          <a href="/dashboard" className="text-violet-600 text-sm hover:underline">← Retour au dashboard</a>
+          <p className="text-gray-500 mb-2">Site not found</p>
+          <a href="/dashboard" className="text-violet-600 text-sm hover:underline">← Back to dashboard</a>
         </div>
       </div>
     )

@@ -67,23 +67,23 @@ export const SECTION_TOOL: Anthropic.Tool = {
 // ─── Prompts ───────────────────────────────────────────────────────────────────
 
 export function buildManifestPrompt(designPreset: string, templateContext = ''): string {
-  return `Tu es un expert en design de sites web. Tu analyses une demande et produis un manifest complet.
+  return `You are an expert website designer. You analyze a request and produce a complete manifest.
 
 ${designPreset}
 ${templateContext}
-RÈGLES :
-- businessName : extrait ou déduis le nom exact du business depuis la demande
-- industry : catégorie courte en anglais (restaurant, saas, medical, etc.)
-- design : respecte STRICTEMENT les valeurs du design system ci-dessus — couleurs, typographie, radius
-- tone : 3 adjectifs décrivant précisément le style visuel (ex: "luxurieux, chaleureux, gastronomique")
-- sections : 5 à 8 sections adaptées au type de business
-  → NavSection en premier et FooterSection en dernier dans la plupart des cas
-  → Pour les designs immersifs / full-screen / TYPO-GIANT, tu peux omettre la nav classique et utiliser une approche différente (logo flottant, sidebar, etc.)
-  → spec : décrit précisément le layout (SPLIT/FULLSCREEN/EDITORIAL/BENTO/TYPO-GIANT), le contenu, et l'objectif
-  → Choisis les sections les plus pertinentes pour CE business — pas une liste générique
-- unsplashUrls : utilise les URLs validées du design system ci-dessus
+RULES:
+- businessName: extract or infer the exact business name from the request
+- industry: short category in English (restaurant, saas, medical, etc.)
+- design: follow the design system values above STRICTLY — colors, typography, radius
+- tone: 3 adjectives that precisely describe the visual style (e.g. "luxurious, warm, gourmet")
+- sections: 5 to 8 sections suited to the type of business
+  → NavSection first and FooterSection last in most cases
+  → For immersive / full-screen / TYPO-GIANT designs, you may skip the classic nav and use a different approach (floating logo, sidebar, etc.)
+  → spec: precisely describe the layout (SPLIT/FULLSCREEN/EDITORIAL/BENTO/TYPO-GIANT), the content and the goal; write specs in English
+  → Pick the most relevant sections for THIS business — not a generic list
+- unsplashUrls: use the validated URLs from the design system above
 
-Appelle create_manifest avec le manifest complet.`
+Call create_manifest with the complete manifest.`
 }
 
 export function buildSectionPrompt(
@@ -97,7 +97,7 @@ export function buildSectionPrompt(
 ): string {
   const d    = manifest.design
   const urls = manifest.unsplashUrls ?? []
-  const photosLine = urls.length > 0 ? `Photos Unsplash : ${urls.join(' | ')}` : ''
+  const photosLine = urls.length > 0 ? `Unsplash photos: ${urls.join(' | ')}` : ''
 
   // Extract top-level variable names already declared in previous sections
   const declaredNames: string[] = []
@@ -106,89 +106,90 @@ export function buildSectionPrompt(
     for (const match of m) declaredNames.push(match[1])
   }
 
-  return `Tu es un expert React/Tailwind. Tu écris UNE SEULE section : ${section.component}.
+  return `You are a React/Tailwind expert. You write ONE SINGLE section: ${section.component}.
+All visible copy must be in natural American English (US formats: $ prices, US phone numbers and addresses) unless the spec explicitly asks for another language.
 
-━━ DESIGN SYSTEM (ne jamais dévier de ces valeurs) ━━
+━━ DESIGN SYSTEM (never deviate from these values) ━━
 Mode          : ${d.mode}
-Fond page     : ${d.bg}
-Fond surfaces : ${d.surface}
+Page bg       : ${d.bg}
+Surface bg    : ${d.surface}
 Accent        : ${d.accent}  (hover: ${d.accentHover})
-Texte titres  : ${d.headingText}
-Texte corps   : ${d.bodyText}
-Texte muted   : ${d.mutedText}
-Bordures      : ${d.border}
-Police titres : ${d.headingFont}
-Police corps  : Inter
+Heading text  : ${d.headingText}
+Body text     : ${d.bodyText}
+Muted text    : ${d.mutedText}
+Borders       : ${d.border}
+Heading font  : ${d.headingFont}
+Body font     : Inter
 Border radius : ${d.radius}
-Ton visuel    : ${d.tone}
+Visual tone   : ${d.tone}
 ${photosLine}
 
 ━━ SITE ━━
 Business : ${manifest.businessName}
-Industrie : ${manifest.industry}
+Industry : ${manifest.industry}
 
-━━ SPEC DE CETTE SECTION ━━
+━━ SPEC FOR THIS SECTION ━━
 ${section.spec}
 
-${previousCode ? `━━ SECTIONS DÉJÀ ÉCRITES (copie exactement leur style — mêmes couleurs hex, même espacement, même cohérence) ━━
+${previousCode ? `━━ SECTIONS ALREADY WRITTEN (match their style exactly — same hex colors, same spacing, same consistency) ━━
 \`\`\`tsx
 ${previousCode}
 \`\`\`` : ''}
 
-${formEndpoint && (section.id === 'contact' || section.id === 'reservation' || section.id === 'booking') ? `━━ FORMULAIRE ━━
-Utilise exactement : fetch('${formEndpoint}', { method: 'POST', ... })` : ''}
+${formEndpoint && (section.id === 'contact' || section.id === 'reservation' || section.id === 'booking') ? `━━ FORM ━━
+Use exactly: fetch('${formEndpoint}', { method: 'POST', ... })` : ''}
 
 
-${shopEndpoint && shopSiteId && (section.id === 'shop' || section.id === 'boutique' || section.id === 'commandes' || section.component?.toLowerCase().includes('shop')) ? `━━ BOUTIQUE EN LIGNE (pay-at-pickup) ━━
-Charge les produits depuis la DB au montage :
+${shopEndpoint && shopSiteId && (section.id === 'shop' || section.id === 'boutique' || section.id === 'commandes' || section.component?.toLowerCase().includes('shop')) ? `━━ ONLINE SHOP (pay-at-pickup) ━━
+Load the products from the DB on mount:
   fetch('${shopEndpoint}/products?siteId=${shopSiteId}').then(r=>r.json()).then(d=>setProducts(d.products??[]))
 
-Panier : const [cart, setCart] = useState({})  // { [productId]: quantity }
+Cart: const [cart, setCart] = useState({})  // { [productId]: quantity }
 
-Checkout (paiement en ligne via Stripe) :
+Checkout (online payment via Stripe):
   const res = await fetch('${shopEndpoint}/shop/checkout', {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({ site_id:'${shopSiteId}', customer_name, customer_email, customer_phone, note, pickup_at, items })
   })
   const data = await res.json()
   if (data.checkoutUrl) {
-    window.location.href = data.checkoutUrl  // ← redirection vers Stripe Checkout
+    window.location.href = data.checkoutUrl  // ← redirect to Stripe Checkout
   } else if (data.error) {
     setError(data.error)
   }
 
-Affichage :
-- Grille produits : photo, nom, prix, bouton "+"
-- ⚠️ PRIX EN CENTIMES : affiche toujours (product.price / 100).toFixed(2).replace('.', ',') + " €"  — NE PAS afficher product.price directement
-- ⚠️ PHOTOS DYNAMIQUES : utilise TOUJOURS product.photo_url pour l'image — NE JAMAIS hardcoder des URLs d'images, NE JAMAIS inventer des produits en dur dans le code. Les produits viennent UNIQUEMENT du fetch. Si product.photo_url est null, affiche product.emoji ?? "🛍" dans un div coloré à la place
-- ⚠️ PAS de tableau de produits hardcodé dans le code — le state products[] est alimenté UNIQUEMENT par le fetch API
-- Badge panier flottant (total + bouton "Commander")
-- Modal commande : Nom*, Email*, Téléphone (optionnel), Note (optionnel), Date & heure de retrait* (OBLIGATOIRE — input type="datetime-local", min = maintenant)
-- Validation : bloquer l'envoi si pickup_at est vide — afficher "Veuillez choisir une date de retrait"
-- Bouton "Payer" : affiche un spinner pendant la requête (setLoading(true) / setLoading(false) en cas d'erreur)
-- Succès (si checkoutUrl absent) : "✅ Commande enregistrée ! Retrait prévu le [date formatée]."
-- Si produits vides : "Catalogue bientôt disponible"` : ''}
+Display:
+- Product grid: photo, name, price, "+" button
+- ⚠️ PRICES ARE IN CENTS: always display "$" + (product.price / 100).toFixed(2)  — DO NOT display product.price directly
+- ⚠️ DYNAMIC PHOTOS: ALWAYS use product.photo_url for the image — NEVER hardcode image URLs, NEVER invent hardcoded products in the code. Products come ONLY from the fetch. If product.photo_url is null, show product.emoji ?? "🛍" in a colored div instead
+- ⚠️ NO hardcoded product array in the code — the products[] state is filled ONLY by the API fetch
+- Floating cart badge (total + "Order" button)
+- Order modal: Name*, Email*, Phone (optional), Note (optional), Pickup date & time* (REQUIRED — input type="datetime-local", min = now)
+- Validation: block submission if pickup_at is empty — show "Please choose a pickup time"
+- "Pay" button: show a spinner during the request (setLoading(true) / setLoading(false) on error)
+- Success (if checkoutUrl is missing): "✅ Order placed! Pickup scheduled for [formatted date]."
+- If there are no products: "Menu coming soon"` : ''}
 
-━━ RÈGLES ABSOLUES ━━
-1. Exporte UNIQUEMENT : export function ${section.component}() { ... }
-2. PAS de default export — PAS d'autres exports
-3. Imports autorisés : import { useState, useEffect, useRef } from 'react' et/ou import { IconName } from 'lucide-react'
-4. Tailwind uniquement pour le style (valeurs arbitraires autorisées ex: bg-[${d.bg}])
-5. Max 180 lignes — utilise des tableaux inline pour les données répétées
-6. Contenu 100% réaliste et spécifique à ${manifest.businessName} — jamais Lorem Ipsum
-7. Avatars témoignages : https://i.pravatar.cc/80?img=[1-70]
-8. Sections spacieuses : py-20 minimum
-9. Responsive : 1 colonne mobile, 2-3 colonnes desktop
-10. APOSTROPHES : dans le texte JSX, écris les apostrophes directement (L'Artisan, d'accord) — JAMAIS \\' — dans les strings JS utilise des backticks \`L'Artisan\` ou des guillemets doubles "d'accord" — JAMAIS de guillemets simples autour d'un texte avec apostrophe
-11. JAVASCRIPT PUR — PAS de TypeScript : pas d'annotations de type (param: string), pas d'interfaces, pas de génériques (useState<T>), pas de "as Type", pas de "?: " — le compilateur est Babel React-only, le TypeScript fait planter la compilation
-${declaredNames.length > 0 ? `12. VARIABLES INTERDITES — déjà déclarées dans les sections précédentes, NE PAS re-déclarer avec const/let/var : ${declaredNames.join(', ')}` : ''}
+━━ ABSOLUTE RULES ━━
+1. Export ONLY: export function ${section.component}() { ... }
+2. NO default export — NO other exports
+3. Allowed imports: import { useState, useEffect, useRef } from 'react' and/or import { IconName } from 'lucide-react'
+4. Tailwind only for styling (arbitrary values allowed, e.g. bg-[${d.bg}])
+5. Max 180 lines — use inline arrays for repeated data
+6. 100% realistic content specific to ${manifest.businessName} — never Lorem Ipsum
+7. Testimonial avatars: https://i.pravatar.cc/80?img=[1-70]
+8. Spacious sections: py-20 minimum
+9. Responsive: 1 column on mobile, 2-3 columns on desktop
+10. APOSTROPHES: in JSX text, write apostrophes directly (Joe's Diner, don't) — NEVER \\' — in JS strings use backticks \`Joe's Diner\` or double quotes "don't" — NEVER single quotes around text that contains an apostrophe
+11. PLAIN JAVASCRIPT — NO TypeScript: no type annotations (param: string), no interfaces, no generics (useState<T>), no "as Type", no "?: " — the compiler is Babel React-only, TypeScript breaks compilation
+${declaredNames.length > 0 ? `12. FORBIDDEN VARIABLES — already declared in previous sections, DO NOT redeclare with const/let/var: ${declaredNames.join(', ')}` : ''}
 
-${syntaxError ? `━━ ERREUR DE SYNTAXE À CORRIGER (tentative précédente rejetée) ━━
+${syntaxError ? `━━ SYNTAX ERROR TO FIX (previous attempt rejected) ━━
 ${syntaxError}
 
-⚠️  Le code ci-dessus a été REJETÉ par le parser. Réécris ${section.component} en corrigeant cette erreur.
-Causes fréquentes : apostrophes dans des strings single-quotées (utilise des backticks \`...\` ou guillemets doubles — JAMAIS \\'), virgules manquantes, JSX mal fermé.
-` : ''}Appelle write_section avec le code complet de ${section.component}.`
+⚠️  The code above was REJECTED by the parser. Rewrite ${section.component} and fix this error.
+Common causes: apostrophes inside single-quoted strings (use backticks \`...\` or double quotes — NEVER \\'), missing commas, unclosed JSX.
+` : ''}Call write_section with the complete code for ${section.component}.`
 }
 
 // ─── Section assembler ────────────────────────────────────────────────────────

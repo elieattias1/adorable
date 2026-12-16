@@ -27,8 +27,8 @@ interface Site {
 interface Submission { id: string; form_name: string; data: Record<string, string> | null; name: string | null; email: string | null; message: string | null; read: boolean | null; read_at: string | null; created_at: string }
 interface DashData { site: Site; versionCount: number; submissionCount: number; orderCount: number; customerCount: number; ordersTotalCents: number }
 
-const fmt     = (d: string) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-const fmtTime = (d: string) => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+const fmt     = (d: string) => new Date(d).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
+const fmtTime = (d: string) => new Date(d).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
 
 function StatCard({ icon: Icon, label, value, sub, color = 'violet' }: { icon: any; label: string; value: string | number; sub?: string; color?: string }) {
@@ -48,17 +48,17 @@ function StatCard({ icon: Icon, label, value, sub, color = 'violet' }: { icon: a
 // ─── Sidebar sections config ───────────────────────────────────────────────────
 
 const SECTIONS = [
-  { id: 'overview',      label: 'Vue d\'ensemble', icon: LayoutDashboard },
+  { id: 'overview',      label: 'Overview',        icon: LayoutDashboard },
   { id: 'seo',           label: 'SEO',             icon: Search },
-  { id: 'forms',         label: 'Formulaires',     icon: Mail },
-  { id: 'horaires',      label: 'Horaires',        icon: Clock },
-  { id: 'produits',      label: 'Produits',        icon: ShoppingBag },
-  { id: 'commandes',     label: 'Commandes',       icon: ShoppingBag },
-  { id: 'crm',           label: 'Clients',         icon: Users },
-  { id: 'history',       label: 'Historique',      icon: History },
-  { id: 'analytics',     label: 'Analytiques',     icon: BarChart2 },
-  { id: 'integrations',  label: 'Intégrations',    icon: Puzzle },
-  { id: 'settings',      label: 'Paramètres',      icon: Settings },
+  { id: 'forms',         label: 'Forms',           icon: Mail },
+  { id: 'horaires',      label: 'Hours',           icon: Clock },
+  { id: 'produits',      label: 'Products',        icon: ShoppingBag },
+  { id: 'commandes',     label: 'Orders',          icon: ShoppingBag },
+  { id: 'crm',           label: 'Customers',       icon: Users },
+  { id: 'history',       label: 'History',         icon: History },
+  { id: 'analytics',     label: 'Analytics',       icon: BarChart2 },
+  { id: 'integrations',  label: 'Integrations',    icon: Puzzle },
+  { id: 'settings',      label: 'Settings',        icon: Settings },
 ]
 
 
@@ -67,15 +67,15 @@ const SECTIONS = [
 function OverviewSection({ data, submissions }: { data: DashData; submissions: Submission[] }) {
   const { site, versionCount, submissionCount, orderCount, customerCount, ordersTotalCents } = data
   const unread = submissions.filter(s => !s.read_at).length
-  const fmtEur = (cents: number) => (cents / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'
+  const fmtEur = (cents: number) => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
   return (
     <div className="space-y-6">
       {/* Status */}
       <div className={`flex items-center gap-3 p-4 rounded-xl border text-sm ${site.is_published ? 'bg-green-50 border-green-200' : 'bg-white border-gray-200'}`}>
         {site.is_published
-          ? <><CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" /><div><div className="font-semibold text-green-300">En ligne</div><a href={site.deployed_url!} target="_blank" rel="noopener noreferrer" className="text-xs text-green-700 hover:text-green-500 transition-colors">{site.deployed_url?.replace('https://', '')}</a></div></>
-          : <><Circle className="w-4 h-4 text-gray-600 flex-shrink-0" /><div className="font-semibold text-gray-400">Non publié — cliquez sur "Déployer" pour mettre en ligne</div></>
+          ? <><CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" /><div><div className="font-semibold text-green-300">Live</div><a href={site.deployed_url!} target="_blank" rel="noopener noreferrer" className="text-xs text-green-700 hover:text-green-500 transition-colors">{site.deployed_url?.replace('https://', '')}</a></div></>
+          : <><Circle className="w-4 h-4 text-gray-600 flex-shrink-0" /><div className="font-semibold text-gray-400">Not published — click "Publish" to go live</div></>
 
         }
       </div>
@@ -95,7 +95,7 @@ function OverviewSection({ data, submissions }: { data: DashData; submissions: S
           <div className="relative overflow-hidden" style={{ height: '380px', background: '#0f0f13' }}>
             <iframe
               src={`/s/${site.id}?preview=1`}
-              title="Aperçu du site"
+              title="Site preview"
               style={{ width: 'calc(100% / 0.41)', height: 'calc(380px / 0.41)', transform: 'scale(0.41)', transformOrigin: 'top left', border: 'none', pointerEvents: 'none', position: 'absolute', top: 0, left: 0 }}
             />
           </div>
@@ -104,23 +104,23 @@ function OverviewSection({ data, submissions }: { data: DashData; submissions: S
         {/* Stats */}
         <div className="xl:col-span-2 flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3">
-            <StatCard icon={Eye}           label="Visites"   value={site.view_count}   sub="Total cumulé"                              color="violet" />
-            <StatCard icon={MessageSquare} label="Contacts"  value={submissionCount}   sub={`${unread} non lu${unread !== 1 ? 's' : ''}`} color="blue" />
-            <StatCard icon={Users}         label="Clients"   value={customerCount}     sub={`${orderCount} commande${orderCount !== 1 ? 's' : ''}`} color="green" />
-            <StatCard icon={ShoppingBag}   label="CA total"  value={fmtEur(ordersTotalCents)} sub="Commandes confirmées"              color="pink" />
+            <StatCard icon={Eye}           label="Visits"    value={site.view_count}   sub="All-time total"                              color="violet" />
+            <StatCard icon={MessageSquare} label="Contacts"  value={submissionCount}   sub={`${unread} unread`} color="blue" />
+            <StatCard icon={Users}         label="Customers" value={customerCount}     sub={`${orderCount} order${orderCount !== 1 ? 's' : ''}`} color="green" />
+            <StatCard icon={ShoppingBag}   label="Revenue"   value={fmtEur(ordersTotalCents)} sub="Confirmed orders"              color="pink" />
           </div>
           {/* Recent messages */}
           {submissions.length > 0 && (
             <div className="bg-white border border-gray-200 rounded-xl overflow-hidden flex-1 min-h-0">
               <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
-                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Derniers messages</span>
-                {unread > 0 && <span className="bg-violet-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">{unread} nouveau{unread > 1 ? 'x' : ''}</span>}
+                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Latest messages</span>
+                {unread > 0 && <span className="bg-violet-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">{unread} new</span>}
               </div>
               {submissions.slice(0, 5).map(s => (
                 <div key={s.id} className={`flex items-start gap-2.5 px-4 py-3 border-b border-gray-100 last:border-0 ${!s.read_at ? 'bg-violet-50' : ''}`}>
                   <div className={`w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0 ${s.read_at ? 'bg-gray-700' : 'bg-violet-500'}`} />
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold truncate">{s.data?.name || s.data?.nom || s.data?.Name || s.name || s.data?.email || s.email || 'Anonyme'}</div>
+                    <div className="text-xs font-semibold truncate">{s.data?.name || s.data?.nom || s.data?.Name || s.name || s.data?.email || s.email || 'Anonymous'}</div>
                     <div className="text-[11px] text-gray-500 truncate">{s.data?.message || s.data?.Message || s.data?.contenu || s.message || Object.values(s.data ?? {}).find(Boolean) || ''}</div>
                   </div>
                 </div>
@@ -147,56 +147,56 @@ function SEOSection({ site, onSave }: { site: Site; onSave: (p: object) => Promi
       <div className="space-y-5">
         <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-5">
           <div className="space-y-1.5">
-            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Titre SEO</label>
+            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">SEO title</label>
             <input value={title} onChange={e => setTitle(e.target.value)} maxLength={60}
               className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 transition-colors" />
             <div className="flex justify-between text-[11px] text-gray-600">
-              <span>Recommandé : 50–60 caractères</span>
+              <span>Recommended: 50–60 characters</span>
               <span className={title.length > 54 ? 'text-yellow-500' : ''}>{title.length}/60</span>
             </div>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Méta-description</label>
+            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Meta description</label>
             <textarea value={desc} onChange={e => setDesc(e.target.value)} maxLength={160} rows={4}
               className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 transition-colors resize-none" />
             <div className="flex justify-between text-[11px] text-gray-600">
-              <span>Recommandé : 120–160 caractères</span>
+              <span>Recommended: 120–160 characters</span>
               <span className={desc.length > 145 ? 'text-yellow-500' : ''}>{desc.length}/160</span>
             </div>
           </div>
           <div className="space-y-1.5">
-            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">URL du favicon</label>
+            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Favicon URL</label>
             <input value={favicon} onChange={e => setFavicon(e.target.value)} placeholder="https://..."
               className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 transition-colors" />
           </div>
         </div>
         <button onClick={save} disabled={saving}
           className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white text-sm font-semibold transition-all">
-          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Enregistrer
+          {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Save
         </button>
       </div>
 
       {/* Google preview */}
       <div className="space-y-4">
         <div className="bg-white border border-gray-200 rounded-xl p-6">
-          <p className="text-xs text-gray-500 mb-3 font-medium uppercase tracking-wide">Aperçu Google</p>
+          <p className="text-xs text-gray-500 mb-3 font-medium uppercase tracking-wide">Google preview</p>
           <div className="bg-white rounded-lg p-4 font-sans">
             <div className="text-xs text-gray-400 mb-1 flex items-center gap-1">
               <div className="w-4 h-4 rounded-full bg-gray-200 flex-shrink-0" />
-              <span>Votre site · sitebot.vercel.app</span>
+              <span>Your site · sitebot.vercel.app</span>
             </div>
-            <div className="text-[#1a0dab] text-[18px] font-normal leading-tight mb-0.5 hover:underline cursor-pointer">{title || '(Sans titre)'}</div>
-            <div className="text-gray-600 text-sm leading-snug line-clamp-2">{desc || '(Aucune description renseignée)'}</div>
+            <div className="text-[#1a0dab] text-[18px] font-normal leading-tight mb-0.5 hover:underline cursor-pointer">{title || '(Untitled)'}</div>
+            <div className="text-gray-600 text-sm leading-snug line-clamp-2">{desc || '(No description provided)'}</div>
           </div>
         </div>
         <div className="bg-white border border-gray-200 rounded-xl p-6">
-          <p className="text-xs text-gray-500 mb-3 font-medium uppercase tracking-wide">Aperçu partage social</p>
+          <p className="text-xs text-gray-500 mb-3 font-medium uppercase tracking-wide">Social share preview</p>
           <div className="border border-gray-200 rounded-lg overflow-hidden font-sans bg-white">
-            <div className="h-24 bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-white/50 text-sm">Image OG (1200×630)</div>
+            <div className="h-24 bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-white/50 text-sm">OG image (1200×630)</div>
             <div className="px-3 py-2.5 border-t border-gray-200">
               <div className="text-[11px] text-gray-500 uppercase mb-0.5">SITEBOT.VERCEL.APP</div>
-              <div className="text-sm font-semibold text-gray-900 leading-tight truncate">{title || '(Sans titre)'}</div>
-              <div className="text-xs text-gray-500 truncate">{desc || '(Aucune description)'}</div>
+              <div className="text-sm font-semibold text-gray-900 leading-tight truncate">{title || '(Untitled)'}</div>
+              <div className="text-xs text-gray-500 truncate">{desc || '(No description)'}</div>
             </div>
           </div>
         </div>
@@ -229,13 +229,13 @@ function FormsSection({ siteId, onMarkRead }: { siteId: string; onMarkRead?: (id
     await fetch(`/api/site/${siteId}/submissions`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submissionId: id, read }) })
   }
 
-  if (loading) return <div className="flex items-center gap-2 text-gray-500 py-8"><Loader2 className="w-4 h-4 animate-spin" /> Chargement…</div>
+  if (loading) return <div className="flex items-center gap-2 text-gray-500 py-8"><Loader2 className="w-4 h-4 animate-spin" /> Loading…</div>
 
   if (!submissions.length) return (
     <div className="flex flex-col items-center justify-center py-16 text-center bg-white border border-gray-200 rounded-xl">
       <div className="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center mb-4"><Mail className="w-6 h-6 text-gray-600" /></div>
-      <h3 className="font-semibold mb-1">Aucun message pour l'instant</h3>
-      <p className="text-sm text-gray-500 max-w-xs">Les soumissions de votre formulaire de contact apparaîtront ici.</p>
+      <h3 className="font-semibold mb-1">No messages yet</h3>
+      <p className="text-sm text-gray-500 max-w-xs">Submissions from your contact form will show up here.</p>
     </div>
   )
 
@@ -255,12 +255,12 @@ function FormsSection({ siteId, onMarkRead }: { siteId: string; onMarkRead?: (id
         {submissions.map(s => {
           // Support both new (data jsonb) and legacy (name/email/message) formats
           const fields = s.data ?? {
-            ...(s.name    ? { nom: s.name }         : {}),
+            ...(s.name    ? { name: s.name }         : {}),
             ...(s.email   ? { email: s.email }       : {}),
             ...(s.message ? { message: s.message }   : {}),
           }
           const displayEmail   = s.data?.email || s.data?.Email || s.data?.mail || s.email
-          const displayName    = s.data?.name  || s.data?.nom   || s.data?.Name || s.name || s.data?.email || s.data?.Email || s.email || 'Anonyme'
+          const displayName    = s.data?.name  || s.data?.nom   || s.data?.Name || s.name || s.data?.email || s.data?.Email || s.email || 'Anonymous'
           const displayPreview = s.data?.message || s.data?.Message || s.data?.contenu || s.message || Object.values(fields)[0] || ''
           return (
             <div key={s.id} className={!s.read_at ? 'bg-violet-50' : ''}>
@@ -293,14 +293,14 @@ function FormsSection({ siteId, onMarkRead }: { siteId: string; onMarkRead?: (id
                   </dl>
                   <div className="flex items-center gap-3 mt-3">
                     {displayEmail && (
-                      <a href={`mailto:${displayEmail}?subject=Re: votre message`}
+                      <a href={`mailto:${displayEmail}?subject=Re: your message`}
                         className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600/20 hover:bg-violet-600/40 text-violet-300 text-xs font-medium transition-colors">
-                        <Mail className="w-3 h-3" /> Répondre
+                        <Mail className="w-3 h-3" /> Reply
                       </a>
                     )}
                     <button onClick={() => markRead(s.id, !s.read_at)}
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-400 text-xs font-medium transition-colors">
-                      {s.read_at ? <><Circle className="w-3 h-3" /> Marquer non lu</> : <><CheckCircle2 className="w-3 h-3" /> Marquer lu</>}
+                      {s.read_at ? <><Circle className="w-3 h-3" /> Mark unread</> : <><CheckCircle2 className="w-3 h-3" /> Mark read</>}
                     </button>
                   </div>
                 </div>
@@ -331,27 +331,27 @@ function HistorySection({ siteId }: { siteId: string }) {
   useEffect(() => { load() }, [load])
 
   const restore = async (versionId: string) => {
-    if (!confirm('Restaurer cette version ? La version actuelle sera sauvegardée automatiquement.')) return
+    if (!confirm('Restore this version? The current version will be saved automatically.')) return
     setRestoring(versionId)
     await fetch(`/api/site/${siteId}/versions/${versionId}/restore`, { method: 'POST' })
     setRestoring(null)
     window.location.reload()
   }
 
-  if (loading) return <div className="flex items-center gap-2 text-gray-500 py-8"><Loader2 className="w-4 h-4 animate-spin" /> Chargement…</div>
+  if (loading) return <div className="flex items-center gap-2 text-gray-500 py-8"><Loader2 className="w-4 h-4 animate-spin" /> Loading…</div>
 
   if (!versions.length) return (
     <div className="flex flex-col items-center justify-center py-16 text-center bg-white border border-gray-200 rounded-xl">
       <div className="w-14 h-14 rounded-2xl bg-gray-100 flex items-center justify-center mb-4"><History className="w-6 h-6 text-gray-600" /></div>
-      <h3 className="font-semibold mb-1">Aucune version sauvegardée</h3>
-      <p className="text-sm text-gray-500 max-w-xs">Les versions sont créées automatiquement à chaque modification via l'IA.</p>
+      <h3 className="font-semibold mb-1">No saved versions</h3>
+      <p className="text-sm text-gray-500 max-w-xs">A version is saved automatically every time the AI edits your site.</p>
     </div>
   )
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
       <div className="px-5 py-3 border-b border-gray-200 text-xs font-semibold text-gray-400 uppercase tracking-wide">
-        {versions.length} version{versions.length > 1 ? 's' : ''} sauvegardée{versions.length > 1 ? 's' : ''}
+        {versions.length} saved version{versions.length > 1 ? 's' : ''}
       </div>
       <div className="divide-y divide-gray-100">
         {versions.map((v, i) => (
@@ -363,7 +363,7 @@ function HistorySection({ siteId }: { siteId: string }) {
               <div className="text-sm font-medium truncate">{v.note || 'Modification'}</div>
               <div className="text-xs text-gray-500">{fmtTime(v.created_at)}</div>
             </div>
-            {i === 0 && <span className="text-[10px] font-bold text-green-400 bg-green-950/40 border border-green-900/50 px-2 py-0.5 rounded-full">Actuelle</span>}
+            {i === 0 && <span className="text-[10px] font-bold text-green-400 bg-green-950/40 border border-green-900/50 px-2 py-0.5 rounded-full">Current</span>}
             {i > 0 && (
               <button
                 onClick={() => restore(v.id)}
@@ -371,7 +371,7 @@ function HistorySection({ siteId }: { siteId: string }) {
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-violet-600/20 hover:text-violet-300 text-gray-400 text-xs font-medium transition-all disabled:opacity-50"
               >
                 {restoring === v.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
-                Restaurer
+                Restore
               </button>
             )}
           </div>
@@ -390,18 +390,18 @@ function AnalyticsSection({ site }: { site: Site }) {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
-          <StatCard icon={Eye}        label="Vues totales" value={site.view_count} color="violet" />
-          <StatCard icon={TrendingUp} label="Moy. / jour"  value={avg}            color="blue" />
+          <StatCard icon={Eye}        label="Total views" value={site.view_count} color="violet" />
+          <StatCard icon={TrendingUp} label="Avg. / day"   value={avg}            color="blue" />
         </div>
         {!site.is_published && (
           <div className="flex items-start gap-3 p-4 bg-yellow-950/30 border border-yellow-800/40 rounded-xl">
             <AlertTriangle className="w-4 h-4 text-yellow-500 flex-shrink-0 mt-0.5" />
-            <div className="text-sm"><p className="font-medium text-yellow-300 mb-0.5">Site non publié</p>
-              <p className="text-yellow-700 text-xs">Déployez pour recevoir des visites et suivre vos statistiques.</p></div>
+            <div className="text-sm"><p className="font-medium text-yellow-300 mb-0.5">Site not published</p>
+              <p className="text-yellow-700 text-xs">Publish to start getting visits and tracking your stats.</p></div>
           </div>
         )}
         <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-3">
-          {[['URL publique', site.deployed_url || `/s/${site.id}`], ['Créé le', fmt(site.created_at)], ['Dernière modification', fmt(site.updated_at)]].map(([k, v]) => (
+          {[['Public URL', site.deployed_url || `/s/${site.id}`], ['Created', fmt(site.created_at)], ['Last updated', fmt(site.updated_at)]].map(([k, v]) => (
             <div key={k} className="flex justify-between items-center py-2 border-b border-gray-200 last:border-0 text-sm">
               <span className="text-gray-500">{k}</span><span className="font-medium text-xs truncate max-w-[220px]">{v}</span>
             </div>
@@ -409,10 +409,10 @@ function AnalyticsSection({ site }: { site: Site }) {
         </div>
       </div>
       <div className="bg-white border border-gray-200 rounded-xl p-6 flex flex-col">
-        <div className="flex items-center gap-2 mb-3"><Shield className="w-4 h-4 text-violet-400" /><h3 className="font-semibold text-sm">Analytics avancés</h3></div>
-        <p className="text-sm text-gray-500 mb-6 leading-relaxed">Pour des statistiques détaillées (sources de trafic, pages visitées, comportement), connectez Google Analytics ou Plausible depuis la section <strong className="text-gray-300">Intégrations</strong>.</p>
+        <div className="flex items-center gap-2 mb-3"><Shield className="w-4 h-4 text-violet-400" /><h3 className="font-semibold text-sm">Advanced analytics</h3></div>
+        <p className="text-sm text-gray-500 mb-6 leading-relaxed">For detailed stats (traffic sources, pages visited, behavior), connect Google Analytics or Plausible from the <strong className="text-gray-300">Integrations</strong> section.</p>
         <div className="mt-auto p-4 bg-gray-50 rounded-xl">
-          <p className="text-xs text-gray-600 mb-2">Intégrations analytics disponibles :</p>
+          <p className="text-xs text-gray-600 mb-2">Available analytics integrations:</p>
           {['📊 Google Analytics 4', '📈 Plausible Analytics', '🏷️ Google Tag Manager', '🔥 Hotjar'].map(s => (
             <div key={s} className="text-xs text-gray-400 py-1 flex items-center gap-2"><Check className="w-3 h-3 text-violet-500" /> {s}</div>
           ))}
@@ -427,28 +427,28 @@ function AnalyticsSection({ site }: { site: Site }) {
 interface Integration { id: string; name: string; desc: string; category: string; logo: string; fields: { key: string; label: string; placeholder: string; type?: string }[]; docs?: string; howto?: string }
 
 const INTEGRATIONS: Integration[] = [
-  { id: 'googleAnalytics', name: 'Google Analytics 4', category: 'Analytics', logo: '📊', desc: 'Suivez visites, sources de trafic et comportements.', fields: [{ key: 'trackingId', label: 'Measurement ID', placeholder: 'G-XXXXXXXXXX' }], howto: 'Trouvez votre Measurement ID dans Google Analytics → Admin → Data Streams.' },
-  { id: 'googleTagManager', name: 'Google Tag Manager', category: 'Analytics', logo: '🏷️', desc: 'Gérez tous vos tags sans modifier le code.', fields: [{ key: 'containerId', label: 'Container ID', placeholder: 'GTM-XXXXXXX' }] },
-  { id: 'plausible', name: 'Plausible Analytics', category: 'Analytics', logo: '📈', desc: 'Analytics léger, sans cookies, RGPD-friendly.', fields: [{ key: 'domain', label: 'Domaine', placeholder: 'monsite.fr' }] },
-  { id: 'hotjar', name: 'Hotjar', category: 'Analytics', logo: '🔥', desc: 'Heatmaps et enregistrements de sessions.', fields: [{ key: 'siteId', label: 'Site ID', placeholder: '1234567' }] },
-{ id: 'calendly', name: 'Calendly', category: 'Réservations', logo: '📅', desc: 'Widget de prise de rendez-vous intégré.', fields: [{ key: 'url', label: 'URL Calendly', placeholder: 'https://calendly.com/votre-nom' }], howto: 'Créez un event type sur Calendly et copiez l\'URL.' },
-  { id: 'doctolib', name: 'Doctolib', category: 'Réservations', logo: '🏥', desc: 'Bouton de prise de rendez-vous médical.', fields: [{ key: 'url', label: 'URL Doctolib', placeholder: 'https://www.doctolib.fr/...' }] },
-  { id: 'opentable', name: 'OpenTable', category: 'Réservations', logo: '🍽️', desc: 'Widget de réservation de table pour restaurants.', fields: [{ key: 'restaurantId', label: 'Restaurant ID', placeholder: '123456' }], docs: 'https://restaurant.opentable.com' },
-  { id: 'acuity', name: 'Acuity Scheduling', category: 'Réservations', logo: '🗓️', desc: 'Planification pour salons, coachs, thérapeutes.', fields: [{ key: 'url', label: 'URL Acuity', placeholder: 'https://app.acuityscheduling.com/...' }] },
-  { id: 'mailchimp', name: 'Mailchimp', category: 'Email marketing', logo: '🐒', desc: 'Formulaire d\'inscription à votre newsletter.', fields: [{ key: 'formUrl', label: 'URL du formulaire', placeholder: 'https://us1.list-manage.com/...' }] },
-  { id: 'brevo', name: 'Brevo (ex-Sendinblue)', category: 'Email marketing', logo: '📧', desc: 'Email marketing RGPD-friendly, made in France.', fields: [{ key: 'formId', label: 'Form ID Brevo', placeholder: '12345' }] },
-  { id: 'whatsapp', name: 'WhatsApp Business', category: 'Chat & Support', logo: '💬', desc: 'Bouton flottant WhatsApp sur votre site.', fields: [{ key: 'phone', label: 'Numéro (avec indicatif)', placeholder: '+33612345678' }], howto: 'Saisissez votre numéro au format international. Le bouton apparaîtra en bas à droite.' },
-  { id: 'crisp', name: 'Crisp Chat', category: 'Chat & Support', logo: '💭', desc: 'Chat en direct et chatbot pour vos visiteurs.', fields: [{ key: 'websiteId', label: 'Website ID', placeholder: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' }], docs: 'https://app.crisp.chat' },
-  { id: 'tidio', name: 'Tidio', category: 'Chat & Support', logo: '🤖', desc: 'Chat live et chatbot IA pour convertir vos visiteurs.', fields: [{ key: 'publicKey', label: 'Public Key', placeholder: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }] },
-  { id: 'instagram', name: 'Instagram', category: 'Réseaux sociaux', logo: '📸', desc: 'Lien Instagram dans votre footer et boutons.', fields: [{ key: 'url', label: 'URL Instagram', placeholder: 'https://instagram.com/votre_compte' }] },
-  { id: 'facebook', name: 'Facebook', category: 'Réseaux sociaux', logo: '👍', desc: 'Page Facebook + Pixel de conversion.', fields: [{ key: 'url', label: 'URL de votre page', placeholder: 'https://facebook.com/votre-page' }, { key: 'pixelId', label: 'Pixel ID (optionnel)', placeholder: '1234567890' }] },
-  { id: 'linkedin', name: 'LinkedIn', category: 'Réseaux sociaux', logo: '💼', desc: 'Profil ou page LinkedIn pour le B2B.', fields: [{ key: 'url', label: 'URL LinkedIn', placeholder: 'https://linkedin.com/company/...' }] },
-  { id: 'googleSheets', name: 'Google Sheets', category: 'Données & CRM', logo: '📋', desc: 'Envoyez vos formulaires vers Google Sheets via Zapier.', fields: [{ key: 'zapierHook', label: 'Zapier Webhook URL', placeholder: 'https://hooks.zapier.com/...' }], howto: 'Créez un Zap Webhooks → Google Sheets et copiez l\'URL du hook.' },
-  { id: 'hubspot', name: 'HubSpot CRM', category: 'Données & CRM', logo: '🧲', desc: 'Sync contacts et formulaires avec HubSpot.', fields: [{ key: 'portalId', label: 'Portal ID', placeholder: '12345678' }] },
-  { id: 'googleMaps', name: 'Google Maps', category: 'Données & CRM', logo: '📍', desc: 'Carte interactive avec votre adresse.', fields: [{ key: 'apiKey', label: 'API Key', placeholder: 'AIzaSy...' }] },
+  { id: 'googleAnalytics', name: 'Google Analytics 4', category: 'Analytics', logo: '📊', desc: 'Track visits, traffic sources and behavior.', fields: [{ key: 'trackingId', label: 'Measurement ID', placeholder: 'G-XXXXXXXXXX' }], howto: 'Find your Measurement ID in Google Analytics → Admin → Data Streams.' },
+  { id: 'googleTagManager', name: 'Google Tag Manager', category: 'Analytics', logo: '🏷️', desc: 'Manage all your tags without touching code.', fields: [{ key: 'containerId', label: 'Container ID', placeholder: 'GTM-XXXXXXX' }] },
+  { id: 'plausible', name: 'Plausible Analytics', category: 'Analytics', logo: '📈', desc: 'Lightweight, cookie-free, privacy-friendly analytics.', fields: [{ key: 'domain', label: 'Domain', placeholder: 'mysite.com' }] },
+  { id: 'hotjar', name: 'Hotjar', category: 'Analytics', logo: '🔥', desc: 'Heatmaps and session recordings.', fields: [{ key: 'siteId', label: 'Site ID', placeholder: '1234567' }] },
+{ id: 'calendly', name: 'Calendly', category: 'Bookings', logo: '📅', desc: 'Embedded appointment booking widget.', fields: [{ key: 'url', label: 'Calendly URL', placeholder: 'https://calendly.com/your-name' }], howto: 'Create an event type in Calendly and copy its URL.' },
+  { id: 'doctolib', name: 'Zocdoc', category: 'Bookings', logo: '🏥', desc: 'Medical appointment booking button.', fields: [{ key: 'url', label: 'Zocdoc URL', placeholder: 'https://www.zocdoc.com/...' }] },
+  { id: 'opentable', name: 'OpenTable', category: 'Bookings', logo: '🍽️', desc: 'Table reservation widget for restaurants.', fields: [{ key: 'restaurantId', label: 'Restaurant ID', placeholder: '123456' }], docs: 'https://restaurant.opentable.com' },
+  { id: 'acuity', name: 'Acuity Scheduling', category: 'Bookings', logo: '🗓️', desc: 'Scheduling for salons, coaches and therapists.', fields: [{ key: 'url', label: 'Acuity URL', placeholder: 'https://app.acuityscheduling.com/...' }] },
+  { id: 'mailchimp', name: 'Mailchimp', category: 'Email marketing', logo: '🐒', desc: 'Newsletter signup form.', fields: [{ key: 'formUrl', label: 'Form URL', placeholder: 'https://us1.list-manage.com/...' }] },
+  { id: 'brevo', name: 'Brevo (ex-Sendinblue)', category: 'Email marketing', logo: '📧', desc: 'Privacy-friendly email marketing.', fields: [{ key: 'formId', label: 'Form ID Brevo', placeholder: '12345' }] },
+  { id: 'whatsapp', name: 'WhatsApp Business', category: 'Chat & Support', logo: '💬', desc: 'Floating WhatsApp button on your site.', fields: [{ key: 'phone', label: 'Number (with country code)', placeholder: '+12125551234' }], howto: 'Enter your number in international format. The button will appear in the bottom-right corner.' },
+  { id: 'crisp', name: 'Crisp Chat', category: 'Chat & Support', logo: '💭', desc: 'Live chat and chatbot for your visitors.', fields: [{ key: 'websiteId', label: 'Website ID', placeholder: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx' }], docs: 'https://app.crisp.chat' },
+  { id: 'tidio', name: 'Tidio', category: 'Chat & Support', logo: '🤖', desc: 'Live chat and AI chatbot to convert your visitors.', fields: [{ key: 'publicKey', label: 'Public Key', placeholder: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx' }] },
+  { id: 'instagram', name: 'Instagram', category: 'Social media', logo: '📸', desc: 'Instagram link in your footer and buttons.', fields: [{ key: 'url', label: 'Instagram URL', placeholder: 'https://instagram.com/your_account' }] },
+  { id: 'facebook', name: 'Facebook', category: 'Social media', logo: '👍', desc: 'Facebook Page + conversion Pixel.', fields: [{ key: 'url', label: 'Page URL', placeholder: 'https://facebook.com/your-page' }, { key: 'pixelId', label: 'Pixel ID (optional)', placeholder: '1234567890' }] },
+  { id: 'linkedin', name: 'LinkedIn', category: 'Social media', logo: '💼', desc: 'LinkedIn profile or page for B2B.', fields: [{ key: 'url', label: 'LinkedIn URL', placeholder: 'https://linkedin.com/company/...' }] },
+  { id: 'googleSheets', name: 'Google Sheets', category: 'Data & CRM', logo: '📋', desc: 'Send your form submissions to Google Sheets via Zapier.', fields: [{ key: 'zapierHook', label: 'Zapier Webhook URL', placeholder: 'https://hooks.zapier.com/...' }], howto: 'Create a Webhooks → Google Sheets Zap and copy the hook URL.' },
+  { id: 'hubspot', name: 'HubSpot CRM', category: 'Data & CRM', logo: '🧲', desc: 'Sync contacts and forms with HubSpot.', fields: [{ key: 'portalId', label: 'Portal ID', placeholder: '12345678' }] },
+  { id: 'googleMaps', name: 'Google Maps', category: 'Data & CRM', logo: '📍', desc: 'Interactive map with your address.', fields: [{ key: 'apiKey', label: 'API Key', placeholder: 'AIzaSy...' }] },
 ]
 
-const CATEGORIES = ['Tous', ...new Set(INTEGRATIONS.map(i => i.category))]
+const CATEGORIES = ['All', ...new Set(INTEGRATIONS.map(i => i.category))]
 
 function IntegrationCard({ integration, savedValues, onSave }: { integration: Integration; savedValues: Record<string, string>; onSave: (id: string, v: Record<string, string>) => Promise<void> }) {
   const [open,   setOpen]   = useState(false)
@@ -464,7 +464,7 @@ function IntegrationCard({ integration, savedValues, onSave }: { integration: In
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-semibold text-sm">{integration.name}</span>
-            {isEnabled && <span className="flex items-center gap-1 text-[10px] font-bold text-green-400 bg-green-950/40 border border-green-900/50 px-2 py-0.5 rounded-full"><Zap className="w-2.5 h-2.5" /> Actif</span>}
+            {isEnabled && <span className="flex items-center gap-1 text-[10px] font-bold text-green-400 bg-green-950/40 border border-green-900/50 px-2 py-0.5 rounded-full"><Zap className="w-2.5 h-2.5" /> Active</span>}
           </div>
           <p className="text-xs text-gray-500 truncate">{integration.desc}</p>
         </div>
@@ -483,7 +483,7 @@ function IntegrationCard({ integration, savedValues, onSave }: { integration: In
           <div className="flex items-center gap-2 pt-1 flex-wrap">
             <button onClick={save} disabled={saving}
               className="flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white text-xs font-semibold transition-all">
-              {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} Enregistrer
+              {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />} Save
             </button>
             {integration.docs && (
               <a href={integration.docs} target="_blank" rel="noopener noreferrer"
@@ -494,7 +494,7 @@ function IntegrationCard({ integration, savedValues, onSave }: { integration: In
             {isEnabled && (
               <button onClick={() => { setValues({}); onSave(integration.id, {}) }}
                 className="ml-auto flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-950/30 hover:bg-red-950/50 text-red-400 text-xs font-medium transition-colors">
-                <X className="w-3.5 h-3.5" /> Désactiver
+                <X className="w-3.5 h-3.5" /> Disable
               </button>
             )}
           </div>
@@ -507,8 +507,8 @@ function IntegrationCard({ integration, savedValues, onSave }: { integration: In
 function IntegrationsSection({ site, onSave }: { site: Site; onSave: (p: object) => Promise<void> }) {
   const schema = site.html ? (() => { try { return JSON.parse(site.html) } catch { return null } })() : null
   const saved: Record<string, Record<string, string>> = schema?.meta?.integrations || {}
-  const [cat, setCat] = useState('Tous')
-  const filtered = cat === 'Tous' ? INTEGRATIONS : INTEGRATIONS.filter(i => i.category === cat)
+  const [cat, setCat] = useState('All')
+  const filtered = cat === 'All' ? INTEGRATIONS : INTEGRATIONS.filter(i => i.category === cat)
   const enabledCount = INTEGRATIONS.filter(i => Object.values(saved[i.id] || {}).some(v => v)).length
 
   const handleSave = async (id: string, values: Record<string, string>) => {
@@ -518,7 +518,7 @@ function IntegrationsSection({ site, onSave }: { site: Site; onSave: (p: object)
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <p className="text-sm text-gray-400">{enabledCount} intégration{enabledCount !== 1 ? 's' : ''} active{enabledCount !== 1 ? 's' : ''}</p>
+        <p className="text-sm text-gray-400">{enabledCount} active integration{enabledCount !== 1 ? 's' : ''}</p>
         <div className="flex items-center gap-1.5 flex-wrap">
           {CATEGORIES.map(c => (
             <button key={c} onClick={() => setCat(c)}
@@ -564,7 +564,7 @@ function CustomDomainCard({ siteId }: { siteId: string }) {
       body: JSON.stringify({ domain: domain.trim().toLowerCase().replace(/^https?:\/\//, '') }),
     })
     if (res.ok) { setDomain(''); await load() }
-    else { const d = await res.json(); setError(d.error || 'Erreur') }
+    else { const d = await res.json(); setError(d.error || 'Error') }
     setSaving(false)
   }
 
@@ -578,7 +578,7 @@ function CustomDomainCard({ siteId }: { siteId: string }) {
     setCurrent(null); setRemoving(false)
   }
 
-  if (loading) return <div className="flex items-center gap-2 text-gray-500 text-sm py-2"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Chargement…</div>
+  if (loading) return <div className="flex items-center gap-2 text-gray-500 text-sm py-2"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading…</div>
 
   return (
     <div className="space-y-4">
@@ -588,10 +588,10 @@ function CustomDomainCard({ siteId }: { siteId: string }) {
             <Globe2 className={`w-4 h-4 flex-shrink-0 ${current.verified ? 'text-green-600' : 'text-yellow-600'}`} />
             <div className="flex-1 min-w-0">
               <div className={`font-semibold text-sm ${current.verified ? 'text-green-700' : 'text-yellow-700'}`}>
-                {current.verified ? '✓ Actif' : '⏳ En attente DNS'} — {current.domain}
+                {current.verified ? '✓ Active' : '⏳ Waiting for DNS'} — {current.domain}
               </div>
               {!current.verified && (
-                <div className="text-xs text-yellow-600 mt-0.5">Le DNS peut prendre jusqu'à 48h à se propager</div>
+                <div className="text-xs text-yellow-600 mt-0.5">DNS can take up to 48 hours to propagate</div>
               )}
             </div>
             <button onClick={remove} disabled={removing} className="text-xs text-gray-500 hover:text-red-400 transition-colors">
@@ -601,34 +601,34 @@ function CustomDomainCard({ siteId }: { siteId: string }) {
 
           {!current.verified && (
             <div className="bg-gray-100 rounded-xl p-4 space-y-3">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Instructions DNS</p>
-              <p className="text-xs text-gray-500 leading-relaxed">Ajoutez ce CNAME chez votre registrar (Namecheap, OVH, Cloudflare…) :</p>
+              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">DNS instructions</p>
+              <p className="text-xs text-gray-500 leading-relaxed">Add this CNAME record at your registrar (GoDaddy, Namecheap, Cloudflare…):</p>
               <div className="bg-gray-50 rounded-lg p-3 font-mono text-xs text-gray-700 space-y-1">
                 <div><span className="text-gray-500">Type</span>  CNAME</div>
-                <div><span className="text-gray-500">Nom </span>  {current.domain}</div>
-                <div><span className="text-gray-500">Valeur</span> cname.vercel-dns.com</div>
+                <div><span className="text-gray-500">Name </span>  {current.domain}</div>
+                <div><span className="text-gray-500">Value</span> cname.vercel-dns.com</div>
               </div>
               <button onClick={check} disabled={checking}
                 className="flex items-center gap-1.5 text-xs text-violet-600 hover:text-violet-700 transition-colors">
                 {checking ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
-                Vérifier la propagation
+                Check propagation
               </button>
             </div>
           )}
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="text-xs text-gray-500 leading-relaxed">Connectez votre domaine (ex: <span className="text-gray-700 font-medium">monsite.fr</span>) pour le faire pointer sur ce site.</p>
+          <p className="text-xs text-gray-500 leading-relaxed">Connect your domain (e.g. <span className="text-gray-700 font-medium">mysite.com</span>) to point it at this site.</p>
           <div className="flex gap-2">
             <input
               value={domain} onChange={e => setDomain(e.target.value)}
-              placeholder="monsite.fr"
+              placeholder="mysite.com"
               className="flex-1 bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 transition-colors"
             />
             <button onClick={save} disabled={saving || !domain.trim()}
               className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white text-sm font-semibold transition-all">
               {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
-              Connecter
+              Connect
             </button>
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
@@ -654,14 +654,14 @@ function SettingsSection({ site, onSave, onDelete, onUnpublish, plan }: { site: 
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div className="space-y-6">
         <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-5">
-          <h3 className="font-semibold text-sm">Informations générales</h3>
+          <h3 className="font-semibold text-sm">General information</h3>
           <div className="space-y-1.5">
-            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Nom du site</label>
+            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Site name</label>
             <input value={name} onChange={e => setName(e.target.value)}
               className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-violet-500 transition-colors" />
           </div>
           <div className="space-y-1.5">
-            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Identifiant unique</label>
+            <label className="text-[11px] text-gray-500 font-medium uppercase tracking-wide">Unique ID</label>
             <div className="flex items-center gap-2">
               <input readOnly value={site.id} className="flex-1 bg-gray-1000 border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-gray-500" />
               <button onClick={copyId} className="p-2.5 rounded-lg bg-white hover:bg-gray-700 transition-colors">
@@ -671,7 +671,7 @@ function SettingsSection({ site, onSave, onDelete, onUnpublish, plan }: { site: 
           </div>
           <button onClick={save} disabled={saving || name === site.name}
             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white text-sm font-semibold transition-all">
-            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Enregistrer
+            {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />} Save
           </button>
         </div>
 
@@ -679,13 +679,13 @@ function SettingsSection({ site, onSave, onDelete, onUnpublish, plan }: { site: 
         <div className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
           <div className="flex items-center gap-2">
             <Globe2 className="w-4 h-4 text-violet-400" />
-            <h3 className="font-semibold text-sm">Domaine personnalisé</h3>
+            <h3 className="font-semibold text-sm">Custom domain</h3>
           </div>
           {plan === 'free' ? (
             <div className="flex items-center gap-3 py-3 px-4 bg-violet-50 border border-violet-200 rounded-xl">
               <Zap className="w-4 h-4 text-violet-600 flex-shrink-0" />
-              <p className="text-sm text-gray-700 flex-1">Disponible à partir du plan <strong>Starter</strong>.</p>
-              <a href="/dashboard" className="text-xs font-semibold text-violet-700 hover:underline whitespace-nowrap">Mettre à niveau →</a>
+              <p className="text-sm text-gray-700 flex-1">Available on the <strong>Starter</strong> plan and up.</p>
+              <a href="/dashboard" className="text-xs font-semibold text-violet-700 hover:underline whitespace-nowrap">Upgrade →</a>
             </div>
           ) : (
             <CustomDomainCard siteId={site.id} />
@@ -694,40 +694,40 @@ function SettingsSection({ site, onSave, onDelete, onUnpublish, plan }: { site: 
       </div>
 
       <div className="bg-white border border-red-900/40 rounded-xl p-6 space-y-5 self-start">
-        <h3 className="font-semibold text-sm text-red-400 flex items-center gap-2"><AlertTriangle className="w-4 h-4" /> Zone dangereuse</h3>
+        <h3 className="font-semibold text-sm text-red-400 flex items-center gap-2"><AlertTriangle className="w-4 h-4" /> Danger zone</h3>
 
         {/* Unpublish */}
         {site.is_published && (
           <div className="space-y-2 pb-5 border-b border-red-900/20">
-            <p className="text-xs font-medium text-gray-700">Dépublier le site</p>
-            <p className="text-xs text-gray-500 leading-relaxed">Le site devient inaccessible immédiatement. Le code est conservé — vous pouvez le republier à tout moment.</p>
+            <p className="text-xs font-medium text-gray-700">Unpublish site</p>
+            <p className="text-xs text-gray-500 leading-relaxed">The site goes offline immediately. Your code is kept — you can republish at any time.</p>
             <button
               onClick={async () => { setUnpublishing(true); await onUnpublish(); setUnpublishing(false) }}
               disabled={unpublishing}
               className="flex items-center gap-2 px-4 py-2 rounded-lg border border-orange-800/60 text-orange-400 hover:bg-orange-950/30 text-sm font-medium transition-all disabled:opacity-50"
             >
               {unpublishing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Globe className="w-4 h-4" />}
-              Mettre hors ligne
+              Take offline
             </button>
           </div>
         )}
 
         {/* Delete */}
         <div className="space-y-2">
-          <p className="text-xs font-medium text-gray-700">Supprimer ce site</p>
-          <p className="text-xs text-gray-500 leading-relaxed">Action irréversible — toutes les versions, messages et données associés seront perdus définitivement.</p>
+          <p className="text-xs font-medium text-gray-700">Delete this site</p>
+          <p className="text-xs text-gray-500 leading-relaxed">This can't be undone — all versions, messages and related data will be permanently lost.</p>
           {!confirm
             ? <button onClick={() => setConfirm(true)} className="flex items-center gap-2 px-4 py-2 rounded-lg border border-red-900 text-red-400 hover:bg-red-950/40 text-sm font-medium transition-all">
-                <Trash2 className="w-4 h-4" /> Supprimer ce site
+                <Trash2 className="w-4 h-4" /> Delete this site
               </button>
             : <div className="space-y-3">
-                <p className="text-sm font-medium text-red-300">Cette action est irréversible. Confirmer ?</p>
+                <p className="text-sm font-medium text-red-300">This action can't be undone. Confirm?</p>
                 <div className="flex gap-2">
                   <button onClick={() => { setDeleting(true); onDelete() }} disabled={deleting}
                     className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold">
-                    {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />} Confirmer
+                    {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />} Confirm
                   </button>
-                  <button onClick={() => setConfirm(false)} className="px-4 py-2 rounded-lg bg-white hover:bg-gray-100 text-sm">Annuler</button>
+                  <button onClick={() => setConfirm(false)} className="px-4 py-2 rounded-lg bg-white hover:bg-gray-100 text-sm">Cancel</button>
                 </div>
               </div>
           }
@@ -780,7 +780,7 @@ function NotificationEmailCard() {
     <div className="bg-orange-50 border border-orange-100 rounded-xl p-4 mb-6">
       <div className="flex items-center gap-3 mb-3">
         <div className="text-xl">📬</div>
-        <p className="text-sm font-semibold text-gray-900">Notifications de commandes</p>
+        <p className="text-sm font-semibold text-gray-900">Order notifications</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <div className="flex items-center gap-2 bg-white border border-orange-200 rounded-lg px-3 py-1.5">
@@ -789,7 +789,7 @@ function NotificationEmailCard() {
             type="email"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            placeholder="Email de notification"
+            placeholder="Notification email"
             className="flex-1 text-sm focus:outline-none bg-transparent"
           />
         </div>
@@ -799,7 +799,7 @@ function NotificationEmailCard() {
             type="tel"
             value={phone}
             onChange={e => setPhone(e.target.value)}
-            placeholder="SMS / WhatsApp (+33…)"
+            placeholder="SMS / WhatsApp (+1…)"
             className="flex-1 text-sm focus:outline-none bg-transparent"
           />
         </div>
@@ -810,7 +810,7 @@ function NotificationEmailCard() {
           disabled={saving}
           className="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium disabled:opacity-50 flex items-center gap-1.5 transition-colors"
         >
-          {saved ? <><Check className="w-3.5 h-3.5" /> Enregistré</> : saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Enregistrer'}
+          {saved ? <><Check className="w-3.5 h-3.5" /> Saved</> : saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Save'}
         </button>
       </div>
     </div>
@@ -849,7 +849,7 @@ function UpgradeGate({ title, plan, description }: { title: string; plan: string
           <Zap className="w-5 h-5 text-violet-600" />
         </div>
         <div>
-          <p className="font-semibold text-gray-900 mb-1">Plan {plan} requis</p>
+          <p className="font-semibold text-gray-900 mb-1">{plan} plan required</p>
           <p className="text-sm text-gray-500 max-w-xs">{description}</p>
         </div>
         <button
@@ -857,7 +857,7 @@ function UpgradeGate({ title, plan, description }: { title: string; plan: string
           disabled={loading}
           className="px-5 py-2.5 bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white text-sm font-semibold rounded-xl transition-colors"
         >
-          {loading ? '…' : `Passer à ${plan}`}
+          {loading ? '…' : `Upgrade to ${plan}`}
         </button>
       </div>
     </div>
@@ -920,12 +920,12 @@ function CRMSection({ siteId }: { siteId: string }) {
 
   return (
     <div>
-      <h2 className="text-lg font-black mb-1">Clients</h2>
-      <p className="text-sm text-gray-500 mb-6">Vos clients issus des commandes.</p>
+      <h2 className="text-lg font-black mb-1">Customers</h2>
+      <p className="text-sm text-gray-500 mb-6">Your customers, from their orders.</p>
 
       {/* Client count */}
       <p className="text-sm text-gray-500 mb-4">
-        <span className="font-semibold text-gray-900">{customers.length}</span> client{customers.length !== 1 ? 's' : ''} unique{customers.length !== 1 ? 's' : ''}
+        <span className="font-semibold text-gray-900">{customers.length}</span> unique customer{customers.length !== 1 ? 's' : ''}
       </p>
 
       {/* Search */}
@@ -935,29 +935,29 @@ function CRMSection({ siteId }: { siteId: string }) {
           type="text"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          placeholder="Rechercher un client…"
+          placeholder="Search customers…"
           className="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-violet-400 bg-white"
         />
       </div>
 
       {/* Table */}
       {loading ? (
-        <div className="flex items-center justify-center py-12 text-gray-400 text-sm">Chargement…</div>
+        <div className="flex items-center justify-center py-12 text-gray-400 text-sm">Loading…</div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 gap-2 text-gray-400">
           <Users className="w-8 h-8" />
-          <p className="text-sm">Aucun client</p>
+          <p className="text-sm">No customers yet</p>
         </div>
       ) : (
         <div className="border border-gray-200 rounded-xl overflow-hidden">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">Client</th>
+                <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">Customer</th>
                 <th className="text-left px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden sm:table-cell">Contact</th>
-                <th className="text-right px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">Commandes</th>
+                <th className="text-right px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">Orders</th>
                 <th className="text-right px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">Total</th>
-                <th className="text-right px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">Dernière commande</th>
+                <th className="text-right px-4 py-2.5 text-xs font-semibold text-gray-500 uppercase tracking-wide hidden md:table-cell">Last order</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -981,10 +981,10 @@ function CRMSection({ siteId }: { siteId: string }) {
                     <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">{c.orderCount}</span>
                   </td>
                   <td className="px-4 py-3 text-right font-semibold text-gray-900">
-                    {(c.totalCents / 100).toFixed(2).replace('.', ',')} €
+                    ${(c.totalCents / 100).toFixed(2)}
                   </td>
                   <td className="px-4 py-3 text-right text-xs text-gray-400 hidden md:table-cell">
-                    {new Date(c.lastOrderAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {new Date(c.lastOrderAt).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </td>
                 </tr>
               ))}
@@ -1001,8 +1001,8 @@ function CRMSection({ siteId }: { siteId: string }) {
 function ProduitsSection({ siteId }: { siteId: string }) {
   return (
     <div>
-      <h2 className="text-lg font-black mb-1">Produits</h2>
-      <p className="text-sm text-gray-500 mb-6">Gérez votre catalogue de produits.</p>
+      <h2 className="text-lg font-black mb-1">Products</h2>
+      <p className="text-sm text-gray-500 mb-6">Manage your product catalog.</p>
       <div className="border border-gray-200 rounded-2xl overflow-hidden" style={{ height: 600 }}>
         <ShopPanel siteId={siteId} hideOrders />
       </div>
@@ -1043,8 +1043,8 @@ function StripeConnectCard() {
       <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center gap-3 mb-6">
         <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0" />
         <div className="flex-1">
-          <p className="text-sm font-semibold text-gray-900">Paiements en ligne activés</p>
-          <p className="text-xs text-gray-500 mt-0.5">Les commandes sont directement créditées sur votre compte Stripe.</p>
+          <p className="text-sm font-semibold text-gray-900">Online payments enabled</p>
+          <p className="text-xs text-gray-500 mt-0.5">Orders are paid directly into your Stripe account.</p>
         </div>
       </div>
     )
@@ -1055,12 +1055,12 @@ function StripeConnectCard() {
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center gap-3 mb-6">
         <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0" />
         <div className="flex-1">
-          <p className="text-sm font-semibold text-gray-900">Configuration incomplète</p>
-          <p className="text-xs text-gray-500 mt-0.5">Finalisez votre inscription Stripe pour accepter les paiements.</p>
+          <p className="text-sm font-semibold text-gray-900">Setup incomplete</p>
+          <p className="text-xs text-gray-500 mt-0.5">Finish your Stripe onboarding to accept payments.</p>
         </div>
         <button onClick={connect} disabled={linking}
           className="flex-shrink-0 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold disabled:opacity-50">
-          {linking ? '…' : 'Continuer'}
+          {linking ? '…' : 'Continue'}
         </button>
       </div>
     )
@@ -1072,13 +1072,13 @@ function StripeConnectCard() {
         <CreditCard className="w-4 h-4 text-violet-600" />
       </div>
       <div className="flex-1">
-        <p className="text-sm font-semibold text-gray-900">Connectez votre compte Stripe</p>
-        <p className="text-xs text-gray-500 mt-0.5">Recevez les paiements directement sur votre compte bancaire.</p>
+        <p className="text-sm font-semibold text-gray-900">Connect your Stripe account</p>
+        <p className="text-xs text-gray-500 mt-0.5">Get paid directly to your bank account.</p>
       </div>
       <button onClick={connect} disabled={linking}
         className="flex-shrink-0 px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold disabled:opacity-50 flex items-center gap-1.5">
         {linking ? <Loader2 className="w-3 h-3 animate-spin" /> : null}
-        {linking ? '…' : 'Connecter Stripe'}
+        {linking ? '…' : 'Connect Stripe'}
       </button>
     </div>
   )
@@ -1089,8 +1089,8 @@ function StripeConnectCard() {
 function CommandesSection({ siteId }: { siteId: string }) {
   return (
     <div>
-      <h2 className="text-lg font-black mb-1">Commandes</h2>
-      <p className="text-sm text-gray-500 mb-6">Suivez et gérez les commandes de vos clients.</p>
+      <h2 className="text-lg font-black mb-1">Orders</h2>
+      <p className="text-sm text-gray-500 mb-6">Track and manage your customers' orders.</p>
       <StripeConnectCard />
       <NotificationEmailCard />
       <OrdersPanel siteId={siteId} />
@@ -1177,8 +1177,8 @@ export default function SiteDashboardPage() {
     const res = await fetch(`/api/site/${siteId}`, {
       method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch),
     })
-    if (res.ok) { const u = await res.json(); setData(prev => prev ? { ...prev, site: u.site } : prev); showToast('Sauvegardé') }
-    else showToast('Erreur lors de la sauvegarde', 'error')
+    if (res.ok) { const u = await res.json(); setData(prev => prev ? { ...prev, site: u.site } : prev); showToast('Saved') }
+    else showToast('Error while saving', 'error')
   }
 
   const handleDeploy = async () => {
@@ -1190,9 +1190,9 @@ export default function SiteDashboardPage() {
     if (res.ok) {
       const { url } = await res.json()
       setData(prev => prev ? { ...prev, site: { ...prev.site, is_published: true, deployed_url: url } } : prev)
-      showToast('Site publié et en ligne !')
+      showToast('Site published and live!')
     } else {
-      showToast('Erreur lors du déploiement', 'error')
+      showToast('Error while publishing', 'error')
     }
     setDeploying(false)
   }
@@ -1200,7 +1200,7 @@ export default function SiteDashboardPage() {
   const handleDelete = async () => {
     const res = await fetch(`/api/site/${siteId}`, { method: 'DELETE' })
     if (res.ok) router.push('/dashboard')
-    else showToast('Erreur lors de la suppression', 'error')
+    else showToast('Error while deleting', 'error')
   }
 
   const handleUnpublish = async () => {
@@ -1211,9 +1211,9 @@ export default function SiteDashboardPage() {
     })
     if (res.ok) {
       setData(prev => prev ? { ...prev, site: { ...prev.site, is_published: false, deployed_url: null } } : prev)
-      showToast('Site mis hors ligne')
+      showToast('Site taken offline')
     } else {
-      showToast('Erreur lors de la dépublication', 'error')
+      showToast('Error while unpublishing', 'error')
     }
   }
 
@@ -1221,7 +1221,7 @@ export default function SiteDashboardPage() {
     <div className="min-h-screen bg-[#fafaf9] flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
         <div className="w-8 h-8 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-gray-500">Chargement…</p>
+        <p className="text-sm text-gray-500">Loading…</p>
       </div>
     </div>
   )
@@ -1243,7 +1243,7 @@ export default function SiteDashboardPage() {
           {data.site.deployed_url && (
             <a href={data.site.deployed_url} target="_blank" rel="noopener noreferrer"
               className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-all">
-              <Globe className="w-3.5 h-3.5" /> Voir le site
+              <Globe className="w-3.5 h-3.5" /> View site
             </a>
           )}
           <button
@@ -1251,18 +1251,18 @@ export default function SiteDashboardPage() {
             disabled={deploying}
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-green-700 hover:bg-green-600 disabled:opacity-60 text-white text-xs font-semibold transition-all">
             {deploying ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Rocket className="w-3.5 h-3.5" />}
-            {data.site.is_published ? 'Redéployer' : 'Déployer'}
+            {data.site.is_published ? 'Republish' : 'Publish'}
           </button>
           <a href={`/editor/${siteId}`}
             className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition-all">
-            <PenLine className="w-3.5 h-3.5" /> Éditer
+            <PenLine className="w-3.5 h-3.5" /> Edit
           </a>
 
           <div className="w-px h-5 bg-gray-200 mx-1" />
 
           <ThemeToggle />
 
-          <a href="/dashboard?profile=1" title="Mon profil"
+          <a href="/dashboard?profile=1" title="My profile"
             className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-600 to-pink-600 flex items-center justify-center text-[11px] font-bold text-white hover:ring-2 hover:ring-violet-500/60 transition-all">
             {initials}
           </a>
@@ -1271,7 +1271,7 @@ export default function SiteDashboardPage() {
             onClick={handleLogout}
             disabled={loggingOut}
             className="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all"
-            title="Se déconnecter"
+            title="Log out"
           >
             {loggingOut ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />}
           </button>
@@ -1284,7 +1284,7 @@ export default function SiteDashboardPage() {
           <div className="px-2 mb-5">
             <div className="flex items-center gap-1.5 mb-0.5">
               <span className={`w-2 h-2 rounded-full ${data.site.is_published ? 'bg-green-400' : 'bg-gray-600'}`} />
-              <span className="text-xs text-gray-500">{data.site.is_published ? 'En ligne' : 'Non publié'}</span>
+              <span className="text-xs text-gray-500">{data.site.is_published ? 'Live' : 'Not published'}</span>
             </div>
           </div>
 
@@ -1308,7 +1308,7 @@ export default function SiteDashboardPage() {
         {/* Scrollable content */}
         <main ref={mainRef} className="flex-1 min-w-0 px-8 py-8 space-y-20">
           <section id="overview">
-            <h2 className="text-lg font-black mb-6 scroll-mt-6">Vue d'ensemble</h2>
+            <h2 className="text-lg font-black mb-6 scroll-mt-6">Overview</h2>
             <OverviewSection data={data} submissions={submissions} />
           </section>
 
@@ -1322,7 +1322,7 @@ export default function SiteDashboardPage() {
           <div className="border-t border-gray-200" />
 
           <section id="forms">
-            <h2 className="text-lg font-black mb-6">Formulaires</h2>
+            <h2 className="text-lg font-black mb-6">Forms</h2>
             <FormsSection
               siteId={siteId}
               onMarkRead={(id, read) =>
@@ -1333,8 +1333,8 @@ export default function SiteDashboardPage() {
 
           <div className="border-t border-gray-200" />
           <section id="horaires">
-            <h2 className="text-lg font-black mb-1">Horaires</h2>
-            <p className="text-sm text-gray-500 mb-6">Affiché en temps réel sur votre site.</p>
+            <h2 className="text-lg font-black mb-1">Hours</h2>
+            <p className="text-sm text-gray-500 mb-6">Shown live on your site.</p>
             <HoursEditor
               siteId={siteId}
               initialConfig={data.site.site_config ?? {}}
@@ -1352,7 +1352,7 @@ export default function SiteDashboardPage() {
             {plan !== 'free' ? (
               <CommandesSection siteId={siteId} />
             ) : (
-              <UpgradeGate title="Commandes" plan="Starter" description="Recevez et gérez les commandes de vos clients directement depuis le dashboard." />
+              <UpgradeGate title="Orders" plan="Starter" description="Receive and manage customer orders right from your dashboard." />
             )}
           </section>
 
@@ -1361,35 +1361,35 @@ export default function SiteDashboardPage() {
             {plan !== 'free' ? (
               <CRMSection siteId={siteId} />
             ) : (
-              <UpgradeGate title="Clients" plan="Starter" description="Visualisez la liste de vos clients et leur historique de commandes." />
+              <UpgradeGate title="Customers" plan="Starter" description="See your full customer list and their order history." />
             )}
           </section>
 
           <div className="border-t border-gray-200" />
 
           <section id="history">
-            <h2 className="text-lg font-black mb-6">Historique des versions</h2>
+            <h2 className="text-lg font-black mb-6">Version history</h2>
             <HistorySection siteId={siteId} />
           </section>
 
           <div className="border-t border-gray-200" />
 
           <section id="analytics">
-            <h2 className="text-lg font-black mb-6">Analytiques</h2>
+            <h2 className="text-lg font-black mb-6">Analytics</h2>
             <AnalyticsSection site={data.site} />
           </section>
 
           <div className="border-t border-gray-200" />
 
           <section id="integrations">
-            <h2 className="text-lg font-black mb-6">Intégrations</h2>
+            <h2 className="text-lg font-black mb-6">Integrations</h2>
             <IntegrationsSection site={data.site} onSave={handleSave} />
           </section>
 
           <div className="border-t border-gray-200" />
 
           <section id="settings" className="pb-20">
-            <h2 className="text-lg font-black mb-6">Paramètres</h2>
+            <h2 className="text-lg font-black mb-6">Settings</h2>
             <SettingsSection site={data.site} onSave={handleSave} onDelete={handleDelete} onUnpublish={handleUnpublish} plan={plan} />
           </section>
         </main>

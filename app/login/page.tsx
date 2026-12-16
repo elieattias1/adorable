@@ -95,17 +95,17 @@ export default function LoginPage() {
             <div className="mb-8">
               <h1 className="text-3xl font-black mb-2 text-gray-950">
                 {mode === "login"
-                  ? "Bienvenue 👋"
+                  ? "Welcome back 👋"
                   : mode === "signup"
-                    ? "Crée ton compte"
-                    : "Mot de passe oublié"}
+                    ? "Create your account"
+                    : "Forgot password"}
               </h1>
               <p className="text-gray-500 text-sm">
                 {mode === "login"
-                  ? "Connecte-toi pour accéder à tes sites."
+                  ? "Log in to access your sites."
                   : mode === "signup"
-                    ? "Un site offert, sans CB."
-                    : "On t'envoie un lien pour réinitialiser ton mot de passe."}
+                    ? "Your first site is free. No credit card."
+                    : "We'll send you a link to reset your password."}
               </p>
             </div>
 
@@ -113,17 +113,17 @@ export default function LoginPage() {
               <div className="bg-green-50 border border-green-200 rounded-2xl p-6 text-center">
                 <div className="text-2xl mb-2">📬</div>
                 <h3 className="font-bold mb-1 text-gray-950">
-                  Vérifie tes emails !
+                  Check your inbox!
                 </h3>
                 <p className="text-sm text-gray-500">
                   {mode === "forgot" ? (
                     <>
-                      Un lien de réinitialisation a été envoyé à{" "}
+                      A reset link was sent to{" "}
                       <strong>{email}</strong>.
                     </>
                   ) : (
                     <>
-                      Un lien de confirmation t'a été envoyé à{" "}
+                      A confirmation link was sent to{" "}
                       <strong>{email}</strong>.
                     </>
                   )}
@@ -136,7 +136,7 @@ export default function LoginPage() {
                     }}
                     className="mt-4 text-xs text-violet-600 hover:underline"
                   >
-                    Retour à la connexion
+                    Back to login
                   </button>
                 )}
               </div>
@@ -154,12 +154,12 @@ export default function LoginPage() {
                     <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
                     <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                   </svg>
-                  Continuer avec Google
+                  Continue with Google
                 </button>
 
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-px bg-gray-200" />
-                  <span className="text-xs text-gray-400">ou</span>
+                  <span className="text-xs text-gray-400">or</span>
                   <div className="flex-1 h-px bg-gray-200" />
                 </div> */}
 
@@ -172,7 +172,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    placeholder="toi@exemple.com"
+                    placeholder="you@example.com"
                     className="w-full bg-white border border-gray-200 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/10 rounded-xl px-4 py-3 text-gray-900 outline-none transition-all text-sm"
                   />
                 </div>
@@ -180,7 +180,7 @@ export default function LoginPage() {
                 {mode !== "forgot" && (
                   <div>
                     <label className="text-xs text-gray-500 mb-1.5 block font-medium">
-                      Mot de passe
+                      Password
                     </label>
                     <input
                       type="password"
@@ -208,11 +208,11 @@ export default function LoginPage() {
                   {loading ? (
                     <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   ) : mode === "forgot" ? (
-                    "Envoyer le lien"
+                    "Send link"
                   ) : mode === "login" ? (
-                    "Se connecter"
+                    "Log in"
                   ) : (
-                    "Créer mon compte"
+                    "Create my account"
                   )}
                 </button>
 
@@ -227,7 +227,7 @@ export default function LoginPage() {
                       }}
                       className="hover:text-gray-700 transition-colors"
                     >
-                      Mot de passe oublié ?
+                      Forgot password?
                     </button>
                   ) : (
                     <span />
@@ -240,21 +240,21 @@ export default function LoginPage() {
                     className="hover:text-gray-700 transition-colors"
                   >
                     {mode === "login"
-                      ? "Pas de compte ? S'inscrire"
-                      : "Déjà inscrit ? Se connecter"}
+                      ? "No account? Sign up"
+                      : "Already have an account? Log in"}
                   </button>
                 </div>
               </form>
             )}
 
             <p className="text-center text-xs text-gray-400 mt-6">
-              En continuant, tu acceptes nos{" "}
+              By continuing, you agree to our{" "}
               <a href="/terms" className="text-gray-600 hover:underline">
-                CGU
+                Terms of Service
               </a>{" "}
-              et notre{" "}
+              and{" "}
               <a href="/privacy" className="text-gray-600 hover:underline">
-                Politique de confidentialité
+                Privacy Policy
               </a>
               .
             </p>
@@ -273,22 +273,22 @@ export default function LoginPage() {
           <div className="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none">
             <div className="bg-white/80 backdrop-blur-md rounded-2xl px-8 py-6 border border-gray-200 text-center shadow-lg">
               <p className="text-xs text-gray-400 uppercase tracking-widest mb-2">
-                Propulsé par l'IA
+                Powered by AI
               </p>
               <h2 className="text-2xl font-black mb-1 text-gray-950">
-                Décris.{" "}
+                Describe it.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-500">
-                  Adorable construit.
+                  Adorable builds it.
                 </span>
               </h2>
               <p className="text-xs text-gray-500">
-                Restaurant, portfolio, SaaS, boutique…
+                Restaurant, portfolio, SaaS, online store…
               </p>
               <div className="flex gap-6 mt-5 pt-4 border-t border-gray-100 justify-center">
                 {[
-                  ["< 1 min", "pour créer"],
-                  ["∞", "modifs"],
-                  ["0€", "pour commencer"],
+                  ["< 1 min", "to build"],
+                  ["∞", "edits"],
+                  ["$0", "to get started"],
                 ].map(([v, l]) => (
                   <div key={v} className="text-center">
                     <div className="text-base font-black text-gray-950">

@@ -26,11 +26,11 @@ function formatDate(dateStr: string) {
   const hours = Math.floor(diff / 3600000)
   const days = Math.floor(diff / 86400000)
 
-  if (mins < 1) return 'À l\'instant'
-  if (mins < 60) return `Il y a ${mins} min`
-  if (hours < 24) return `Il y a ${hours}h`
-  if (days < 7) return `Il y a ${days}j`
-  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+  if (mins < 1) return 'Just now'
+  if (mins < 60) return `${mins} min ago`
+  if (hours < 24) return `${hours}h ago`
+  if (days < 7) return `${days}d ago`
+  return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' })
 }
 
 export default function VersionPanel({ versions, isPro, onRestore, onClose, onUpgrade }: VersionPanelProps) {
@@ -55,7 +55,7 @@ export default function VersionPanel({ versions, isPro, onRestore, onClose, onUp
       <div className="flex-1 overflow-y-auto py-2 min-h-0">
         {versions.length === 0 ? (
           <div className="px-4 py-8 text-center text-gray-400 text-sm">
-            Aucune version sauvegardée
+            No saved versions
           </div>
         ) : (
           <ul className="divide-y divide-gray-100">
@@ -86,7 +86,7 @@ export default function VersionPanel({ versions, isPro, onRestore, onClose, onUp
                         className="flex-shrink-0 flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg bg-gray-100 text-gray-500 hover:text-gray-900 hover:bg-gray-200 transition-all"
                       >
                         <RotateCcw className="w-3 h-3" />
-                        Restaurer
+                        Restore
                       </button>
                     )}
                   </div>
@@ -101,13 +101,13 @@ export default function VersionPanel({ versions, isPro, onRestore, onClose, onUp
       {!isPro && versions.length >= FREE_VERSION_LIMIT && (
         <div className="flex-shrink-0 px-4 py-3 border-t border-gray-200">
           <p className="text-xs text-gray-500 mb-2">
-            Les versions au-delà de {FREE_VERSION_LIMIT} sont réservées au plan Pro.
+            Versions beyond {FREE_VERSION_LIMIT} are available on the Pro plan.
           </p>
           <button
             onClick={onUpgrade}
             className="w-full py-2 rounded-lg bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white text-xs font-bold transition-all"
           >
-            Passer à Pro
+            Upgrade to Pro
           </button>
         </div>
       )}

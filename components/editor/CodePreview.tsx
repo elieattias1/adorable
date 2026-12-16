@@ -137,8 +137,8 @@ const EMPTY_SRCDOC = `<!DOCTYPE html>
 <body style="margin:0;background:#0f0f13;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:system-ui">
 <div style="text-align:center;max-width:360px;padding:0 24px">
   <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:24px">⚡</div>
-  <h2 style="color:#fff;font-size:18px;font-weight:800;margin:0 0 8px;letter-spacing:-0.3px">Ton site apparaîtra ici</h2>
-  <p style="color:#555;font-size:13px;margin:0;line-height:1.6">Décris ton activité dans le chat<br>et Adorable génère ton site en quelques secondes.</p>
+  <h2 style="color:#fff;font-size:18px;font-weight:800;margin:0 0 8px;letter-spacing:-0.3px">Your site will appear here</h2>
+  <p style="color:#555;font-size:13px;margin:0;line-height:1.6">Describe your business in the chat<br>and Adorable builds your site in seconds.</p>
 </div>
 </body></html>`
 
@@ -199,7 +199,7 @@ async function codeToSrcdoc(tsxCode: string): Promise<string> {
     const msg = String(err.message).replace(/</g, '&lt;').replace(/>/g, '&gt;')
     return `<!DOCTYPE html><html><head>${BASE_HEAD}</head>
 <body style="margin:0;background:#0f0f13">
-<pre style="color:#f87171;padding:24px;font-size:12px;font-family:monospace;white-space:pre-wrap">Erreur de compilation :\n${msg}</pre>
+<pre style="color:#f87171;padding:24px;font-size:12px;font-family:monospace;white-space:pre-wrap">Compilation error:\n${msg}</pre>
 </body></html>`
   }
 
@@ -220,7 +220,7 @@ window.addEventListener('unhandledrejection', function(e) {
 // ES module load errors fire on the document in capture phase
 window.addEventListener('error', function(e) {
   if (e.target && e.target.tagName === 'SCRIPT') {
-    window._re('Import', 'Impossible de charger un module CDN. Vérifie ta connexion.');
+    window._re('Import', 'Could not load a CDN module. Check your connection.');
   }
 }, true);
 // Fallback: IntersectionObserver unreliable in sandboxed iframes — force visible after 2s
@@ -296,7 +296,7 @@ try {
 </script>`
 
   const srcdoc = `<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>${NAV_LOCK}${BASE_HEAD}</head>
 <body>
 <div id="root"></div>
@@ -333,7 +333,7 @@ function StreamingOverlay({ code }: { code: string }) {
         <span className="text-gray-500 text-[11px] ml-2">App.tsx</span>
         <div className="ml-auto flex items-center gap-2 text-violet-400 text-[11px]">
           <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
-          Génération…
+          Generating…
         </div>
       </div>
 
@@ -354,8 +354,8 @@ function StreamingOverlay({ code }: { code: string }) {
       </div>
 
       <div className="flex items-center justify-between px-4 py-1.5 border-t border-white/8 text-[10px] text-gray-600 flex-shrink-0 bg-gray-900">
-        <span>{lines.length} lignes</span>
-        <span>{code.length.toLocaleString()} caractères</span>
+        <span>{lines.length} lines</span>
+        <span>{code.length.toLocaleString('en-US')} characters</span>
       </div>
     </div>
   )
@@ -436,9 +436,9 @@ export default function CodePreview({ code, isGenerating, isWaitingForGeneration
     codeToSrcdoc(code).then(doc => {
       if (cancelled) return
       applyDoc(doc)
-      if (doc.includes('Erreur de compilation')) {
+      if (doc.includes('Compilation error')) {
         // Extract first line of the error message for the toast
-        const match = doc.match(/Erreur de compilation\s*:\n?([^\n<]{0,200})/)
+        const match = doc.match(/Compilation error\s*:\n?([^\n<]{0,200})/)
         onErrorRef.current?.(`Compilation: ${match?.[1] ?? 'Babel error'}`)
       }
     })
@@ -452,7 +452,7 @@ export default function CodePreview({ code, isGenerating, isWaitingForGeneration
       {isGenerating && !showStreaming && (
         <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-violet-900/80 backdrop-blur-sm border border-violet-700/50 px-3 py-1.5 rounded-full text-xs text-violet-200 pointer-events-none">
           <div className="w-3 h-3 border border-violet-400 border-t-transparent rounded-full animate-spin" />
-          L'agent modifie le site…
+          The agent is editing your site…
         </div>
       )}
 
@@ -463,8 +463,8 @@ export default function CodePreview({ code, isGenerating, isWaitingForGeneration
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-pink-600 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-violet-500/30">
               <span className="text-2xl">⚡</span>
             </div>
-            <h2 className="text-white font-black text-lg mb-2">Génération en cours…</h2>
-            <p className="text-gray-500 text-sm leading-relaxed mb-6">Adorable construit ton site.<br/>Ça prend environ 30 secondes.</p>
+            <h2 className="text-white font-black text-lg mb-2">Generating…</h2>
+            <p className="text-gray-500 text-sm leading-relaxed mb-6">Adorable is building your site.<br/>It takes about 30 seconds.</p>
             <div className="flex items-center justify-center gap-1.5">
               {[0, 1, 2, 3, 4].map(i => (
                 <div

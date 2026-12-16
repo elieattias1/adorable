@@ -97,7 +97,7 @@ export async function PUT(req: NextRequest) {
       .eq('id', user.id)
       .single()
     if (!profile?.stripe_connect_onboarded) {
-      return NextResponse.json({ error: 'Complète d\'abord la configuration Stripe' }, { status: 403 })
+      return NextResponse.json({ error: 'Please finish your Stripe setup first' }, { status: 403 })
     }
   }
 

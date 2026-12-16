@@ -31,13 +31,13 @@ type OrderStatus = 'pending' | 'preparing' | 'ready' | 'delivered' | 'cancelled'
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; icon: React.ElementType }> = {
-  pending_payment: { label: 'Paiement en cours', color: 'text-violet-700', bg: 'bg-violet-50 border-violet-200', icon: Clock },
-  pending:   { label: 'En attente',   color: 'text-amber-700',  bg: 'bg-amber-50 border-amber-200',   icon: Clock },
-  paid:      { label: 'Payé',         color: 'text-amber-700',  bg: 'bg-amber-50 border-amber-200',   icon: Clock },
-  preparing: { label: 'En prépa',     color: 'text-blue-700',   bg: 'bg-blue-50 border-blue-200',     icon: ChefHat },
-  ready:     { label: 'Prêt',         color: 'text-green-700',  bg: 'bg-green-50 border-green-200',   icon: CheckCircle },
-  delivered: { label: 'Récupéré',     color: 'text-gray-500',   bg: 'bg-gray-50 border-gray-200',     icon: Bike },
-  cancelled: { label: 'Annulé',       color: 'text-red-600',    bg: 'bg-red-50 border-red-200',       icon: XCircle },
+  pending_payment: { label: 'Awaiting payment', color: 'text-violet-700', bg: 'bg-violet-50 border-violet-200', icon: Clock },
+  pending:   { label: 'New',          color: 'text-amber-700',  bg: 'bg-amber-50 border-amber-200',   icon: Clock },
+  paid:      { label: 'Paid',         color: 'text-amber-700',  bg: 'bg-amber-50 border-amber-200',   icon: Clock },
+  preparing: { label: 'Preparing',    color: 'text-blue-700',   bg: 'bg-blue-50 border-blue-200',     icon: ChefHat },
+  ready:     { label: 'Ready',        color: 'text-green-700',  bg: 'bg-green-50 border-green-200',   icon: CheckCircle },
+  delivered: { label: 'Picked up',    color: 'text-gray-500',   bg: 'bg-gray-50 border-gray-200',     icon: Bike },
+  cancelled: { label: 'Cancelled',    color: 'text-red-600',    bg: 'bg-red-50 border-red-200',       icon: XCircle },
 }
 
 const STATUS_NEXT: Record<string, OrderStatus | null> = {
@@ -49,17 +49,17 @@ const STATUS_NEXT: Record<string, OrderStatus | null> = {
 }
 
 const STATUS_NEXT_LABEL: Record<string, string> = {
-  pending:   '→ En préparation',
-  preparing: '→ Prêt à récupérer',
-  ready:     '→ Récupéré',
+  pending:   '→ Start preparing',
+  preparing: '→ Ready for pickup',
+  ready:     '→ Picked up',
 }
 
 function formatPrice(cents: number) {
-  return (cents / 100).toFixed(2).replace('.', ',') + ' €'
+  return '$' + (cents / 100).toFixed(2)
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleString('fr-FR', {
+  return new Date(iso).toLocaleString('en-US', {
     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
   })
 }
@@ -99,7 +99,7 @@ function OrderCard({ order, onStatusChange }: { order: Order; onStatusChange: (i
           </div>
           <p className="text-xs text-gray-500 mt-0.5">
             {formatDate(order.created_at)}
-            {order.pickup_at && <span className="ml-2 text-orange-600 font-medium">Retrait {formatDate(order.pickup_at)}</span>}
+            {order.pickup_at && <span className="ml-2 text-orange-600 font-medium">Pickup {formatDate(order.pickup_at)}</span>}
           </p>
         </div>
 
@@ -118,7 +118,7 @@ function OrderCard({ order, onStatusChange }: { order: Order; onStatusChange: (i
             {order.customer_phone && <p>📞 {order.customer_phone}</p>}
             {order.pickup_at && (
               <p className="text-violet-700 font-semibold mt-1">
-                🕐 Retrait : {new Date(order.pickup_at).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                🕐 Pickup: {new Date(order.pickup_at).toLocaleString('en-US', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
               </p>
             )}
             {order.note && (
@@ -164,7 +164,7 @@ function OrderCard({ order, onStatusChange }: { order: Order; onStatusChange: (i
                 disabled={updating}
                 className="px-3 py-2 rounded-lg border border-red-200 text-red-600 text-xs hover:bg-red-50 disabled:opacity-50 transition-colors"
               >
-                Annuler
+                Cancel
               </button>
             )}
           </div>
@@ -214,11 +214,11 @@ export default function OrdersPanel({ siteId }: { siteId: string }) {
       <div className="flex items-center justify-between gap-3">
         <div className="flex gap-1.5 flex-wrap">
           {[
-            { key: 'active',    label: `En cours${activeCount ? ` (${activeCount})` : ''}` },
-            { key: 'all',       label: 'Toutes' },
-            { key: 'pending',   label: 'En attente' },
-            { key: 'preparing', label: 'En prépa' },
-            { key: 'ready',     label: 'Prêtes' },
+            { key: 'active',    label: `Active${activeCount ? ` (${activeCount})` : ''}` },
+            { key: 'all',       label: 'All' },
+            { key: 'pending',   label: 'New' },
+            { key: 'preparing', label: 'Preparing' },
+            { key: 'ready',     label: 'Ready' },
           ].map(f => (
             <button
               key={f.key}
@@ -236,7 +236,7 @@ export default function OrdersPanel({ siteId }: { siteId: string }) {
         <button
           onClick={load}
           className="p-1.5 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors"
-          title="Rafraîchir"
+          title="Refresh"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -244,11 +244,11 @@ export default function OrdersPanel({ siteId }: { siteId: string }) {
 
       {/* List */}
       {loading ? (
-        <div className="flex items-center justify-center py-12 text-gray-400 text-sm">Chargement…</div>
+        <div className="flex items-center justify-center py-12 text-gray-400 text-sm">Loading…</div>
       ) : visible.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-12 gap-2 text-gray-400">
           <Package className="w-8 h-8" />
-          <p className="text-sm">Aucune commande</p>
+          <p className="text-sm">No orders yet</p>
         </div>
       ) : (
         <div className="flex flex-col gap-2">

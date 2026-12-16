@@ -55,7 +55,7 @@ export default function PreviewPane({ schema, siteId, mode, isGenerating, editMo
         <div className="absolute inset-0 z-10 bg-gray-950/60 backdrop-blur-sm flex items-center justify-center">
           <div className="flex flex-col items-center gap-3 text-center">
             <div className="w-8 h-8 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-gray-400">Adorable génère…</p>
+            <p className="text-sm text-gray-400">Adorable is generating…</p>
           </div>
         </div>
       )}
@@ -69,7 +69,7 @@ export default function PreviewPane({ schema, siteId, mode, isGenerating, editMo
                 src="/preview"
                 onLoad={handleIframeLoad}
                 className="w-full h-full border-0"
-                title="Aperçu du site"
+                title="Site preview"
               />
             </div>
           )}
@@ -79,7 +79,7 @@ export default function PreviewPane({ schema, siteId, mode, isGenerating, editMo
               src="/preview"
               onLoad={handleIframeLoad}
               className="w-full h-full border-0"
-              title="Aperçu du site"
+              title="Site preview"
             />
           )}
         </div>
@@ -89,8 +89,8 @@ export default function PreviewPane({ schema, siteId, mode, isGenerating, editMo
             <Globe className="w-7 h-7 text-gray-600" />
           </div>
           <div>
-            <p className="text-gray-400 font-medium">Aucun aperçu pour l'instant</p>
-            <p className="text-gray-600 text-sm mt-1">Envoie un message pour générer ton site</p>
+            <p className="text-gray-400 font-medium">No preview yet</p>
+            <p className="text-gray-600 text-sm mt-1">Send a message to generate your site</p>
           </div>
         </div>
       )}

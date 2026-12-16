@@ -11,7 +11,7 @@ export const AGENT_TOOLS: Anthropic.Tool[] = [
 
 ⚠️  ONLY use this for:
 - Creating the initial site (no existing code)
-- Full redesigns: user says "recommence", "refais tout", "change complètement le style"
+- Full redesigns: user says "start over", "redo everything", "completely change the style"
 - Global theme changes (dark↔light, complete color palette swap)
 
 🚫 NEVER use this for:
@@ -142,7 +142,7 @@ Much faster than write_code for additions — use this instead.`,
     name: 'scrape_website',
     description: `Scrapes an external website and returns its content, structure, and design metadata.
 Use when the user wants to copy/replicate a website or use it as visual reference.
-IMPORTANT: If the user's message already contains "[Contenu extrait]" for a URL, that URL has already been scraped — do NOT call this tool for it again.
+IMPORTANT: If the user's message already contains "[Extracted content]" for a URL, that URL has already been scraped — do NOT call this tool for it again.
 After scraping, use write_code to create a similar site inspired by the data.`,
     input_schema: {
       type: 'object',
@@ -195,14 +195,14 @@ export async function executeTool(
 
       case 'write_code': {
         const code = toolInput.code
-        if (!code || typeof code !== 'string') return { error: 'Code invalide ou manquant' }
+        if (!code || typeof code !== 'string') return { error: 'Invalid or missing code' }
         return { code: code.trim(), note: toolInput.note as string }
       }
 
       case 'edit_code': {
-        if (!currentCode) return { error: 'Pas de code existant à modifier' }
+        if (!currentCode) return { error: 'No existing code to edit' }
         const edits = toolInput.edits as Array<{ search: string; replace: string }>
-        if (!Array.isArray(edits) || edits.length === 0) return { error: 'Aucune modification fournie' }
+        if (!Array.isArray(edits) || edits.length === 0) return { error: 'No edits provided' }
 
         let result = currentCode
         const failures: string[] = []
@@ -217,9 +217,9 @@ export async function executeTool(
         }
 
         if (failures.length > 0 && result === currentCode) {
-          return { error: `Texte introuvable : ${failures.join(', ')}` }
+          return { error: `Text not found: ${failures.join(', ')}` }
         }
-        const note = ((toolInput.note as string) || '') + (failures.length ? ` (${failures.length} édit(s) ignoré(s))` : '')
+        const note = ((toolInput.note as string) || '') + (failures.length ? ` (${failures.length} edit(s) skipped)` : '')
         return { code: result, note }
       }
 
@@ -228,14 +228,14 @@ export async function executeTool(
 
       case 'remove_section': {
         const component = toolInput.component as string
-        if (!component) return { error: 'Nom du composant manquant' }
-        if (!currentCode) return { error: 'Pas de code existant' }
+        if (!component) return { error: 'Missing component name' }
+        if (!currentCode) return { error: 'No existing code' }
 
         let result = removeFunctionBody(currentCode, component)
         result = result.replace(new RegExp(`[ \t]*<${component}[^>]*/>\n?`, 'g'), '')
         result = result.replace(new RegExp(`[ \t]*<${component}[^>]*>[\\s\\S]*?</${component}>\n?`, 'g'), '')
 
-        if (result === currentCode) return { error: `Composant "${component}" introuvable. Vérifie le nom exact.` }
+        if (result === currentCode) return { error: `Component "${component}" not found. Check the exact name.` }
         return { code: result, note: toolInput.note as string }
       }
 
@@ -243,23 +243,23 @@ export async function executeTool(
         const sectionCode = (toolInput.code as string)?.trim()
         const anchor      = toolInput.anchor as string
         const position    = (toolInput.position as 'before' | 'after') ?? 'before'
-        if (!sectionCode) return { error: 'code requis' }
-        if (!anchor)      return { error: 'anchor requis' }
-        if (!currentCode) return { error: 'Pas de code existant' }
+        if (!sectionCode) return { error: 'code is required' }
+        if (!anchor)      return { error: 'anchor is required' }
+        if (!currentCode) return { error: 'No existing code' }
 
         const nameMatch = /function\s+(\w+)\s*[(<]/.exec(sectionCode)
-        if (!nameMatch) return { error: 'Le code doit contenir une fonction nommée, ex: function NewSection() {...}' }
+        if (!nameMatch) return { error: 'The code must contain a named function, e.g. function NewSection() {...}' }
         const newName = nameMatch[1]
 
         const appMarker = '\nexport default function App('
         const appIdx    = currentCode.indexOf(appMarker)
-        if (appIdx === -1) return { error: 'export default function App() introuvable dans le code' }
+        if (appIdx === -1) return { error: 'export default function App() not found in the code' }
 
         let result = currentCode.slice(0, appIdx) + '\n\n' + sectionCode + currentCode.slice(appIdx)
 
         const anchorTag = `<${anchor}`
         const anchorIdx = result.indexOf(anchorTag, appIdx)
-        if (anchorIdx === -1) return { error: `Anchor "${anchor}" introuvable dans le JSX de App()` }
+        if (anchorIdx === -1) return { error: `Anchor "${anchor}" not found in the App() JSX` }
 
         const newJSX = `\n              <${newName} />`
         if (position === 'before') {
@@ -288,20 +288,20 @@ export async function executeTool(
 
       case 'scrape_website': {
         const rawUrl = (toolInput.url as string)?.trim()
-        if (!rawUrl) return { error: 'URL manquante' }
+        if (!rawUrl) return { error: 'Missing URL' }
         const normalizedUrl = rawUrl.startsWith('http') ? rawUrl : `https://${rawUrl}`
-        try { new URL(normalizedUrl) } catch { return { error: `URL invalide : "${rawUrl}"` } }
+        try { new URL(normalizedUrl) } catch { return { error: `Invalid URL: "${rawUrl}"` } }
 
         // Simple HTTP fetch first (works in production)
         const simpleResult = await scrapeUrlSimple(normalizedUrl)
         if (simpleResult) {
-          return { info: `${simpleResult}\n\n─────\nScraping terminé. Utilise write_code pour recréer ce site en t'inspirant du contenu, des titres et de la structure ci-dessus.` }
+          return { info: `${simpleResult}\n\n─────\nScraping complete. Use write_code to recreate this site, drawing on the content, headings and structure above. Write the new site's copy in English.` }
         }
 
         // Fallback: Playwright
         const playwrightResult = await scrapeUrlPlaywright(normalizedUrl)
-        if (!playwrightResult.ok) return { error: `Impossible de scraper ${normalizedUrl} : ${playwrightResult.error}` }
-        return { info: `${formatScrapeForAgent(playwrightResult, normalizedUrl)}\n\n─────\nScraping terminé. Utilise write_code pour recréer ce site en t'inspirant du contenu, des titres, des couleurs et de la structure ci-dessus.` }
+        if (!playwrightResult.ok) return { error: `Could not scrape ${normalizedUrl}: ${playwrightResult.error}` }
+        return { info: `${formatScrapeForAgent(playwrightResult, normalizedUrl)}\n\n─────\nScraping complete. Use write_code to recreate this site, drawing on the content, headings, colors and structure above. Write the new site's copy in English.` }
       }
 
       case 'search_unsplash': {
@@ -310,7 +310,7 @@ export async function executeTool(
         const accessKey = process.env.UNSPLASH_ACCESS_KEY
 
         if (!accessKey) {
-          return { info: `Clé Unsplash non configurée (UNSPLASH_ACCESS_KEY). Utilise les URLs du design system déjà fournies.` }
+          return { info: `Unsplash key not configured (UNSPLASH_ACCESS_KEY). Use the design system URLs already provided.` }
         }
 
         const resp = await fetch(
@@ -321,17 +321,17 @@ export async function executeTool(
 
         const data   = await resp.json() as { results: Array<{ urls: { raw: string }; alt_description: string }> }
         const photos = data.results ?? []
-        if (photos.length === 0) return { error: `Aucune photo trouvée pour "${query}"` }
+        if (photos.length === 0) return { error: `No photos found for "${query}"` }
 
         const lines = photos.map((p, i) => {
           const url = `${p.urls.raw}&w=1200&h=800&fit=crop&q=80`
           return `${i + 1}. ${url}${p.alt_description ? `  ← ${p.alt_description}` : ''}`
         })
-        return { info: `Photos Unsplash pour "${query}" :\n${lines.join('\n')}\n\nUtilise edit_code pour remplacer les URLs existantes dans le code.` }
+        return { info: `Unsplash photos for "${query}":\n${lines.join('\n')}\n\nUse edit_code to replace the existing URLs in the code.` }
       }
 
       default:
-        return { error: `Outil inconnu : ${toolName}` }
+        return { error: `Unknown tool: ${toolName}` }
     }
   } catch (err: unknown) {
     return { error: err instanceof Error ? err.message : String(err) }
@@ -342,13 +342,13 @@ export async function executeTool(
 
 export function getToolMeta(toolName: string, input: Record<string, unknown>): { icon: string; label: string } {
   switch (toolName) {
-    case 'write_code':    return { icon: '⚡',  label: `Écriture du code : ${input.note || 'site complet'}` }
-    case 'edit_code':     return { icon: '✏️',  label: `Modification : ${input.note || (Array.isArray(input.edits) ? input.edits.length + ' edit(s)' : '')}` }
-    case 'ask_user':      return { icon: '💬',  label: 'Question de clarification' }
+    case 'write_code':    return { icon: '⚡',  label: `Writing code: ${input.note || 'full site'}` }
+    case 'edit_code':     return { icon: '✏️',  label: `Editing: ${input.note || (Array.isArray(input.edits) ? input.edits.length + ' edit(s)' : '')}` }
+    case 'ask_user':      return { icon: '💬',  label: 'Clarifying question' }
     case 'scrape_website':return { icon: '🌐',  label: `Scraping : ${input.url}` }
-    case 'remove_section':return { icon: '🗑️', label: `Suppression : ${input.component || 'section'}` }
-    case 'add_section':   return { icon: '➕',  label: `Ajout section : ${input.note || 'nouvelle section'}` }
-    case 'search_unsplash':return { icon: '🖼️', label: `Recherche photos : "${input.query}"` }
+    case 'remove_section':return { icon: '🗑️', label: `Removing: ${input.component || 'section'}` }
+    case 'add_section':   return { icon: '➕',  label: `Adding section: ${input.note || 'new section'}` }
+    case 'search_unsplash':return { icon: '🖼️', label: `Searching photos: "${input.query}"` }
     default:              return { icon: '🔧',  label: toolName }
   }
 }

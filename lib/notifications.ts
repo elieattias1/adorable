@@ -42,12 +42,12 @@ interface NotificationPayload {
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 
 function formatPrice(cents: number) {
-  return (cents / 100).toFixed(2).replace('.', ',') + ' €'
+  return '$' + (cents / 100).toFixed(2)
 }
 
 function formatPickup(pickupAt: string | null | undefined) {
-  if (!pickupAt) return 'Dès que possible'
-  return new Date(pickupAt).toLocaleString('fr-FR', {
+  if (!pickupAt) return 'As soon as possible'
+  return new Date(pickupAt).toLocaleString('en-US', {
     weekday: 'long', day: 'numeric', month: 'long',
     hour: '2-digit', minute: '2-digit',
   })
@@ -61,27 +61,27 @@ async function sendOrderEmail(payload: NotificationPayload) {
   const html = `
 <div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; color: #1a1a1a;">
   <div style="background: #c2410c; padding: 24px 32px; border-radius: 12px 12px 0 0;">
-    <h1 style="color: white; margin: 0; font-size: 20px;">🥐 Nouvelle commande — ${payload.siteName}</h1>
+    <h1 style="color: white; margin: 0; font-size: 20px;">🥐 New order — ${payload.siteName}</h1>
   </div>
   <div style="background: #fffbf5; padding: 32px; border: 1px solid #fed7aa; border-top: none; border-radius: 0 0 12px 12px;">
 
     <p style="margin: 0 0 20px; font-size: 16px; font-weight: 600;">
-      Commande #${payload.orderId.slice(0, 8).toUpperCase()}
+      Order #${payload.orderId.slice(0, 8).toUpperCase()}
     </p>
 
     <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
-      <tr><td style="padding: 4px 0; color: #666; width: 140px;">Client</td>
+      <tr><td style="padding: 4px 0; color: #666; width: 140px;">Customer</td>
           <td style="padding: 4px 0; font-weight: 500;">${payload.customerName}</td></tr>
       <tr><td style="padding: 4px 0; color: #666;">Email</td>
           <td style="padding: 4px 0;">${payload.customerEmail}</td></tr>
-      ${payload.customerPhone ? `<tr><td style="padding: 4px 0; color: #666;">Téléphone</td>
+      ${payload.customerPhone ? `<tr><td style="padding: 4px 0; color: #666;">Phone</td>
           <td style="padding: 4px 0;">${payload.customerPhone}</td></tr>` : ''}
-      <tr><td style="padding: 4px 0; color: #666;">Retrait</td>
+      <tr><td style="padding: 4px 0; color: #666;">Pickup</td>
           <td style="padding: 4px 0; font-weight: 500;">${formatPickup(payload.pickupAt)}</td></tr>
     </table>
 
     <div style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
-      <p style="margin: 0 0 10px; font-weight: 600; font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 0.05em;">Articles</p>
+      <p style="margin: 0 0 10px; font-weight: 600; font-size: 14px; color: #666; text-transform: uppercase; letter-spacing: 0.05em;">Items</p>
       ${payload.items.map(i => `
         <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 15px;">
           <span>${i.quantity}× ${i.name}</span>
@@ -94,11 +94,11 @@ async function sendOrderEmail(payload: NotificationPayload) {
     </div>
 
     ${payload.note ? `<div style="background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;">
-      <p style="margin: 0; font-size: 14px;"><strong>Note du client :</strong> ${payload.note}</p>
+      <p style="margin: 0; font-size: 14px;"><strong>Customer note:</strong> ${payload.note}</p>
     </div>` : ''}
 
     <p style="margin: 0; color: #999; font-size: 13px;">
-      Paiement au retrait. Contactez le client si besoin : ${payload.customerEmail}${payload.customerPhone ? ` / ${payload.customerPhone}` : ''}
+      Payment at pickup. Contact the customer if needed: ${payload.customerEmail}${payload.customerPhone ? ` / ${payload.customerPhone}` : ''}
     </p>
   </div>
 </div>`
@@ -106,7 +106,7 @@ async function sendOrderEmail(payload: NotificationPayload) {
   await resend.emails.send({
     from:    FROM_EMAIL,
     to:      payload.ownerEmail,
-    subject: `🥐 Nouvelle commande — ${payload.customerName} — ${formatPrice(payload.totalCents)}`,
+    subject: `🥐 New order — ${payload.customerName} — ${formatPrice(payload.totalCents)}`,
     html,
   })
 }
@@ -116,13 +116,13 @@ async function sendOrderEmail(payload: NotificationPayload) {
 function buildSmsBody(payload: NotificationPayload): string {
   const itemSummary = payload.items.map(i => `${i.quantity}× ${i.name}`).join(', ')
   return [
-    `🥐 Nouvelle commande – ${payload.siteName}`,
-    `Client : ${payload.customerName}`,
-    `Articles : ${itemSummary}`,
-    `Total : ${formatPrice(payload.totalCents)}`,
-    `Retrait : ${formatPickup(payload.pickupAt)}`,
-    payload.note ? `Note : ${payload.note}` : null,
-    `Contact : ${payload.customerPhone ?? payload.customerEmail}`,
+    `🥐 New order – ${payload.siteName}`,
+    `Customer: ${payload.customerName}`,
+    `Items: ${itemSummary}`,
+    `Total: ${formatPrice(payload.totalCents)}`,
+    `Pickup: ${formatPickup(payload.pickupAt)}`,
+    payload.note ? `Note: ${payload.note}` : null,
+    `Contact: ${payload.customerPhone ?? payload.customerEmail}`,
   ].filter(Boolean).join('\n')
 }
 

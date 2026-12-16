@@ -36,11 +36,11 @@ function SuccessContent() {
   }, [orderId])
 
   const formatPrice = (cents: number) =>
-    (cents / 100).toFixed(2).replace('.', ',') + ' €'
+    '$' + (cents / 100).toFixed(2)
 
   const formatPickup = (iso: string | null) => {
-    if (!iso) return 'Dès que possible'
-    return new Date(iso).toLocaleString('fr-FR', {
+    if (!iso) return 'As soon as possible'
+    return new Date(iso).toLocaleString('en-US', {
       weekday: 'long', day: 'numeric', month: 'long',
       hour: '2-digit', minute: '2-digit',
     })
@@ -54,24 +54,24 @@ function SuccessContent() {
           <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-7 h-7 text-green-600" />
           </div>
-          <h1 className="text-xl font-black text-gray-900 mb-2">Commande confirmée !</h1>
+          <h1 className="text-xl font-black text-gray-900 mb-2">Order confirmed!</h1>
           <p className="text-sm text-gray-500 mb-6">
-            Merci pour votre commande. Vous recevrez un email de confirmation.
+            Thanks for your order! You'll receive a confirmation email.
           </p>
 
           {order ? (
             <div className="bg-gray-50 rounded-xl p-4 text-left space-y-3">
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-500">Commande</span>
+                <span className="text-gray-500">Order</span>
                 <span className="font-mono font-semibold text-gray-900">#{order.id.slice(0, 8).toUpperCase()}</span>
               </div>
               <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-500">Total payé</span>
+                <span className="text-gray-500">Total paid</span>
                 <span className="font-bold text-gray-900">{formatPrice(order.total_cents)}</span>
               </div>
               {order.pickup_at && (
                 <div className="flex justify-between items-start text-sm gap-4">
-                  <span className="text-gray-500 flex-shrink-0">Retrait prévu</span>
+                  <span className="text-gray-500 flex-shrink-0">Pickup time</span>
                   <span className="font-semibold text-violet-700 text-right">{formatPickup(order.pickup_at)}</span>
                 </div>
               )}
@@ -84,7 +84,7 @@ function SuccessContent() {
           ) : (
             <div className="flex items-center justify-center gap-2 text-gray-400 text-sm">
               <div className="w-4 h-4 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
-              Chargement…
+              Loading…
             </div>
           )}
         </div>
@@ -97,7 +97,7 @@ function SuccessContent() {
               className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
             >
               <ShoppingBag className="w-4 h-4" />
-              Retour à la boutique
+              Back to the shop
             </a>
           </div>
         )}

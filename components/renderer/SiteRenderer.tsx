@@ -174,7 +174,7 @@ function ImageWrapper({ path, siteId, editable, children, wrapStyle, btnStyle, f
             }}
           >
             <span style={{ fontSize: '1.2rem' }}>{uploading ? '⏳' : '📷'}</span>
-            {!uploading && <span style={{ fontSize: '0.6rem', color: '#fff', fontFamily: 'system-ui', fontWeight: 600, letterSpacing: '0.03em' }}>REMPLACER</span>}
+            {!uploading && <span style={{ fontSize: '0.6rem', color: '#fff', fontFamily: 'system-ui', fontWeight: 600, letterSpacing: '0.03em' }}>REPLACE</span>}
           </div>
         ) : (
           /* Corner button for larger images */
@@ -199,7 +199,7 @@ function ImageWrapper({ path, siteId, editable, children, wrapStyle, btnStyle, f
               ...btnStyle,
             }}
           >
-            {uploading ? '⏳ Chargement…' : '📷 Remplacer'}
+            {uploading ? '⏳ Loading…' : '📷 Replace'}
           </button>
         )
       )}
@@ -570,7 +570,7 @@ function Pricing({ block, meta, editable, idx }: { block: PricingBlock; meta: Si
                 color: '#fff', padding: '0.75rem', borderRadius: '10px',
                 textDecoration: 'none', fontWeight: 700, fontSize: '0.9rem',
               }}>
-                <EditableText value={plan.ctaLabel || 'Commencer'} path={`sections.${idx}.plans.${i}.ctaLabel`} editable={editable} />
+                <EditableText value={plan.ctaLabel || 'Get started'} path={`sections.${idx}.plans.${i}.ctaLabel`} editable={editable} />
               </a>
             </div>
           ))}
@@ -622,20 +622,20 @@ function Contact({ block, meta, editable, idx, siteId }: { block: ContactBlock; 
           status === 'sent' ? (
             <div style={{ marginTop: '2rem', padding: '2rem', textAlign: 'center', background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '12px' }}>
               <div style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>✅</div>
-              <p style={{ fontWeight: 600 }}>Message envoyé !</p>
+              <p style={{ fontWeight: 600 }}>Message sent!</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ marginTop: '2rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {(['name', 'email'] as const).map(n => (
                 <input key={n} name={n} type={n === 'email' ? 'email' : 'text'} required
-                  placeholder={n === 'name' ? 'Nom' : 'Email'}
+                  placeholder={n === 'name' ? 'Name' : 'Email'}
                   style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '10px', padding: '0.85rem 1rem', color: 'var(--text)', fontSize: '0.95rem', outline: 'none', fontFamily: 'inherit' }} />
               ))}
               <textarea name="message" required rows={4} placeholder="Message"
                 style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '10px', padding: '0.85rem 1rem', color: 'var(--text)', fontSize: '0.95rem', resize: 'vertical', outline: 'none', fontFamily: 'inherit' }} />
-              {status === 'error' && <p style={{ color: '#ef4444', fontSize: '0.85rem' }}>Erreur lors de l'envoi.</p>}
+              {status === 'error' && <p style={{ color: '#ef4444', fontSize: '0.85rem' }}>Something went wrong sending your message.</p>}
               <button type="submit" disabled={status === 'sending'} style={{ background: 'var(--primary)', color: '#fff', border: 'none', padding: '0.85rem', borderRadius: '10px', fontWeight: 700, fontSize: '1rem', cursor: 'pointer', fontFamily: 'inherit' }}>
-                {status === 'sending' ? 'Envoi…' : 'Envoyer'}
+                {status === 'sending' ? 'Sending…' : 'Send'}
               </button>
             </form>
           )

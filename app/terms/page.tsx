@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Zap } from "lucide-react";
 
 export const metadata = {
-  title: "Conditions Générales d'Utilisation — Adorable",
-  description: "Conditions générales d'utilisation et mentions légales du service Adorable.",
+  title: "Terms of Service — Adorable",
+  description: "Terms of Service and legal information for Adorable.",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -27,7 +27,7 @@ export default function TermsPage() {
           <span className="font-black text-lg tracking-tight text-gray-950">adorable</span>
         </Link>
         <Link href="/login" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-          Se connecter
+          Log in
         </Link>
       </nav>
 
@@ -35,72 +35,69 @@ export default function TermsPage() {
       <main className="max-w-3xl mx-auto px-6 py-16">
         <div className="mb-12">
           <h1 className="text-4xl font-black mb-3">
-            Conditions Générales d&apos;Utilisation
+            Terms of Service
           </h1>
-          <p className="text-gray-500 text-sm">Dernière mise à jour : avril 2025</p>
+          <p className="text-gray-500 text-sm">Last updated: April 2025</p>
         </div>
 
-        {/* Mentions légales */}
+        {/* Legal information */}
         <div className="bg-white border border-gray-200 rounded-2xl p-6 mb-12">
-          <h2 className="text-base font-bold mb-4 text-gray-950">Mentions légales</h2>
+          <h2 className="text-base font-bold mb-4 text-gray-950">Legal information</h2>
           <div className="text-sm text-gray-500 space-y-1.5">
-            <p><strong className="text-gray-900">Éditeur du service :</strong> Adorable</p>
+            <p><strong className="text-gray-900">Service provider:</strong> Adorable</p>
             <p>
-              <strong className="text-gray-900">Contact :</strong>{" "}
+              <strong className="text-gray-900">Contact:</strong>{" "}
               <a href="mailto:hello@adorable.click" className="text-violet-600 hover:underline">
                 hello@adorable.click
               </a>
             </p>
-            <p><strong className="text-gray-900">Site web :</strong> adorable.click</p>
+            <p><strong className="text-gray-900">Website:</strong> adorable.click</p>
             <p>
-              <strong className="text-gray-900">Hébergement :</strong> Vercel Inc., 340 Pine Street, Suite 701, San Francisco, CA 94104, États-Unis —{" "}
+              <strong className="text-gray-900">Hosting:</strong> Vercel Inc., 340 Pine Street, Suite 701, San Francisco, CA 94104, USA —{" "}
               <a href="https://vercel.com" className="text-violet-600 hover:underline" target="_blank" rel="noopener">
                 vercel.com
               </a>
             </p>
-            <p className="pt-2 text-xs text-gray-400">
-              Directeur de la publication : l&apos;équipe Adorable
-            </p>
           </div>
         </div>
 
-        <Section title="1. Objet">
+        <Section title="1. Purpose">
           <p>
-            Les présentes Conditions Générales d&apos;Utilisation (ci-après «&nbsp;CGU&nbsp;») régissent l&apos;accès et l&apos;utilisation du service Adorable, plateforme de création de sites web par intelligence artificielle, accessible à l&apos;adresse{" "}
-            <span className="text-gray-900">adorable.click</span> (ci-après «&nbsp;le Service&nbsp;»).
+            These Terms of Service (the &quot;Terms&quot;) govern your access to and use of Adorable, an AI-powered website builder available at{" "}
+            <span className="text-gray-900">adorable.click</span> (the &quot;Service&quot;).
           </p>
           <p>
-            L&apos;utilisation du Service implique l&apos;acceptation sans réserve des présentes CGU. Si vous n&apos;acceptez pas ces conditions, vous ne devez pas utiliser le Service.
+            By using the Service, you agree to these Terms. If you do not agree, do not use the Service.
           </p>
         </Section>
 
-        <Section title="2. Description du service">
+        <Section title="2. The Service">
           <p>
-            Adorable est un service SaaS (Software as a Service) permettant à ses utilisateurs de créer, personnaliser et publier des sites web à l&apos;aide d&apos;une interface conversationnelle alimentée par de l&apos;intelligence artificielle.
+            Adorable is a software-as-a-service (SaaS) product that lets you create, customize and publish websites through a conversational, AI-powered interface.
           </p>
-          <p>Le Service comprend notamment :</p>
+          <p>The Service includes:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
-            <li>La génération automatique de sites web à partir de descriptions textuelles</li>
-            <li>Un éditeur conversationnel permettant de modifier les sites</li>
-            <li>L&apos;hébergement des sites publiés sur une URL Adorable</li>
-            <li>La connexion d&apos;un nom de domaine personnalisé (offre payante)</li>
-            <li>La gestion des formulaires de contact</li>
-            <li>L&apos;historique des versions du site</li>
+            <li>Automatic website generation from text descriptions</li>
+            <li>A conversational editor for changing your sites</li>
+            <li>Hosting of published sites on an Adorable URL</li>
+            <li>Custom domain connection (paid plans)</li>
+            <li>Contact form management</li>
+            <li>Site version history</li>
           </ul>
         </Section>
 
-        <Section title="3. Accès au service et création de compte">
+        <Section title="3. Accounts">
           <p>
-            L&apos;accès au Service nécessite la création d&apos;un compte utilisateur. Vous devez fournir une adresse e-mail valide et, le cas échéant, un mot de passe. Vous pouvez également vous connecter via votre compte Google.
+            You need an account to use the Service. You must provide a valid email address and, where applicable, a password. You can also sign in with your Google account.
           </p>
-          <p>Vous êtes responsable de :</p>
+          <p>You are responsible for:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
-            <li>La confidentialité de vos identifiants de connexion</li>
-            <li>Toute activité effectuée depuis votre compte</li>
-            <li>La véracité des informations fournies lors de l&apos;inscription</li>
+            <li>Keeping your login credentials confidential</li>
+            <li>All activity that happens under your account</li>
+            <li>The accuracy of the information you provide when signing up</li>
           </ul>
           <p>
-            Toute utilisation non autorisée de votre compte doit nous être signalée immédiatement à{" "}
+            Please report any unauthorized use of your account immediately to{" "}
             <a href="mailto:hello@adorable.click" className="text-violet-600 hover:underline">
               hello@adorable.click
             </a>
@@ -108,141 +105,135 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section title="4. Offres et tarifs">
-          <p>Le Service est proposé selon trois formules :</p>
+        <Section title="4. Plans and pricing">
+          <p>The Service is offered in three plans:</p>
 
           <div className="space-y-4 mt-2">
             <div className="bg-white border border-gray-200 rounded-xl p-4">
-              <p className="font-semibold text-gray-950 mb-1">Gratuit — 0&nbsp;€/mois</p>
+              <p className="font-semibold text-gray-950 mb-1">Free — $0/month</p>
               <ul className="list-disc list-inside space-y-1 ml-1 text-xs">
                 <li>1 site</li>
-                <li>20 générations IA par jour</li>
-                <li>5 versions par site</li>
-                <li>Hébergement sur sous-domaine Adorable</li>
+                <li>5 AI generations per day</li>
+                <li>3 versions per site</li>
+                <li>Hosting on an Adorable subdomain</li>
               </ul>
             </div>
             <div className="bg-white border border-gray-200 rounded-xl p-4">
-              <p className="font-semibold text-gray-950 mb-1">Starter — 6&nbsp;€ HT/mois</p>
+              <p className="font-semibold text-gray-950 mb-1">Starter — $49/month</p>
               <ul className="list-disc list-inside space-y-1 ml-1 text-xs">
                 <li>5 sites</li>
-                <li>100 générations IA par jour</li>
-                <li>Versions illimitées</li>
-                <li>Hébergement sur sous-domaine Adorable</li>
+                <li>100 AI generations per day</li>
+                <li>Unlimited versions</li>
+                <li>Custom domain</li>
+                <li>Online orders &amp; shop</li>
               </ul>
             </div>
             <div className="bg-violet-50 border border-violet-200 rounded-xl p-4">
-              <p className="font-semibold text-gray-950 mb-1">Pro — 19&nbsp;€ HT/mois</p>
+              <p className="font-semibold text-gray-950 mb-1">Pro — $89/month</p>
               <ul className="list-disc list-inside space-y-1 ml-1 text-xs">
-                <li>Sites illimités</li>
-                <li>IA illimitée</li>
-                <li>Domaine personnalisé</li>
-                <li>Support prioritaire (&lt;&nbsp;2&nbsp;h)</li>
+                <li>Unlimited sites</li>
+                <li>Unlimited AI</li>
+                <li>Custom domain</li>
+                <li>Priority support</li>
               </ul>
             </div>
           </div>
 
           <p className="mt-3">
-            Les prix sont indiqués hors taxes (HT). La TVA applicable sera ajoutée en fonction de votre pays de résidence. Les abonnements sont sans engagement et renouvelés automatiquement chaque mois. Vous pouvez résilier à tout moment depuis votre espace client.
+            Prices do not include applicable sales tax, which may be added based on your location. Subscriptions have no long-term commitment and renew automatically each month. You can cancel at any time from your account.
           </p>
           <p>
-            Adorable se réserve le droit de modifier ses tarifs avec un préavis de 30 jours par e-mail.
+            Adorable may change its prices with 30 days&apos; notice by email.
           </p>
         </Section>
 
-        <Section title="5. Paiement">
+        <Section title="5. Payment">
           <p>
-            Les paiements sont traités par <strong className="text-gray-900">Stripe</strong>, prestataire de paiement sécurisé certifié PCI-DSS. En souscrivant à une offre payante, vous autorisez Stripe à débiter le moyen de paiement renseigné selon la périodicité choisie.
+            Payments are processed by <strong className="text-gray-900">Stripe</strong>, a secure, PCI-DSS certified payment provider. By subscribing to a paid plan, you authorize Stripe to charge your payment method on a recurring basis.
           </p>
           <p>
-            En cas d&apos;échec de paiement, l&apos;accès aux fonctionnalités payantes peut être suspendu jusqu&apos;à régularisation. Aucun remboursement n&apos;est effectué pour les périodes entamées, sauf disposition légale contraire.
-          </p>
-        </Section>
-
-        <Section title="6. Droit de rétractation">
-          <p>
-            Conformément à l&apos;article L.221-28 du Code de la consommation, le droit de rétractation ne s&apos;applique pas aux abonnements à des contenus numériques dont l&apos;exécution a commencé avec votre accord exprès.
-          </p>
-          <p>
-            Cependant, nous offrons un essai gratuit de 7 jours sur l&apos;offre Pro sans CB. Si vous n&apos;êtes pas satisfait, vous pouvez résilier avant la fin de la période d&apos;essai sans être débité.
+            If a payment fails, access to paid features may be suspended until the balance is settled. Partial periods are not refunded unless required by law.
           </p>
         </Section>
 
-        <Section title="7. Propriété intellectuelle">
+        <Section title="6. Free trial and cancellation">
           <p>
-            <strong className="text-gray-900">Contenu généré par l&apos;IA :</strong> Le code HTML/CSS et le contenu des sites générés par le Service vous sont cédés librement. Vous êtes libre de les utiliser, modifier et publier.
+            Paid plans include a 7-day free trial. If you are not satisfied, cancel before the trial ends and you will not be charged.
           </p>
           <p>
-            <strong className="text-gray-900">Contenu apporté par l&apos;utilisateur :</strong> Vous conservez la propriété de tout contenu que vous fournissez (textes, images, marques, logos). Vous nous accordez une licence non exclusive pour héberger et afficher ce contenu dans le cadre de la fourniture du Service.
-          </p>
-          <p>
-            <strong className="text-gray-900">Service et marque Adorable :</strong> Le code source, le design, la marque et les éléments graphiques du Service sont la propriété exclusive d&apos;Adorable et protégés par le droit de la propriété intellectuelle. Toute reproduction sans autorisation est interdite.
+            After the trial, you can cancel at any time; your plan stays active until the end of the current billing period.
           </p>
         </Section>
 
-        <Section title="8. Obligations de l'utilisateur">
-          <p>En utilisant le Service, vous vous engagez à ne pas :</p>
+        <Section title="7. Intellectual property">
+          <p>
+            <strong className="text-gray-900">AI-generated content:</strong> The code and content of the sites generated by the Service are yours. You are free to use, modify and publish them.
+          </p>
+          <p>
+            <strong className="text-gray-900">Your content:</strong> You keep ownership of any content you provide (text, images, trademarks, logos). You grant us a non-exclusive license to host and display that content in order to provide the Service.
+          </p>
+          <p>
+            <strong className="text-gray-900">The Adorable service and brand:</strong> The Service&apos;s source code, design, brand and graphics are the exclusive property of Adorable and protected by intellectual property laws. Any reproduction without permission is prohibited.
+          </p>
+        </Section>
+
+        <Section title="8. Acceptable use">
+          <p>By using the Service, you agree not to:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
-            <li>Utiliser le Service à des fins illégales ou contraires aux bonnes mœurs</li>
-            <li>Publier des contenus haineux, diffamatoires, pornographiques ou illicites</li>
-            <li>Violer les droits de propriété intellectuelle de tiers</li>
-            <li>Tenter de compromettre la sécurité du Service</li>
-            <li>Utiliser le Service pour envoyer des communications non sollicitées (spam)</li>
-            <li>Revendre ou sous-licencier l&apos;accès au Service sans autorisation</li>
+            <li>Use the Service for illegal purposes</li>
+            <li>Publish hateful, defamatory, pornographic or unlawful content</li>
+            <li>Infringe the intellectual property rights of others</li>
+            <li>Attempt to compromise the security of the Service</li>
+            <li>Use the Service to send unsolicited communications (spam)</li>
+            <li>Resell or sublicense access to the Service without permission</li>
           </ul>
           <p>
-            Adorable se réserve le droit de suspendre ou résilier tout compte en cas de violation de ces obligations.
+            Adorable may suspend or terminate any account that violates these rules.
           </p>
         </Section>
 
-        <Section title="9. Disponibilité et garanties">
+        <Section title="9. Availability and warranties">
           <p>
-            Adorable s&apos;engage à fournir le Service avec le soin raisonnable d&apos;un prestataire professionnel, mais ne garantit pas une disponibilité ininterrompue (99,9% de disponibilité visée, hors maintenances planifiées). Le Service est fourni «&nbsp;tel quel&nbsp;» (as is).
+            Adorable provides the Service with reasonable professional care but does not guarantee uninterrupted availability (we target 99.9% uptime, excluding scheduled maintenance). The Service is provided &quot;as is&quot;.
           </p>
           <p>
-            Les contenus générés par l&apos;IA peuvent être imprécis, incomplets ou non adaptés à votre usage. Adorable ne saurait être tenu responsable des décisions prises sur la base des contenus générés.
-          </p>
-        </Section>
-
-        <Section title="10. Limitation de responsabilité">
-          <p>
-            Dans les limites autorisées par la loi française, la responsabilité d&apos;Adorable est limitée au montant des sommes effectivement versées par l&apos;utilisateur au cours des 12 derniers mois précédant l&apos;événement à l&apos;origine du dommage.
-          </p>
-          <p>
-            Adorable ne saurait être responsable des dommages indirects (perte de chiffre d&apos;affaires, perte de données, atteinte à l&apos;image) résultant de l&apos;utilisation ou de l&apos;impossibilité d&apos;utiliser le Service.
+            AI-generated content may be inaccurate, incomplete or unsuitable for your use. Adorable is not responsible for decisions made based on generated content.
           </p>
         </Section>
 
-        <Section title="11. Résiliation">
+        <Section title="10. Limitation of liability">
           <p>
-            Vous pouvez résilier votre abonnement à tout moment depuis votre espace client. La résiliation prend effet à la fin de la période en cours. Vos données sont conservées 90 jours après résiliation, puis supprimées définitivement.
+            To the extent permitted by law, Adorable&apos;s total liability is limited to the amounts you actually paid in the 12 months before the event giving rise to the claim.
           </p>
           <p>
-            Adorable peut résilier votre accès immédiatement en cas de violation des présentes CGU, avec notification par e-mail.
-          </p>
-        </Section>
-
-        <Section title="12. Modification des CGU">
-          <p>
-            Adorable peut modifier les présentes CGU à tout moment. Les modifications entrent en vigueur 30 jours après notification par e-mail. L&apos;utilisation continue du Service après ce délai vaut acceptation des nouvelles conditions.
+            Adorable is not liable for indirect damages (lost revenue, lost data, reputational harm) resulting from the use of, or inability to use, the Service.
           </p>
         </Section>
 
-        <Section title="13. Droit applicable et litiges">
+        <Section title="11. Termination">
           <p>
-            Les présentes CGU sont régies par le droit français. En cas de litige, les parties s&apos;efforceront de trouver une solution amiable. À défaut, les tribunaux compétents seront ceux du ressort du siège social d&apos;Adorable, sauf disposition légale contraire applicable aux consommateurs.
+            You can cancel your subscription at any time from your account. Cancellation takes effect at the end of the current period. Your data is kept for 90 days after cancellation, then permanently deleted.
           </p>
           <p>
-            Conformément à l&apos;article 14 du Règlement (UE) n°&nbsp;524/2013, vous pouvez également recourir à la plateforme de résolution des litiges en ligne de la Commission européenne :{" "}
-            <a href="https://ec.europa.eu/consumers/odr" className="text-violet-600 hover:underline" target="_blank" rel="noopener">
-              ec.europa.eu/consumers/odr
-            </a>
-            .
+            Adorable may terminate your access immediately if you violate these Terms, with notice by email.
+          </p>
+        </Section>
+
+        <Section title="12. Changes to these Terms">
+          <p>
+            Adorable may update these Terms at any time. Changes take effect 30 days after notice by email. Continuing to use the Service after that means you accept the updated Terms.
+          </p>
+        </Section>
+
+        <Section title="13. Disputes">
+          <p>
+            If a dispute arises, we will first try to resolve it informally. Please contact us before taking any formal action.
           </p>
         </Section>
 
         <Section title="14. Contact">
           <p>
-            Pour toute question relative aux présentes CGU :{" "}
+            Questions about these Terms?{" "}
             <a href="mailto:hello@adorable.click" className="text-violet-600 hover:underline">
               hello@adorable.click
             </a>
@@ -260,11 +251,11 @@ export default function TermsPage() {
             <span className="font-black text-sm text-gray-950">adorable</span>
           </div>
           <div className="flex gap-6 text-xs text-gray-400">
-            <Link href="/terms" className="hover:text-gray-700 transition-colors">CGU</Link>
-            <Link href="/privacy" className="hover:text-gray-700 transition-colors">Confidentialité</Link>
+            <Link href="/terms" className="hover:text-gray-700 transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-gray-700 transition-colors">Privacy</Link>
             <a href="mailto:hello@adorable.click" className="hover:text-gray-700 transition-colors">Contact</a>
           </div>
-          <p className="text-xs text-gray-400">© 2025 Adorable · Fait en France</p>
+          <p className="text-xs text-gray-400">© 2025 Adorable</p>
         </div>
       </footer>
     </div>

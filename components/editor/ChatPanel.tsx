@@ -28,74 +28,74 @@ export interface ChatMessage {
 
 const SUGGESTIONS_BY_TYPE: Record<string, string[]> = {
   restaurant: [
-    'Ajoute une carte des vins élaborée',
-    'Ajoute un module de réservation en ligne',
-    'Ajoute une galerie photos des plats signature',
-    'Ajoute une section "Notre Chef" avec portrait',
-    'Ajoute les horaires et l\'adresse en footer',
-    'Ajoute des témoignages clients avec étoiles',
-    'Mets en avant le menu du jour',
-    'Ajoute une section événements privés',
+    'Add a curated wine list',
+    'Add online reservations',
+    'Add a photo gallery of signature dishes',
+    'Add a "Meet the Chef" section with a portrait',
+    'Add hours and address to the footer',
+    'Add customer reviews with stars',
+    'Feature today\'s specials',
+    'Add a private events section',
   ],
   bakery: [
-    'Ajoute une vitrine des viennoiseries du jour',
-    'Ajoute les horaires d\'ouverture avec icônes',
-    'Ajoute une section "Notre Histoire"',
-    'Ajoute un module commande en ligne',
-    'Ajoute une galerie du fournil',
-    'Améliore le texte du hero avec une accroche poétique',
-    'Ajoute les prix sur les produits phares',
-    'Ajoute une section livraison ou click & collect',
+    'Add a showcase of today\'s pastries',
+    'Add opening hours with icons',
+    'Add an "Our Story" section',
+    'Add online ordering',
+    'Add a gallery of the bakehouse',
+    'Make the hero copy more poetic',
+    'Show prices on the best sellers',
+    'Add a delivery or order-ahead pickup section',
   ],
   saas: [
-    'Ajoute une section pricing avec 3 plans',
-    'Ajoute une FAQ avec 6 questions fréquentes',
-    'Ajoute des logos de clients en social proof',
-    'Ajoute une démo vidéo ou screenshot du produit',
-    'Ajoute une section témoignages avec avatars',
-    'Améliore le CTA principal avec urgence',
-    'Ajoute des métriques clés (utilisateurs, uptime…)',
-    'Ajoute une section intégrations ou API',
+    'Add a pricing section with 3 plans',
+    'Add an FAQ with 6 common questions',
+    'Add customer logos as social proof',
+    'Add a product demo video or screenshot',
+    'Add a testimonials section with avatars',
+    'Make the main CTA more urgent',
+    'Add key metrics (users, uptime…)',
+    'Add an integrations or API section',
   ],
   portfolio: [
-    'Ajoute une grille de projets avec images',
-    'Ajoute une section "À propos" avec photo',
-    'Ajoute un formulaire de contact minimal',
-    'Ajoute tes compétences techniques',
-    'Ajoute des logos clients ou marques avec qui tu as travaillé',
-    'Rends le design encore plus minimaliste',
-    'Ajoute une section services ou prestations',
-    'Ajoute tes réseaux sociaux dans le footer',
+    'Add a project grid with images',
+    'Add an "About" section with a photo',
+    'Add a minimal contact form',
+    'Add my technical skills',
+    'Add logos of clients or brands I\'ve worked with',
+    'Make the design even more minimal',
+    'Add a services section',
+    'Add my social links to the footer',
   ],
   shop: [
-    'Ajoute une bannière promotionnelle en haut',
-    'Ajoute une section "Nouveautés"',
-    'Ajoute des badges "Bestseller" et "Nouveau"',
-    'Ajoute les avis clients avec étoiles',
-    'Ajoute une section livraison & retours',
-    'Ajoute une newsletter avec réduction',
-    'Ajoute une galerie Instagram',
-    'Ajoute un système de filtres par catégorie',
+    'Add a promo banner at the top',
+    'Add a "New Arrivals" section',
+    'Add "Bestseller" and "New" badges',
+    'Add customer reviews with stars',
+    'Add a shipping & returns section',
+    'Add a newsletter signup with a discount',
+    'Add an Instagram gallery',
+    'Add category filters',
   ],
   wellness: [
-    'Ajoute une liste de soins avec durées et prix',
-    'Ajoute un module de réservation de rendez-vous',
-    'Ajoute une section "Nos thérapeutes"',
-    'Ajoute des témoignages clients apaisants',
-    'Ajoute les horaires et l\'adresse',
-    'Ajoute une galerie de l\'espace',
-    'Mets le design en mode clair et apaisant',
-    'Ajoute une section forfaits et abonnements',
+    'Add a treatment menu with durations and prices',
+    'Add appointment booking',
+    'Add a "Meet Our Therapists" section',
+    'Add calming client testimonials',
+    'Add hours and address',
+    'Add a gallery of the space',
+    'Switch to a light, calming design',
+    'Add a packages and memberships section',
   ],
   default: [
-    'Ajoute une section témoignages avec étoiles',
-    'Ajoute un formulaire de contact complet',
-    'Ajoute une FAQ avec 5 questions',
-    'Améliore le texte du hero',
-    'Ajoute une section équipe',
-    'Change la palette de couleurs',
-    'Ajoute des animations plus dynamiques',
-    'Rends le footer plus riche',
+    'Add a testimonials section with stars',
+    'Add a complete contact form',
+    'Add an FAQ with 5 questions',
+    'Improve the hero copy',
+    'Add a team section',
+    'Change the color palette',
+    'Add more dynamic animations',
+    'Make the footer richer',
   ],
 }
 
@@ -189,7 +189,7 @@ function AssistantMessage({ msg, onSendOption }: { msg: ChatMessage; onSendOptio
             className="flex items-center gap-1.5 text-[11px] text-violet-500/70 hover:text-violet-700 transition-colors self-start"
           >
             <ChevronDown className={`w-3 h-3 transition-transform ${stepsOpen ? 'rotate-180' : ''}`} />
-            {msg.steps!.length} action{msg.steps!.length > 1 ? 's' : ''} effectuée{msg.steps!.length > 1 ? 's' : ''}
+            {msg.steps!.length} action{msg.steps!.length > 1 ? 's' : ''} completed
           </button>
         )}
         {stepsOpen && hasSteps && (
@@ -260,7 +260,7 @@ export default function ChatPanel({
     const picked = Array.from(e.target.files ?? [])
     if (!picked.length) return
     const tooBig = picked.find(f => f.size > MAX_MB * 1024 * 1024)
-    if (tooBig) { setImgError(`"${tooBig.name}" dépasse ${MAX_MB} Mo`); e.target.value = ''; return }
+    if (tooBig) { setImgError(`"${tooBig.name}" exceeds ${MAX_MB} MB`); e.target.value = ''; return }
     const combined = [...imageFiles, ...picked].slice(0, MAX_IMGS)
     setImgError(imageFiles.length + picked.length > MAX_IMGS ? `Maximum ${MAX_IMGS} images` : null)
     setImageFiles(combined)
@@ -313,7 +313,7 @@ export default function ChatPanel({
         {isGenerating && (
           <div className="ml-auto flex items-center gap-1.5 text-xs text-violet-600">
             <div className="w-3.5 h-3.5 border border-violet-500 border-t-transparent rounded-full animate-spin" />
-            Réflexion…
+            Thinking…
           </div>
         )}
       </div>
@@ -324,7 +324,7 @@ export default function ChatPanel({
         {/* Empty state */}
         {messages.length === 0 && !isGenerating && (
           <div className="text-center py-8">
-            <p className="text-gray-500 text-sm mb-4">Décris ce que tu veux modifier…</p>
+            <p className="text-gray-500 text-sm mb-4">Describe what you want to change…</p>
             <div className="flex flex-wrap gap-2 justify-center">
               {suggestions.slice(0, 4).map(s => (
                 <button
@@ -377,7 +377,7 @@ export default function ChatPanel({
         {/* Suggestions after conversation */}
         {messages.length >= 2 && !isGenerating && (
           <div className="pt-2">
-            <p className="text-[11px] text-gray-400 mb-2">Suggestions :</p>
+            <p className="text-[11px] text-gray-400 mb-2">Suggestions:</p>
             <div className="flex flex-wrap gap-1.5">
               {suggestions.slice(0, 3).map(s => (
                 <button
@@ -424,7 +424,7 @@ export default function ChatPanel({
           <input ref={fileInputRef} type="file" accept={ACCEPTED} multiple onChange={handleFileChange} className="hidden" />
           {previewUrls.length === 0 && (
             <button type="button" onClick={() => fileInputRef.current?.click()} disabled={isGenerating}
-              className="flex-shrink-0 text-gray-400 hover:text-gray-600 disabled:opacity-40 transition-colors pb-0.5" title="Joindre des images">
+              className="flex-shrink-0 text-gray-400 hover:text-gray-600 disabled:opacity-40 transition-colors pb-0.5" title="Attach images">
               <ImagePlus className="w-4 h-4" />
             </button>
           )}
@@ -437,7 +437,7 @@ export default function ChatPanel({
             disabled={isGenerating}
             rows={1}
             maxLength={2000}
-            placeholder={isGenerating ? 'L\'agent réfléchit…' : imageFiles.length > 0 ? `Décris comment utiliser ${imageFiles.length > 1 ? 'ces images' : 'cette image'}…` : 'Modifie le site…'}
+            placeholder={isGenerating ? 'The agent is thinking…' : imageFiles.length > 0 ? `Describe how to use ${imageFiles.length > 1 ? 'these images' : 'this image'}…` : 'Edit your site…'}
             className="flex-1 bg-transparent text-gray-900 text-sm outline-none resize-none placeholder-gray-400 leading-relaxed"
             style={{ minHeight: '24px', maxHeight: '120px' }}
           />
@@ -447,7 +447,7 @@ export default function ChatPanel({
           </button>
         </div>
         <p className="text-[10px] text-gray-400 mt-1.5 text-center">
-          Entrée pour envoyer · Shift+Entrée pour nouvelle ligne
+          Enter to send · Shift+Enter for a new line
         </p>
       </form>
     </div>

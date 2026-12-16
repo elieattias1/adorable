@@ -173,8 +173,8 @@ export default function LeadsMap({ leads, selectedId, selectedIds, onSelect }: P
     <div className="relative w-full h-full">
       {mappable.length === 0 && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center z-10 pointer-events-none">
-          <p className="text-sm text-gray-400">Aucun lead avec coordonnées GPS</p>
-          <p className="text-xs text-gray-400 mt-1">Les leads avec latitude/longitude s'afficheront ici</p>
+          <p className="text-sm text-gray-400">No leads with GPS coordinates</p>
+          <p className="text-xs text-gray-400 mt-1">Leads with latitude/longitude will appear here</p>
         </div>
       )}
       <div ref={containerRef} className="w-full h-full rounded-xl overflow-hidden" />

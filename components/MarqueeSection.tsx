@@ -13,77 +13,77 @@ interface CardDef {
 }
 
 const ALL_CARDS: CardDef[] = [
-  { label: 'Le Bistrot',      tag: 'Restaurant',   accent: '#f97316', type: 'hero',     bg: '#120800', bg2: '#f97316',
-    content: ['Le Bistrot Paris', 'Gastronomie française', 'Réserver une table'] },
+  { label: 'The Bistro',      tag: 'Restaurant',   accent: '#f97316', type: 'hero',     bg: '#120800', bg2: '#f97316',
+    content: ['The Bistro NYC', 'Modern American cuisine', 'Book a table'] },
 
   { label: 'Alex.dev',        tag: 'Portfolio',    accent: '#8b5cf6', type: 'gallery',  bg: '#0f0a1a',
     content: ['#1e1035', '#2a1a4a', '#16103a', '#1a1240', '#0d091f', '#231550'] },
 
   { label: 'ShopGreen',       tag: 'E-commerce',   accent: '#10b981', type: 'shop',     bg: '#071410',
-    content: ['Sac Tote', '29€', 'Gourde', '24€', 'Carnet', '12€', 'Kit', '49€'] },
+    content: ['Tote Bag', '$29', 'Bottle', '$24', 'Notebook', '$12', 'Kit', '$49'] },
 
   { label: 'AppFlow',         tag: 'SaaS',         accent: '#3b82f6', type: 'features', bg: '#030b1a',
     content: ['⚡', 'Ship faster', '🔒', 'Secure', '📊', 'Analytics'] },
 
   { label: 'The Journal',     tag: 'Blog',         accent: '#f43f5e', type: 'article',  bg: '#ffffff', bg2: '#f43f5e',
-    content: ['Comment l\'IA change tout', 'Technologie · 4 min', '#fee2e2'] },
+    content: ['How AI changes everything', 'Technology · 4 min', '#fee2e2'] },
 
-  { label: 'ConseilPro',      tag: 'Cabinet',      accent: '#6366f1', type: 'split',    bg: '#050a1f', bg2: '#6366f1',
-    content: ['ConseilPro', 'Votre partenaire stratégique', 'RDV →'] },
+  { label: 'ConsultPro',      tag: 'Consulting',   accent: '#6366f1', type: 'split',    bg: '#050a1f', bg2: '#6366f1',
+    content: ['ConsultPro', 'Your strategic partner', 'Book a call →'] },
 
-  { label: 'DrSmile',         tag: 'Médecin',      accent: '#06b6d4', type: 'list',     bg: '#041418',
-    content: ['Dr. Smile', 'Chirurgie dentaire', 'Blanchiment', 'Orthodontie', 'Implants'] },
+  { label: 'DrSmile',         tag: 'Dentist',      accent: '#06b6d4', type: 'list',     bg: '#041418',
+    content: ['Dr. Smile', 'Family dentistry', 'Whitening', 'Orthodontics', 'Implants'] },
 
   { label: 'FitLife',         tag: 'Coach',        accent: '#f59e0b', type: 'hero',     bg: '#1a1000', bg2: '#f59e0b',
-    content: ['FitLife', 'Transformez votre corps', 'Essai 7 jours'] },
+    content: ['FitLife', 'Transform your body', '7-day free trial'] },
 
-  { label: 'Maison Clara',    tag: 'Immobilier',   accent: '#14b8a6', type: 'shop',     bg: '#031412',
-    content: ['Studio', '650€/m', 'T3', '4 500€', 'Maison', '320k€', 'Loft', '890k€'] },
+  { label: 'Clara Homes',     tag: 'Real Estate',  accent: '#14b8a6', type: 'shop',     bg: '#031412',
+    content: ['Studio', '$1,850/mo', '2BR', '$3,400/mo', 'House', '$420k', 'Loft', '$890k'] },
 
-  { label: 'Legalix',         tag: 'Avocat',       accent: '#94a3b8', type: 'minimal',  bg: '#f8fafc', bg2: '#1e293b',
-    content: ['LEGALIX', 'Cabinet d\'avocats', 'Consultation offerte'] },
+  { label: 'Legalix',         tag: 'Law Firm',     accent: '#94a3b8', type: 'minimal',  bg: '#f8fafc', bg2: '#1e293b',
+    content: ['LEGALIX', 'Attorneys at law', 'Free consultation'] },
 
-  { label: 'BakeryCo',        tag: 'Boulangerie',  accent: '#d97706', type: 'list',     bg: '#1a0f00',
-    content: ['🥐 BakeryCo', 'Croissant beurre', 'Pain au chocolat', 'Baguette tradition', 'Tarte aux pommes'] },
+  { label: 'BakeryCo',        tag: 'Bakery',       accent: '#d97706', type: 'list',     bg: '#1a0f00',
+    content: ['🥐 BakeryCo', 'Butter croissant', 'Pain au chocolat', 'Sourdough loaf', 'Apple pie'] },
 
-  { label: 'NomadePhoto',     tag: 'Photographe',  accent: '#ec4899', type: 'gallery',  bg: '#0d0010',
+  { label: 'NomadPhoto',      tag: 'Photographer', accent: '#ec4899', type: 'gallery',  bg: '#0d0010',
     content: ['#2d0025', '#1f0018', '#3a0030', '#150010', '#260020', '#1a0015'] },
 
   { label: 'GreenArchi',      tag: 'Architecture', accent: '#84cc16', type: 'split',    bg: '#0a1400', bg2: '#84cc16',
-    content: ['GreenArchi', 'Design durable & innovant', 'Voir projets'] },
+    content: ['GreenArchi', 'Sustainable, innovative design', 'See projects'] },
 
-  { label: 'YogaFlow',        tag: 'Bien-être',    accent: '#a78bfa', type: 'features', bg: '#0f0a1f',
-    content: ['🧘', 'Yoga', '🌿', 'Méditation', '✨', 'Retraites'] },
+  { label: 'YogaFlow',        tag: 'Wellness',     accent: '#a78bfa', type: 'features', bg: '#0f0a1f',
+    content: ['🧘', 'Yoga', '🌿', 'Meditation', '✨', 'Retreats'] },
 
-  { label: 'AutoMax',         tag: 'Garage',       accent: '#f97316', type: 'list',     bg: '#1a0800',
-    content: ['AutoMax', 'Révision complète', 'Changement pneus', 'Carrosserie', 'Diagnostic'] },
+  { label: 'AutoMax',         tag: 'Auto Repair',  accent: '#f97316', type: 'list',     bg: '#1a0800',
+    content: ['AutoMax', 'Full service', 'Tire change', 'Body work', 'Diagnostics'] },
 
-  { label: 'MindSpace',       tag: 'Psy',          accent: '#06b6d4', type: 'minimal',  bg: '#f0f9ff', bg2: '#0e7490',
-    content: ['MINDSPACE', 'Thérapie & bien-être', 'Séance découverte'] },
+  { label: 'MindSpace',       tag: 'Therapist',    accent: '#06b6d4', type: 'minimal',  bg: '#f0f9ff', bg2: '#0e7490',
+    content: ['MINDSPACE', 'Therapy & wellbeing', 'Free intro session'] },
 
-  { label: 'PixelAgency',     tag: 'Agence',       accent: '#8b5cf6', type: 'gallery',  bg: '#0c0820',
+  { label: 'PixelAgency',     tag: 'Agency',       accent: '#8b5cf6', type: 'gallery',  bg: '#0c0820',
     content: ['#231550', '#1a0f3d', '#2d1a5c', '#160b38', '#1f1245', '#12093a'] },
 
-  { label: 'La Crêperie',     tag: 'Restaurant',   accent: '#f59e0b', type: 'hero',     bg: '#1a1200', bg2: '#b45309',
-    content: ['La Crêperie', 'Galettes & crêpes bretonnes', 'Réserver'] },
+  { label: 'The Crêperie',    tag: 'Restaurant',   accent: '#f59e0b', type: 'hero',     bg: '#1a1200', bg2: '#b45309',
+    content: ['The Crêperie', 'Sweet & savory crêpes', 'Reserve'] },
 
   { label: 'CleanHome',       tag: 'Services',     accent: '#10b981', type: 'features', bg: '#041412',
-    content: ['🏠', 'Ménage', '🪟', 'Vitres', '🌱', 'Jardinage'] },
+    content: ['🏠', 'Cleaning', '🪟', 'Windows', '🌱', 'Gardening'] },
 
   { label: 'FinTrack',        tag: 'FinTech',      accent: '#3b82f6', type: 'article',  bg: '#ffffff', bg2: '#3b82f6',
-    content: ['Suivez chaque euro en temps réel', 'Finances · 2 min', '#eff6ff'] },
+    content: ['Track every dollar in real time', 'Finance · 2 min', '#eff6ff'] },
 
-  { label: 'TechRepair',      tag: 'Réparation',   accent: '#64748b', type: 'split',    bg: '#0a0c10', bg2: '#475569',
-    content: ['TechRepair', 'Réparation express', 'Devis →'] },
+  { label: 'TechRepair',      tag: 'Repair',       accent: '#64748b', type: 'split',    bg: '#0a0c10', bg2: '#475569',
+    content: ['TechRepair', 'Same-day repairs', 'Get a quote →'] },
 
-  { label: 'EcoBox',          tag: 'Livraison bio', accent: '#84cc16', type: 'shop',    bg: '#0a1200',
-    content: ['Box S', '19€', 'Box M', '34€', 'Box L', '49€', 'Box XL', '69€'] },
+  { label: 'EcoBox',          tag: 'Organic delivery', accent: '#84cc16', type: 'shop', bg: '#0a1200',
+    content: ['Box S', '$19', 'Box M', '$34', 'Box L', '$49', 'Box XL', '$69'] },
 
   { label: 'LuxSpa',          tag: 'Spa',          accent: '#d4b896', type: 'minimal',  bg: '#1a1710', bg2: '#b8975a',
-    content: ['LUX SPA', 'Massages & soins d\'exception', 'Réserver'] },
+    content: ['LUX SPA', 'Exceptional massages & treatments', 'Book now'] },
 
-  { label: 'Vélo & Co',       tag: 'Sport',        accent: '#22d3ee', type: 'features', bg: '#041416',
-    content: ['🚴', 'Location', '🔧', 'Réparation', '🗺️', 'Circuits'] },
+  { label: 'Bike & Co',       tag: 'Sports',       accent: '#22d3ee', type: 'features', bg: '#041416',
+    content: ['🚴', 'Rentals', '🔧', 'Repairs', '🗺️', 'Tours'] },
 ]
 
 // ── Layout renderers ─────────────────────────────────────────────────────────
@@ -242,7 +242,7 @@ function ArticleLayout({ card }: { card: CardDef }) {
       {/* footer */}
       <div className={`flex items-center gap-1 px-2 pb-1`}>
         <div className="w-4 h-px" style={{ background: card.accent, opacity: 0.6 }} />
-        <div className="text-[4px] opacity-30" style={{ color: isLight ? '#000' : '#fff' }}>Lire la suite →</div>
+        <div className="text-[4px] opacity-30" style={{ color: isLight ? '#000' : '#fff' }}>Read more →</div>
       </div>
     </div>
   )

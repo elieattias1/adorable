@@ -42,10 +42,10 @@ export async function GET(
   // Block unpublished sites (preview=1 bypasses for editor)
   if (!site.is_published && !isPreview) {
     return new NextResponse(
-      `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Site hors ligne</title></head>
+      `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Site offline</title></head>
 <body style="margin:0;background:#0f0f13;color:#666;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;font-size:14px;flex-direction:column;gap:8px">
   <span style="font-size:32px">🔒</span>
-  <p style="margin:0;font-size:15px;color:#aaa">Ce site est hors ligne.</p>
+  <p style="margin:0;font-size:15px;color:#aaa">This site is offline.</p>
 </body></html>`,
       { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     )
@@ -63,7 +63,7 @@ export async function GET(
     return new NextResponse(
       `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${name}</title></head>
 <body style="margin:0;background:#0f0f13;color:#666;font-family:system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;font-size:14px">
-Site en cours de migration — ouvre l'éditeur pour régénérer.
+This site is being migrated — open the editor to regenerate it.
 </body></html>`,
       { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
     )
@@ -92,7 +92,7 @@ Site en cours de migration — ouvre l'éditeur pour régénérer.
   }
 
   const html = `<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -116,7 +116,7 @@ Site en cours de migration — ouvre l'éditeur pour régénérer.
 <body>
   <div id="sitebot-loading">
     <div style="width:36px;height:36px;border:2px solid #7c3aed;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite"></div>
-    <p style="color:#666;font-size:13px;margin:0">Chargement…</p>
+    <p style="color:#666;font-size:13px;margin:0">Loading…</p>
   </div>
   <div id="root"></div>
 
@@ -151,7 +151,7 @@ Site en cours de migration — ouvre l'éditeur pour régénérer.
           filename: 'App.tsx',
         }).code;
       } catch (err) {
-        showError('Erreur de compilation :\\n' + err.message);
+        showError('Compilation error:\\n' + err.message);
         return;
       }
 
@@ -188,7 +188,7 @@ Site en cours de migration — ouvre l'éditeur pour régénérer.
       s.type   = 'module';
       s.src    = url;
       s.onload = function () { hideLoading(); URL.revokeObjectURL(url); };
-      s.onerror = function () { showError('Erreur de rendu du module.'); URL.revokeObjectURL(url); };
+      s.onerror = function () { showError('Module render error.'); URL.revokeObjectURL(url); };
       document.body.appendChild(s);
     }
 
@@ -198,7 +198,7 @@ Site en cours de migration — ouvre l'éditeur pour régénérer.
     } else {
       babelScript.addEventListener('load', run);
       babelScript.addEventListener('error', function () {
-        showError('Impossible de charger Babel (vérifiez votre connexion).');
+        showError('Could not load Babel (check your connection).');
       });
     }
   })();

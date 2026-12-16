@@ -11,7 +11,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://adorable.click'
 // ─── Shared layout wrapper ─────────────────────────────────────────────────────
 function layout(content: string) {
   return `<!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,8 +40,8 @@ function layout(content: string) {
 
         <!-- Footer -->
         <tr><td style="padding-top:24px;text-align:center;font-size:11px;color:#52525b;">
-          Adorable · Le générateur de sites IA · <a href="${BASE_URL}" style="color:#7c3aed;text-decoration:none;">adorable.click</a>
-          <br /><a href="${BASE_URL}/dashboard" style="color:#52525b;">Se désabonner des emails</a>
+          Adorable · The AI website builder · <a href="${BASE_URL}" style="color:#7c3aed;text-decoration:none;">adorable.click</a>
+          <br /><a href="${BASE_URL}/dashboard" style="color:#52525b;">Unsubscribe from emails</a>
         </td></tr>
 
       </table>
@@ -57,17 +57,17 @@ export async function sendWelcomeEmail(email: string) {
   if (!resend) return
 
   const html = layout(`
-    <h1 style="margin:0 0 8px;font-size:24px;font-weight:800;color:#fff;">Bienvenue sur Adorable 👋</h1>
+    <h1 style="margin:0 0 8px;font-size:24px;font-weight:800;color:#fff;">Welcome to Adorable 👋</h1>
     <p style="margin:0 0 24px;color:#a1a1aa;font-size:14px;line-height:1.6;">
-      Ton compte est prêt. Décris ton activité en quelques mots — Adorable génère ton site complet en moins d'une minute.
+      Your account is ready. Describe your business in a few words — Adorable builds your complete website in under a minute.
     </p>
 
     <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
       ${[
-        ['🏢', 'Site vitrine', 'Pour présenter ton entreprise ou ton activité'],
-        ['⚡', 'SaaS / Produit', 'Landing page de conversion qui convertit'],
-        ['🍽️', 'Restaurant', 'Menu, réservation, ambiance — tout y est'],
-        ['🎨', 'Portfolio', 'Montre ton travail avec style'],
+        ['🏢', 'Business website', 'Showcase your company or services'],
+        ['⚡', 'SaaS / Product', 'A landing page that actually converts'],
+        ['🍽️', 'Restaurant', 'Menu, reservations, ambiance — it\'s all there'],
+        ['🎨', 'Portfolio', 'Show off your work in style'],
       ].map(([emoji, title, desc]) => `
         <tr>
           <td style="padding:8px 0;border-bottom:1px solid #27272a;">
@@ -80,18 +80,18 @@ export async function sendWelcomeEmail(email: string) {
     </table>
 
     <a href="${BASE_URL}/dashboard" style="display:block;text-align:center;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:700;font-size:14px;padding:14px 24px;border-radius:12px;text-decoration:none;">
-      Créer mon premier site →
+      Create my first site →
     </a>
 
     <p style="margin:20px 0 0;font-size:12px;color:#52525b;text-align:center;">
-      Plan gratuit · 1 site · aucune CB requise
+      Free plan · 1 site · no credit card required
     </p>
   `)
 
   await resend.emails.send({
     from: FROM,
     to:   email,
-    subject: '⚡ Bienvenue sur Adorable — crée ton site en 1 minute',
+    subject: '⚡ Welcome to Adorable — build your site in 1 minute',
     html,
   })
 }
@@ -104,31 +104,31 @@ export async function sendSiteLiveEmail(email: string, siteName: string, siteUrl
   const html = layout(`
     <div style="text-align:center;margin-bottom:28px;">
       <div style="font-size:48px;margin-bottom:12px;">🚀</div>
-      <h1 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#fff;">"${siteName}" est en ligne !</h1>
-      <p style="margin:0;color:#a1a1aa;font-size:14px;">Ton site est déployé et accessible publiquement.</p>
+      <h1 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#fff;">"${siteName}" is live!</h1>
+      <p style="margin:0;color:#a1a1aa;font-size:14px;">Your site is deployed and publicly accessible.</p>
     </div>
 
     <div style="background:#0f0f13;border:1px solid #27272a;border-radius:10px;padding:16px;margin-bottom:24px;text-align:center;">
-      <p style="margin:0 0 4px;font-size:11px;color:#52525b;text-transform:uppercase;letter-spacing:.08em;">Ton site</p>
+      <p style="margin:0 0 4px;font-size:11px;color:#52525b;text-transform:uppercase;letter-spacing:.08em;">Your site</p>
       <a href="${siteUrl}" style="color:#a78bfa;font-size:14px;font-weight:600;text-decoration:none;">${siteUrl}</a>
     </div>
 
     <a href="${siteUrl}" style="display:block;text-align:center;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:700;font-size:14px;padding:14px 24px;border-radius:12px;text-decoration:none;margin-bottom:12px;">
-      Voir mon site →
+      View my site →
     </a>
     <a href="${BASE_URL}/dashboard" style="display:block;text-align:center;color:#71717a;font-size:13px;padding:10px;text-decoration:none;">
-      Modifier dans l'éditeur
+      Edit in the editor
     </a>
 
     <p style="margin:24px 0 0;font-size:12px;color:#52525b;text-align:center;">
-      Tu veux un domaine personnalisé ? <a href="${BASE_URL}/dashboard" style="color:#7c3aed;">Passe à Pro →</a>
+      Want a custom domain? <a href="${BASE_URL}/dashboard" style="color:#7c3aed;">Upgrade to Pro →</a>
     </p>
   `)
 
   await resend.emails.send({
     from: FROM,
     to:   email,
-    subject: `🚀 Ton site "${siteName}" est en ligne !`,
+    subject: `🚀 Your site "${siteName}" is live!`,
     html,
   })
 }
@@ -156,8 +156,8 @@ export async function sendFormSubmissionEmail(
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
       <span style="font-size:24px;">📬</span>
       <div>
-        <h1 style="margin:0;font-size:18px;font-weight:800;color:#fff;">Nouveau message sur "${siteName}"</h1>
-        <p style="margin:4px 0 0;font-size:12px;color:#71717a;">Formulaire : ${formName}</p>
+        <h1 style="margin:0;font-size:18px;font-weight:800;color:#fff;">New message on "${siteName}"</h1>
+        <p style="margin:4px 0 0;font-size:12px;color:#71717a;">Form: ${formName}</p>
       </div>
     </div>
 
@@ -166,7 +166,7 @@ export async function sendFormSubmissionEmail(
     </table>
 
     <a href="${BASE_URL}/dashboard" style="display:block;text-align:center;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:700;font-size:14px;padding:14px 24px;border-radius:12px;text-decoration:none;">
-      Voir tous les messages →
+      View all messages →
     </a>
   `)
 
@@ -177,7 +177,7 @@ export async function sendFormSubmissionEmail(
     from:     FROM,
     to:       ownerEmail,
     replyTo,
-    subject:  `📬 Nouveau message sur "${siteName}"`,
+    subject:  `📬 New message on "${siteName}"`,
     html,
   })
 }
@@ -188,18 +188,18 @@ export async function sendNudgeEmail(email: string) {
   if (!resend) return
 
   const html = layout(`
-    <h1 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#fff;">Ton site t'attend 👀</h1>
+    <h1 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#fff;">Your site is waiting 👀</h1>
     <p style="margin:0 0 20px;color:#a1a1aa;font-size:14px;line-height:1.6;">
-      Tu as créé un compte il y a 7 jours mais ton site n'est pas encore en ligne.<br />
-      Ça prend moins d'une minute — vraiment.
+      You signed up 7 days ago, but your site isn't live yet.<br />
+      It takes less than a minute — really.
     </p>
 
     <div style="background:#1e1b4b;border:1px solid #3730a3;border-radius:10px;padding:16px;margin-bottom:24px;">
-      <p style="margin:0 0 12px;font-size:13px;color:#c7d2fe;font-weight:600;">Comment ça marche :</p>
+      <p style="margin:0 0 12px;font-size:13px;color:#c7d2fe;font-weight:600;">How it works:</p>
       ${[
-        ['1', 'Décris ton activité en quelques phrases'],
-        ['2', 'Adorable génère ton site complet en ~30 secondes'],
-        ['3', 'Clique sur Déployer — ton site est en ligne'],
+        ['1', 'Describe your business in a few sentences'],
+        ['2', 'Adorable builds your complete site in ~30 seconds'],
+        ['3', 'Click Publish — your site is live'],
       ].map(([n, t]) => `
         <div style="display:flex;align-items:center;margin-bottom:8px;">
           <span style="background:#7c3aed;color:#fff;border-radius:50%;width:20px;height:20px;font-size:11px;font-weight:700;text-align:center;line-height:20px;margin-right:10px;flex-shrink:0;">${n}</span>
@@ -209,14 +209,14 @@ export async function sendNudgeEmail(email: string) {
     </div>
 
     <a href="${BASE_URL}/dashboard" style="display:block;text-align:center;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:700;font-size:14px;padding:14px 24px;border-radius:12px;text-decoration:none;">
-      Créer mon site maintenant →
+      Create my site now →
     </a>
   `)
 
   await resend.emails.send({
     from: FROM,
     to:   email,
-    subject: '👀 Ton site Adorable n\'est pas encore en ligne…',
+    subject: '👀 Your Adorable site isn\'t live yet…',
     html,
   })
 }

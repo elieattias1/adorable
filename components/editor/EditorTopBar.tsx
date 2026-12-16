@@ -82,7 +82,7 @@ export default function EditorTopBar({
           }`}
         >
           <Monitor className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Bureau</span>
+          <span className="hidden sm:inline">Desktop</span>
         </button>
         <button
           onClick={() => previewMode === 'desktop' && onPreviewToggle()}
@@ -113,10 +113,10 @@ export default function EditorTopBar({
           <button
             onClick={copyPublicUrl}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all"
-            title="Copier le lien public"
+            title="Copy public link"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Link2 className="w-3.5 h-3.5" />}
-            <span className="hidden sm:inline">{copied ? 'Copié !' : 'Lien public'}</span>
+            <span className="hidden sm:inline">{copied ? 'Copied!' : 'Public link'}</span>
           </button>
         )}
 
@@ -129,7 +129,7 @@ export default function EditorTopBar({
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-green-400 hover:text-green-300 hover:bg-green-950/30 transition-all"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Voir en ligne</span>
+            <span className="hidden sm:inline">View live</span>
           </a>
         )}
 
@@ -142,10 +142,10 @@ export default function EditorTopBar({
                 ? 'bg-orange-100 text-orange-700 hover:bg-orange-200'
                 : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
             }`}
-            title="Boutique en ligne"
+            title="Online shop"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Boutique</span>
+            <span className="hidden sm:inline">Shop</span>
           </button>
         )}
 
@@ -158,7 +158,7 @@ export default function EditorTopBar({
                 ? 'bg-violet-100 text-violet-700 hover:bg-violet-200'
                 : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
             }`}
-            title="Bibliothèque de photos"
+            title="Photo library"
           >
             <Image className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Photos</span>
@@ -169,7 +169,7 @@ export default function EditorTopBar({
         <button
           onClick={onToggleChat}
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-all"
-          title={showChat ? 'Masquer le chat' : 'Afficher le chat'}
+          title={showChat ? 'Hide chat' : 'Show chat'}
         >
           {showChat
             ? <PanelRightClose className="w-4 h-4" />
@@ -217,11 +217,11 @@ export default function EditorTopBar({
             ) : (
               <Globe className="w-3.5 h-3.5" />
             )}
-            {deployPhase === 'generating' ? 'Génération…'
-              : deployPhase === 'building' ? 'Build en cours…'
-              : deployPhase === 'error' ? 'Réessayer'
-              : isDeploying ? 'Déploiement…'
-              : 'Déployer'}
+            {deployPhase === 'generating' ? 'Generating…'
+              : deployPhase === 'building' ? 'Building…'
+              : deployPhase === 'error' ? 'Retry'
+              : isDeploying ? 'Publishing…'
+              : 'Publish'}
           </button>
         </div>
       </div>

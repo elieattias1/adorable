@@ -40,7 +40,7 @@ interface SiteCardProps {
 }
 
 function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+  return new Date(dateStr).toLocaleDateString('en-US', { day: 'numeric', month: 'short' })
 }
 
 function isReactCode(html: string | null): boolean {
@@ -61,7 +61,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
 
   const handleDelete = async (e: React.MouseEvent) => {
     e.stopPropagation()
-    if (!confirm(`Supprimer "${site.name}" ?`)) return
+    if (!confirm(`Delete "${site.name}"?`)) return
     setDeleting(true)
     onDelete(site.id)
   }
@@ -119,7 +119,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
         {site.is_published && (
           <div className="absolute top-2 right-2 flex items-center gap-1 bg-green-900/80 backdrop-blur text-green-300 text-[10px] font-semibold px-2 py-0.5 rounded-full">
             <Globe className="w-2.5 h-2.5" />
-            En ligne
+            Live
           </div>
         )}
       </div>
@@ -158,7 +158,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
                     ? 'text-violet-600 hover:bg-violet-50 opacity-100'
                     : `text-gray-400 hover:text-violet-600 hover:bg-violet-50 ${hovering ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`
                 }`}
-                title="Formulaires"
+                title="Form submissions"
               >
                 <Mail className="w-3.5 h-3.5" />
               </button>
@@ -171,7 +171,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
                 rel="noopener noreferrer"
                 onClick={e => e.stopPropagation()}
                 className={`p-1.5 rounded-lg text-gray-400 hover:text-green-600 hover:bg-green-50 transition-all ${hovering ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-                title="Voir le site"
+                title="View site"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -180,7 +180,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
             <button
               onClick={() => router.push(`/editor/${site.id}`)}
               className={`p-1.5 rounded-lg text-gray-400 hover:text-violet-600 hover:bg-violet-50 transition-all ${hovering ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-              title="Éditer"
+              title="Edit"
             >
               <PenLine className="w-3.5 h-3.5" />
             </button>
@@ -189,7 +189,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
               onClick={handleDelete}
               disabled={deleting}
               className={`p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all ${hovering ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
-              title="Supprimer"
+              title="Delete"
             >
               {deleting
                 ? <div className="w-3.5 h-3.5 border border-gray-600 border-t-white/50 rounded-full animate-spin" />

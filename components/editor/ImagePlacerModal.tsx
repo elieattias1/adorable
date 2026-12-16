@@ -18,7 +18,7 @@ export default function ImagePlacerModal({ imageUrl, schema, onPlace, onClose }:
   const hero = schema.sections.find((s, i) => s.type === 'hero')
   const heroIdx = schema.sections.findIndex(s => s.type === 'hero')
   if (heroIdx !== -1) {
-    options.push({ label: '🖼️ Fond du hero', path: `sections.${heroIdx}.image` })
+    options.push({ label: '🖼️ Hero background', path: `sections.${heroIdx}.image` })
   }
 
   // Team members
@@ -34,7 +34,7 @@ export default function ImagePlacerModal({ imageUrl, schema, onPlace, onClose }:
   schema.sections.forEach((s, si) => {
     if (s.type === 'gallery') {
       s.items.forEach((item, ii) => {
-        options.push({ label: `🖼️ Galerie — ${item.label || `Image ${ii + 1}`}`, path: `sections.${si}.items.${ii}.image` })
+        options.push({ label: `🖼️ Gallery — ${item.label || `Image ${ii + 1}`}`, path: `sections.${si}.items.${ii}.image` })
       })
       // Also allow adding as new gallery item (handled separately)
     }
@@ -54,7 +54,7 @@ export default function ImagePlacerModal({ imageUrl, schema, onPlace, onClose }:
       <div className="bg-gray-900 border border-white/10 rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden" onClick={e => e.stopPropagation()}>
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/8">
-          <p className="text-sm font-semibold">Où placer cette image ?</p>
+          <p className="text-sm font-semibold">Where should this image go?</p>
           <button onClick={onClose} className="text-gray-500 hover:text-white transition-colors">
             <X className="w-4 h-4" />
           </button>
@@ -68,7 +68,7 @@ export default function ImagePlacerModal({ imageUrl, schema, onPlace, onClose }:
         {/* Options */}
         <div className="p-4 flex flex-col gap-2 max-h-64 overflow-y-auto">
           {options.length === 0 && (
-            <p className="text-sm text-gray-500 text-center py-4">Aucun emplacement disponible.<br/>Décris dans le chat où tu veux l'image.</p>
+            <p className="text-sm text-gray-500 text-center py-4">No available spots.<br/>Describe in the chat where you want the image.</p>
           )}
           {options.map(opt => (
             <button

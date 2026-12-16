@@ -25,7 +25,7 @@ export async function POST(_req: NextRequest, { params }: Params) {
     .from('sites').select('html').eq('id', id).single()
   if (currentSite?.html) {
     await supabaseAdmin.from('versions').insert({
-      site_id: id, user_id: user.id, html: currentSite.html, note: 'Sauvegarde avant restauration',
+      site_id: id, user_id: user.id, html: currentSite.html, note: 'Backup before restore',
     })
   }
 

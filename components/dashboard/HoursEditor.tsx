@@ -4,13 +4,13 @@ import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 
 const DAYS = [
-  { key: 'lundi',     label: 'Lundi' },
-  { key: 'mardi',     label: 'Mardi' },
-  { key: 'mercredi',  label: 'Mercredi' },
-  { key: 'jeudi',     label: 'Jeudi' },
-  { key: 'vendredi',  label: 'Vendredi' },
-  { key: 'samedi',    label: 'Samedi' },
-  { key: 'dimanche',  label: 'Dimanche' },
+  { key: 'lundi',     label: 'Monday' },
+  { key: 'mardi',     label: 'Tuesday' },
+  { key: 'mercredi',  label: 'Wednesday' },
+  { key: 'jeudi',     label: 'Thursday' },
+  { key: 'vendredi',  label: 'Friday' },
+  { key: 'samedi',    label: 'Saturday' },
+  { key: 'dimanche',  label: 'Sunday' },
 ]
 
 const DEFAULT_HOURS: Record<string, DayHours> = {
@@ -60,10 +60,10 @@ export default function HoursEditor({ siteId, initialConfig, onSaved }: Props) {
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left px-4 py-2.5 font-semibold text-gray-700 w-28">Jour</th>
-              <th className="text-left px-4 py-2.5 font-semibold text-gray-700">Ouverture</th>
-              <th className="text-left px-4 py-2.5 font-semibold text-gray-700">Fermeture</th>
-              <th className="text-center px-4 py-2.5 font-semibold text-gray-700">Fermé</th>
+              <th className="text-left px-4 py-2.5 font-semibold text-gray-700 w-28">Day</th>
+              <th className="text-left px-4 py-2.5 font-semibold text-gray-700">Opens</th>
+              <th className="text-left px-4 py-2.5 font-semibold text-gray-700">Closes</th>
+              <th className="text-center px-4 py-2.5 font-semibold text-gray-700">Closed</th>
             </tr>
           </thead>
           <tbody>
@@ -111,7 +111,7 @@ export default function HoursEditor({ siteId, initialConfig, onSaved }: Props) {
           disabled={saving}
           className="px-5 py-2 bg-gray-900 text-white text-sm font-semibold rounded-xl hover:bg-gray-700 transition-colors disabled:opacity-50"
         >
-          {saving ? 'Sauvegarde…' : saved ? '✓ Sauvegardé' : 'Enregistrer'}
+          {saving ? 'Saving…' : saved ? '✓ Saved' : 'Save'}
         </button>
         <a
           href="https://business.google.com"
@@ -120,7 +120,7 @@ export default function HoursEditor({ siteId, initialConfig, onSaved }: Props) {
           className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors"
         >
           <ExternalLink className="w-3.5 h-3.5" />
-          Gérer sur Google My Business
+          Manage on Google Business Profile
         </a>
       </div>
     </div>

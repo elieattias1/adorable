@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Hide the dev-mode indicator badge.
+  devIndicators: false,
   images: {
     remotePatterns: [],
   },

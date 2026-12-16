@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
       .eq('id', site_id)
       .single()
 
-    if (!site) return NextResponse.json({ error: 'Site introuvable' }, { status: 404 })
+    if (!site) return NextResponse.json({ error: 'Site not found' }, { status: 404 })
 
     const { data: profile } = await supabaseAdmin
       .from('profiles')
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
 
     if (!profile?.stripe_connect_id || !profile.stripe_connect_onboarded) {
       return NextResponse.json(
-        { error: 'La boutique n\'accepte pas encore les paiements en ligne. Contactez le propriétaire.' },
+        { error: 'This shop isn\'t accepting online payments yet. Please contact the owner.' },
         { status: 400 }
       )
     }
@@ -72,12 +72,12 @@ export async function POST(req: NextRequest) {
       .in('id', productIds)
 
     if (!products || products.length !== productIds.length) {
-      return NextResponse.json({ error: 'Un ou plusieurs produits introuvables' }, { status: 400 })
+      return NextResponse.json({ error: 'One or more products could not be found' }, { status: 400 })
     }
 
     const inactiveProduct = products.find(p => !p.active)
     if (inactiveProduct) {
-      return NextResponse.json({ error: `"${inactiveProduct.name}" n'est plus disponible` }, { status: 400 })
+      return NextResponse.json({ error: `"${inactiveProduct.name}" is no longer available` }, { status: 400 })
     }
 
     // ── Compute line items ─────────────────────────────────────────────────
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest) {
 
     if (orderError || !order) {
       console.error('[checkout] order insert error:', orderError)
-      return NextResponse.json({ error: 'Erreur création commande' }, { status: 500 })
+      return NextResponse.json({ error: 'Could not create the order' }, { status: 500 })
     }
 
     // ── Insert order items ─────────────────────────────────────────────────
@@ -141,6 +141,6 @@ export async function POST(req: NextRequest) {
 
   } catch (err: any) {
     console.error('[shop/checkout]', err)
-    return NextResponse.json({ error: err.message ?? 'Erreur serveur' }, { status: 500 })
+    return NextResponse.json({ error: err.message ?? 'Server error' }, { status: 500 })
   }
 }

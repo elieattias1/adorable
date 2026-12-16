@@ -31,7 +31,7 @@ function PricingCard({
     >
       {highlight && (
         <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[10px] font-black text-white bg-violet-600 px-4 py-1 rounded-full uppercase tracking-widest">
-          Populaire
+          Popular
         </div>
       )}
       <p
@@ -41,11 +41,11 @@ function PricingCard({
       </p>
       <div className="flex items-end gap-1 mb-1">
         <span className="text-4xl font-black">{price}</span>
-        {price !== "Gratuit" && (
+        {price !== "Free" && (
           <span
             className={`text-sm mb-1 ${highlight ? "text-gray-400" : "text-gray-400"}`}
           >
-            /mois
+            /mo
           </span>
         )}
       </div>
@@ -99,10 +99,10 @@ export default function LandingPage() {
 
         <div className="hidden md:flex items-center gap-8 text-sm text-gray-500">
           <a href="#how" className="hover:text-gray-900 transition-colors">
-            Comment ça marche
+            How it works
           </a>
           <a href="#pricing" className="hover:text-gray-900 transition-colors">
-            Tarifs
+            Pricing
           </a>
         </div>
 
@@ -111,13 +111,13 @@ export default function LandingPage() {
             href="/login"
             className="text-sm text-gray-500 hover:text-gray-900 transition-colors hidden sm:block"
           >
-            Connexion
+            Log in
           </Link>
           <Link
             href="/login"
             className="flex items-center gap-1.5 text-sm font-semibold bg-gray-950 hover:bg-gray-800 text-white px-4 py-2 rounded-xl transition-all"
           >
-            Commencer <ArrowRight className="w-3.5 h-3.5" />
+            Get started <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </nav>
@@ -128,17 +128,17 @@ export default function LandingPage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-100 rounded-full blur-[120px] opacity-60 pointer-events-none" />
         <div className="absolute top-20 right-1/4 w-[300px] h-[300px] bg-pink-100 rounded-full blur-[100px] opacity-40 pointer-events-none" />
         <h1 className="relative text-5xl md:text-7xl lg:text-8xl font-black leading-[1.0] tracking-[-0.03em] max-w-4xl mb-7 text-gray-950">
-          Votre <TypewriterWord /> mérite
+          Your <TypewriterWord /> deserves
           <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 via-purple-500 to-pink-500">
-            un beau site web.
+            a beautiful website.
           </span>
         </h1>
 
         <p className="relative text-lg md:text-xl text-gray-500 max-w-lg leading-relaxed mb-10">
-          Boulangerie, salon, café, restaurant… Décris ton activité en quelques
-          mots et Adorable crée ton site professionnel en moins d'une minute —
-          sans agence, sans code.
+          Bakery, salon, coffee shop, restaurant… Describe your business in a few
+          words and Adorable builds your professional website in under a minute —
+          no agency, no code.
         </p>
 
         <div className="relative flex flex-col sm:flex-row gap-3 mb-4">
@@ -147,18 +147,18 @@ export default function LandingPage() {
             className="flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-pink-500 hover:from-violet-500 hover:to-pink-400 text-white font-bold px-8 py-4 rounded-2xl text-sm transition-all shadow-lg shadow-violet-500/30 hover:-translate-y-0.5"
           >
             <Zap className="w-4 h-4" />
-            Créer mon site gratuitement
+            Build my site for free
           </Link>
           <a
             href="#how"
             className="flex items-center justify-center gap-2 bg-white hover:bg-gray-50 border border-gray-200 text-gray-700 font-medium px-8 py-4 rounded-2xl text-sm transition-all"
           >
-            Voir comment ça marche
+            See how it works
           </a>
         </div>
         <p className="text-xs text-gray-400">
-          Sans CB · Prêt en moins de 1 minute · Aucune compétence technique
-          requise
+          No credit card · Ready in under 1 minute · No technical skills
+          needed
         </p>
       </section>
 
@@ -173,9 +173,9 @@ export default function LandingPage() {
       {/* ── Social proof strip ── */}
       <div className="flex items-center justify-center gap-8 md:gap-16 px-6 py-6 border-y border-gray-100">
         {[
-          { value: "< 1 min", label: "pour créer" },
-          { value: "1 200+", label: "commerces en ligne" },
-          { value: "0€", label: "pour commencer" },
+          { value: "< 1 min", label: "to build" },
+          { value: "1,200+", label: "businesses online" },
+          { value: "$0", label: "to get started" },
           { value: "4.9 ★", label: "satisfaction" },
         ].map(({ value, label }) => (
           <div key={label} className="text-center">
@@ -192,11 +192,11 @@ export default function LandingPage() {
             Simple
           </p>
           <h2 className="text-4xl md:text-5xl font-black tracking-tight text-gray-950 mb-4">
-            Trois étapes, c'est tout.
+            Three steps. That's it.
           </h2>
           <p className="text-gray-500 max-w-sm mx-auto">
-            Pas de formation, pas d'agence, pas de semaines d'attente. Juste toi
-            et ton activité.
+            No training, no agency, no weeks of waiting. Just you
+            and your business.
           </p>
         </div>
 
@@ -204,22 +204,22 @@ export default function LandingPage() {
           {[
             {
               n: "01",
-              title: "Décris ton commerce",
-              desc: "Ton nom, ton adresse, tes horaires, tes spécialités. En français, comme tu parlerais à un client. Trente secondes suffisent.",
+              title: "Describe your business",
+              desc: "Your name, address, hours and specialties. In plain English, like you'd tell a customer. Thirty seconds is all it takes.",
               color: "bg-violet-50 border-violet-100",
               accent: "text-violet-600",
             },
             {
               n: "02",
-              title: "L'IA crée ton site",
-              desc: "En quelques secondes, un site complet apparaît — présentation, services, horaires, galerie photos, formulaire de contact.",
+              title: "AI builds your site",
+              desc: "In seconds, a complete site appears — about, services, hours, photo gallery, contact form.",
               color: "bg-pink-50 border-pink-100",
               accent: "text-pink-600",
             },
             {
               n: "03",
-              title: "Publie et mets à jour",
-              desc: 'Un clic pour mettre en ligne. Dis "ajoute les horaires de Noël" ou "change la photo" — l\'IA s\'en charge.',
+              title: "Publish and update",
+              desc: 'One click to go live. Say "add our holiday hours" or "swap the photo" — the AI handles it.',
               color: "bg-amber-50 border-amber-100",
               accent: "text-amber-600",
             },
@@ -248,13 +248,13 @@ export default function LandingPage() {
 
         <div className="absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-6 pointer-events-none">
           <h2 className="text-4xl md:text-6xl font-black text-gray-950 leading-tight tracking-tight mb-4">
-            Boulangerie, coiffeur,
+            Bakery, barber,
             <br className="hidden md:block" />
-            café, restaurant, artisan…
+            coffee shop, restaurant, contractor…
           </h2>
           <p className="text-gray-500 text-lg max-w-md">
-            Adorable crée un design sur-mesure pour chaque commerce. Jamais un
-            template générique.
+            Adorable creates a custom design for every business. Never a
+            generic template.
           </p>
         </div>
       </section>
@@ -263,62 +263,62 @@ export default function LandingPage() {
       <section id="pricing" className="max-w-4xl mx-auto px-6 py-28">
         <div className="text-center mb-16">
           <p className="text-xs font-bold uppercase tracking-widest text-violet-600 mb-3">
-            Tarifs
+            Pricing
           </p>
           <h2 className="text-4xl md:text-5xl font-black tracking-tight text-gray-950 mb-4">
-            Transparent. Sans surprise.
+            Transparent. No surprises.
           </h2>
           <p className="text-gray-500 max-w-xs mx-auto">
-            Commence gratuitement. Passe à Pro quand tu es prêt.
+            Start for free. Upgrade to Pro when you're ready.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-end">
           <PricingCard
-            name="Gratuit"
-            price="Gratuit"
-            sub="Pour découvrir"
+            name="Free"
+            price="Free"
+            sub="To try it out"
             features={[
               "1 site",
-              "5 générations IA / jour",
-              "Hébergement inclus",
+              "5 AI generations / day",
+              "Hosting included",
             ]}
-            cta="Commencer"
+            cta="Get started"
             ctaHref="/login"
           />
           <PricingCard
             name="Starter"
-            price="49€"
-            sub="7 jours d'essai · sans CB"
+            price="$49"
+            sub="7-day free trial · no credit card"
             features={[
               "5 sites",
-              "100 générations IA / jour",
-              "Domaine personnalisé",
-              "Commandes & boutique",
-              "Versions illimitées",
+              "100 AI generations / day",
+              "Custom domain",
+              "Online orders & shop",
+              "Unlimited versions",
             ]}
-            cta="Essayer gratuitement"
+            cta="Try it free"
             ctaHref="/login"
             highlight
           />
           <PricingCard
             name="Pro"
-            price="89€"
-            sub="Sans engagement"
+            price="$89"
+            sub="Cancel anytime"
             features={[
-              "Sites illimités",
-              "IA illimitée",
-              "Domaine personnalisé",
-              "Commandes & boutique",
-              "Support prioritaire",
+              "Unlimited sites",
+              "Unlimited AI",
+              "Custom domain",
+              "Online orders & shop",
+              "Priority support",
             ]}
-            cta="Passer à Pro"
+            cta="Upgrade to Pro"
             ctaHref="/login"
           />
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-6">
-          Aucune CB requise · Annulation à tout moment · TVA incluse
+          No credit card required · Cancel anytime
         </p>
       </section>
 
@@ -327,24 +327,24 @@ export default function LandingPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#fafaf9] via-violet-50/60 to-[#fafaf9] pointer-events-none" />
         <div className="relative max-w-2xl mx-auto text-center">
           <h2 className="text-5xl md:text-6xl font-black tracking-tight text-gray-950 mb-5 leading-tight">
-            Votre <TypewriterWord /> mérite
+            Your <TypewriterWord /> deserves
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-pink-500">
-              d'être en ligne.
+              to be online.
             </span>
           </h2>
           <p className="text-gray-500 mb-10 text-lg max-w-sm mx-auto">
-            Rejoins les commerçants qui ont déjà leur site avec Adorable.
+            Join the business owners who already built their site with Adorable.
           </p>
           <Link
             href="/login"
             className="inline-flex items-center gap-2 bg-gradient-to-r from-violet-600 to-pink-500 hover:from-violet-500 hover:to-pink-400 text-white font-bold px-10 py-4 rounded-2xl text-base transition-all shadow-xl shadow-violet-500/30 hover:-translate-y-0.5"
           >
             <Zap className="w-5 h-5" />
-            Créer mon site gratuitement
+            Build my site for free
           </Link>
           <p className="text-xs text-gray-400 mt-4">
-            Sans CB · En ligne en moins de 1 minute
+            No credit card · Live in under 1 minute
           </p>
         </div>
       </section>
@@ -360,13 +360,13 @@ export default function LandingPage() {
           </div>
           <div className="flex gap-6 text-xs text-gray-400">
             <a href="/terms" className="hover:text-gray-700 transition-colors">
-              CGU
+              Terms
             </a>
             <a
               href="/privacy"
               className="hover:text-gray-700 transition-colors"
             >
-              Confidentialité
+              Privacy
             </a>
             <a
               href="mailto:hello@adorable.click"
@@ -376,7 +376,7 @@ export default function LandingPage() {
             </a>
           </div>
           <p className="text-xs text-gray-400">
-            © 2025 Adorable · Fait en France
+            © 2025 Adorable
           </p>
         </div>
       </footer>

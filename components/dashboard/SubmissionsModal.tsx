@@ -24,7 +24,7 @@ interface SubmissionsModalProps {
 }
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString('fr-FR', {
+  return new Date(iso).toLocaleDateString('en-US', {
     day: 'numeric', month: 'short', year: 'numeric',
     hour: '2-digit', minute: '2-digit',
   })
@@ -73,7 +73,7 @@ export default function SubmissionsModal({ siteId, siteName, open, onClose }: Su
                 Messages — {siteName}
               </Dialog.Title>
               {unreadCount > 0 && (
-                <p className="text-xs text-gray-500 mt-0.5">{unreadCount} non lu{unreadCount > 1 ? 's' : ''}</p>
+                <p className="text-xs text-gray-500 mt-0.5">{unreadCount} unread</p>
               )}
             </div>
             <div className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export default function SubmissionsModal({ siteId, siteName, open, onClose }: Su
                   onClick={markAllRead}
                   className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-gray-900 px-2.5 py-1.5 rounded-lg hover:bg-gray-100 transition-all"
                 >
-                  <CheckCheck className="w-3.5 h-3.5" /> Tout marquer lu
+                  <CheckCheck className="w-3.5 h-3.5" /> Mark all as read
                 </button>
               )}
               <Dialog.Close asChild>
@@ -102,8 +102,8 @@ export default function SubmissionsModal({ siteId, siteName, open, onClose }: Su
             ) : submissions.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
                 <Inbox className="w-10 h-10 text-gray-300 mb-3" />
-                <p className="text-sm text-gray-500 font-medium">Aucun message pour l'instant</p>
-                <p className="text-xs text-gray-400 mt-1">Les soumissions de formulaire apparaîtront ici</p>
+                <p className="text-sm text-gray-500 font-medium">No messages yet</p>
+                <p className="text-xs text-gray-400 mt-1">Form submissions will show up here</p>
               </div>
             ) : (
               submissions.map(sub => (
@@ -127,7 +127,7 @@ export default function SubmissionsModal({ siteId, siteName, open, onClose }: Su
 
                   <dl className="space-y-1.5">
                     {Object.entries(sub.data ?? {
-                      ...(sub.name    ? { nom: sub.name }       : {}),
+                      ...(sub.name    ? { name: sub.name }       : {}),
                       ...(sub.email   ? { email: sub.email }    : {}),
                       ...(sub.message ? { message: sub.message }: {}),
                     })

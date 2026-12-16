@@ -104,14 +104,14 @@ function BlockCard({
           <button
             onClick={onToggleHide}
             className="p-1 rounded text-gray-600 hover:text-gray-300 transition-colors"
-            title={block.hidden ? 'Afficher' : 'Masquer'}
+            title={block.hidden ? 'Show' : 'Hide'}
           >
             {block.hidden ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
           </button>
           <button
             onClick={onDelete}
             className="p-1 rounded text-gray-700 hover:text-red-400 transition-colors"
-            title="Supprimer ce bloc"
+            title="Delete this block"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -126,7 +126,7 @@ function BlockCard({
           {block.texts.length > 0 && (
             <div className="space-y-2">
               <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest flex items-center gap-1">
-                <Type className="w-3 h-3" /> Textes
+                <Type className="w-3 h-3" /> Text
               </p>
               {block.texts.map(text => (
                 <div key={text.id}>
@@ -161,7 +161,7 @@ function BlockCard({
                       onClick={() => setImagePickerFor(imagePickerFor === img.id ? null : img.id)}
                       className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 hover:opacity-100 transition-opacity text-[10px] font-semibold text-white"
                     >
-                      Changer →
+                      Change →
                     </button>
                   </div>
 
@@ -302,7 +302,7 @@ export default function BlockEditor({ code, onApply }: BlockEditorProps) {
   if (!blocks.length) {
     return (
       <div className="flex items-center justify-center h-full text-gray-600 text-sm">
-        Aucun bloc détecté
+        No blocks detected
       </div>
     )
   }
@@ -312,8 +312,8 @@ export default function BlockEditor({ code, onApply }: BlockEditorProps) {
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/8 flex-shrink-0">
         <div>
-          <p className="text-sm font-bold">Blocs</p>
-          <p className="text-[11px] text-gray-500">{blocks.length} section{blocks.length > 1 ? 's' : ''} · glisser pour réordonner</p>
+          <p className="text-sm font-bold">Blocks</p>
+          <p className="text-[11px] text-gray-500">{blocks.length} section{blocks.length > 1 ? 's' : ''} · drag to reorder</p>
         </div>
       </div>
 
@@ -353,13 +353,13 @@ export default function BlockEditor({ code, onApply }: BlockEditorProps) {
           className="w-full py-2.5 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-40 bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white disabled:cursor-not-allowed"
         >
           {applying ? (
-            <><Loader2 className="w-4 h-4 animate-spin" /> Application…</>
+            <><Loader2 className="w-4 h-4 animate-spin" /> Applying…</>
           ) : (
-            'Appliquer les modifications'
+            'Apply changes'
           )}
         </button>
         {!dirty && (
-          <p className="text-center text-[10px] text-gray-600 mt-1.5">Modifie un bloc pour activer</p>
+          <p className="text-center text-[10px] text-gray-600 mt-1.5">Edit a block to enable</p>
         )}
       </div>
     </div>

@@ -9,12 +9,12 @@ interface UnsplashResult {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  pain:        '🥖 Pains',
-  viennoiserie:'🥐 Viennoiseries',
-  patisserie:  '🍰 Pâtisseries',
-  entremet:    '🎂 Entremets',
-  snack:       '🥪 Snacks',
-  boisson:     '☕ Boissons',
+  pain:        '🥖 Breads',
+  viennoiserie:'🥐 Pastries',
+  patisserie:  '🍰 Desserts',
+  entremet:    '🎂 Cakes',
+  snack:       '🥪 Savory',
+  boisson:     '☕ Drinks',
   service:     '🎁 Services',
 }
 
@@ -64,7 +64,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
       {/* Header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-100 flex-shrink-0">
         <Image className="w-4 h-4 text-violet-500" />
-        <h2 className="text-sm font-semibold text-gray-900">Bibliothèque de photos</h2>
+        <h2 className="text-sm font-semibold text-gray-900">Photo library</h2>
       </div>
 
       {/* Unsplash search */}
@@ -75,7 +75,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
             ref={inputRef}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            placeholder="Rechercher sur Unsplash…"
+            placeholder="Search Unsplash…"
             className="w-full pl-8 pr-7 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-violet-400 focus:border-violet-400"
           />
           {searchQuery && (
@@ -109,13 +109,13 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
         {searching && (
           <div className="flex items-center justify-center py-12 text-gray-400 gap-2">
             <Loader2 className="w-4 h-4 animate-spin" />
-            <span className="text-xs">Recherche…</span>
+            <span className="text-xs">Searching…</span>
           </div>
         )}
 
         {!searching && searchResults && (
           searchResults.length === 0
-            ? <p className="text-xs text-gray-400 text-center py-8">Aucun résultat pour « {searchQuery} »</p>
+            ? <p className="text-xs text-gray-400 text-center py-8">No results for "{searchQuery}"</p>
             : <div className="grid grid-cols-2 gap-2">
                 {searchResults.map(photo => {
                   const isCopied = copiedUrl === photo.url
@@ -123,18 +123,18 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
                     <div key={photo.id} className="relative group aspect-square rounded-lg overflow-hidden bg-gray-100">
                       <img src={photo.thumb} alt={photo.alt} className="w-full h-full object-cover" loading="lazy" />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all flex items-center justify-center gap-1.5">
-                        <button onClick={() => handleCopy(photo.url)} title="Copier l'URL"
+                        <button onClick={() => handleCopy(photo.url)} title="Copy URL"
                           className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 bg-white rounded-lg shadow hover:bg-gray-50">
                           {isCopied ? <Check className="w-3 h-3 text-green-600" /> : <Copy className="w-3 h-3 text-gray-700" />}
                         </button>
                         {onInsertUrl && (
-                          <button onClick={() => onInsertUrl(photo.url)} title="Insérer dans le chat"
+                          <button onClick={() => onInsertUrl(photo.url)} title="Insert into chat"
                             className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 bg-violet-600 rounded-lg shadow hover:bg-violet-500">
                             <Image className="w-3 h-3 text-white" />
                           </button>
                         )}
                       </div>
-                      {isCopied && <div className="absolute top-1 left-1 bg-green-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">Copié !</div>}
+                      {isCopied && <div className="absolute top-1 left-1 bg-green-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">Copied!</div>}
                       <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                         <p className="text-[9px] text-white/80 truncate">© {photo.user}</p>
                       </div>
@@ -152,7 +152,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
               <p className="text-[11px] font-semibold text-gray-500 mb-1.5 flex items-center gap-1">
                 <span>{product.emoji}</span>
                 <span>{product.name}</span>
-                <span className="text-gray-400 font-normal">— {product.price.toFixed(2).replace('.', ',')} €</span>
+                <span className="text-gray-400 font-normal">— ${product.price.toFixed(2)}</span>
               </p>
 
               {/* Photos */}
@@ -172,7 +172,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-center justify-center gap-1">
                         <button
                           onClick={() => handleCopy(url)}
-                          title="Copier l'URL"
+                          title="Copy URL"
                           className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 bg-white rounded-lg shadow-md hover:bg-gray-50"
                         >
                           {isCopied
@@ -184,7 +184,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
                         {onInsertUrl && (
                           <button
                             onClick={() => onInsertUrl(url)}
-                            title="Insérer dans le chat"
+                            title="Insert into chat"
                             className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 bg-violet-600 rounded-lg shadow-md hover:bg-violet-500"
                           >
                             <Image className="w-3 h-3 text-white" />
@@ -195,7 +195,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
                       {/* Copied badge */}
                       {isCopied && (
                         <div className="absolute top-1 left-1 bg-green-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
-                          Copié !
+                          Copied!
                         </div>
                       )}
                     </div>
@@ -217,7 +217,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-center justify-center gap-1">
                         <button
                           onClick={() => handleCopy(url)}
-                          title="Copier l'URL hero"
+                          title="Copy hero URL"
                           className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 bg-white rounded-lg shadow-md hover:bg-gray-50 flex items-center gap-1"
                         >
                           {isCopied
@@ -229,7 +229,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
                         {onInsertUrl && (
                           <button
                             onClick={() => onInsertUrl(url)}
-                            title="Insérer dans le chat"
+                            title="Insert into chat"
                             className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 bg-violet-600 rounded-lg shadow-md hover:bg-violet-500"
                           >
                             <Image className="w-3 h-3 text-white" />
@@ -238,7 +238,7 @@ export default function AssetLibraryPanel({ onInsertUrl }: AssetLibraryPanelProp
                       </div>
                       {isCopied && (
                         <div className="absolute top-1 left-1 bg-green-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-md">
-                          Copié !
+                          Copied!
                         </div>
                       )}
                     </div>

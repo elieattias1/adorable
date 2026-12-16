@@ -228,7 +228,7 @@ export function schemaToHtml(schema: SiteSchema): string {
                   ${plan.desc ? `<p class="plan-desc">${esc(plan.desc)}</p>` : ''}
                   <div style="margin-bottom:1.5rem"><span class="plan-price">${esc(plan.price)}</span>${plan.period ? `<span class="plan-period">/${esc(plan.period)}</span>` : ''}</div>
                   <ul class="plan-features">${plan.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-                  <a href="#" class="plan-cta">${esc(plan.ctaLabel || 'Commencer')}</a>
+                  <a href="#" class="plan-cta">${esc(plan.ctaLabel || 'Get started')}</a>
                 </div>`).join('')}
             </div>
           </div>
@@ -243,10 +243,10 @@ export function schemaToHtml(schema: SiteSchema): string {
             ${block.address ? `<div class="contact-item"><span class="contact-icon">📍</span><span>${esc(block.address)}</span></div>` : ''}
             ${block.showForm ? `
               <form class="contact-form" onsubmit="return false">
-                <input type="text" placeholder="Nom" />
+                <input type="text" placeholder="Name" />
                 <input type="email" placeholder="Email" />
                 <textarea rows="4" placeholder="Message"></textarea>
-                <button type="submit">Envoyer</button>
+                <button type="submit">Send</button>
               </form>` : ''}
           </div>
         </section>`
@@ -343,7 +343,7 @@ export function schemaToHtml(schema: SiteSchema): string {
   }
 
   return `<!DOCTYPE html>
-<html lang="${meta.lang || 'fr'}">
+<html lang="${meta.lang || 'en'}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

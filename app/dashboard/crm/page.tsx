@@ -21,11 +21,11 @@ const LeadsMap = dynamic(() => import('@/components/crm/LeadsMap'), { ssr: false
 
 // ─── Status config ─────────────────────────────────────────────────────────────
 const STATUS_CONFIG = {
-  new:        { label: 'Nouveau',    color: 'bg-blue-50 text-blue-700 border-blue-200'       },
-  contacted:  { label: 'Contacté',   color: 'bg-amber-50 text-amber-700 border-amber-200'    },
-  building:   { label: 'En cours',   color: 'bg-violet-50 text-violet-700 border-violet-200' },
-  built:      { label: 'Livré',      color: 'bg-green-50 text-green-700 border-green-200'    },
-  closed:     { label: 'Fermé',      color: 'bg-gray-100 text-gray-500 border-gray-200'      },
+  new:        { label: 'New',        color: 'bg-blue-50 text-blue-700 border-blue-200'       },
+  contacted:  { label: 'Contacted',   color: 'bg-amber-50 text-amber-700 border-amber-200'    },
+  building:   { label: 'In progress',   color: 'bg-violet-50 text-violet-700 border-violet-200' },
+  built:      { label: 'Delivered',   color: 'bg-green-50 text-green-700 border-green-200'    },
+  closed:     { label: 'Closed',     color: 'bg-gray-100 text-gray-500 border-gray-200'      },
 } as const
 
 const CMS_COLOR: Record<string, string> = {
@@ -135,7 +135,7 @@ function LeadModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
       <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 className="font-bold text-base">{lead ? 'Modifier le lead' : 'Ajouter un lead'}</h2>
+          <h2 className="font-bold text-base">{lead ? 'Edit lead' : 'Add a lead'}</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-900 transition-colors">
             <X className="w-5 h-5" />
           </button>
@@ -144,17 +144,17 @@ function LeadModal({
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
-              <label className="text-xs text-gray-400 mb-1 block">Nom du business *</label>
+              <label className="text-xs text-gray-400 mb-1 block">Business name *</label>
               <input
                 required value={form.business_name ?? ''}
                 onChange={e => set('business_name', e.target.value)}
-                placeholder="Boulangerie Dupont"
+                placeholder="Sunrise Bakery"
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="text-xs text-gray-400 mb-1 block">Site web</label>
+              <label className="text-xs text-gray-400 mb-1 block">Website</label>
               <input
                 type="url" value={form.website_url ?? ''}
                 onChange={e => set('website_url', e.target.value)}
@@ -174,47 +174,47 @@ function LeadModal({
             </div>
 
             <div>
-              <label className="text-xs text-gray-400 mb-1 block">Téléphone</label>
+              <label className="text-xs text-gray-400 mb-1 block">Phone</label>
               <input
                 value={form.phone ?? ''}
                 onChange={e => set('phone', e.target.value)}
-                placeholder="06 12 34 56 78"
+                placeholder="(555) 123-4567"
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
 
             <div>
-              <label className="text-xs text-gray-400 mb-1 block">Catégorie</label>
+              <label className="text-xs text-gray-400 mb-1 block">Category</label>
               <input
                 value={form.category ?? ''}
                 onChange={e => set('category', e.target.value)}
-                placeholder="Boulangerie"
+                placeholder="Bakery"
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
 
             <div>
-              <label className="text-xs text-gray-400 mb-1 block">Ville</label>
+              <label className="text-xs text-gray-400 mb-1 block">City</label>
               <input
                 value={form.city ?? ''}
                 onChange={e => set('city', e.target.value)}
-                placeholder="Paris"
+                placeholder="New York"
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="text-xs text-gray-400 mb-1 block">Adresse</label>
+              <label className="text-xs text-gray-400 mb-1 block">Address</label>
               <input
                 value={form.address ?? ''}
                 onChange={e => set('address', e.target.value)}
-                placeholder="12 rue de la Paix, 75001 Paris"
+                placeholder="123 Main St, New York, NY 10001"
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               />
             </div>
 
             <div>
-              <label className="text-xs text-gray-400 mb-1 block">Statut</label>
+              <label className="text-xs text-gray-400 mb-1 block">Status</label>
               <select
                 value={form.status ?? 'new'}
                 onChange={e => set('status', e.target.value)}
@@ -227,13 +227,13 @@ function LeadModal({
             </div>
 
             <div>
-              <label className="text-xs text-gray-400 mb-1 block">Site lié</label>
+              <label className="text-xs text-gray-400 mb-1 block">Linked site</label>
               <select
                 value={form.site_id ?? ''}
                 onChange={e => set('site_id', e.target.value)}
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
               >
-                <option value="">— aucun —</option>
+                <option value="">— none —</option>
                 {sites.map(s => (
                   <option key={s.id} value={s.id}>{s.name}</option>
                 ))}
@@ -246,7 +246,7 @@ function LeadModal({
                 value={form.notes ?? ''}
                 onChange={e => set('notes', e.target.value)}
                 rows={3}
-                placeholder="Notes internes…"
+                placeholder="Internal notes…"
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500 resize-none"
               />
             </div>
@@ -255,12 +255,12 @@ function LeadModal({
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose}
               className="flex-1 px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-100 text-sm transition-colors text-gray-900">
-              Annuler
+              Cancel
             </button>
             <button type="submit" disabled={saving}
               className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white font-semibold text-sm transition-all disabled:opacity-60">
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
-              {lead ? 'Enregistrer' : 'Ajouter'}
+              {lead ? 'Save' : 'Add'}
             </button>
           </div>
         </form>
@@ -319,9 +319,9 @@ function BulkImportModal({
         status:           'new' as const,
       }))
       setPreview(leads)
-      setScrapeProgress(`${leads.length} leads trouvés`)
+      setScrapeProgress(`${leads.length} leads found`)
     } catch {
-      setScrapeProgress('Erreur lors du scraping')
+      setScrapeProgress('Scraping failed')
     } finally {
       setScraping(false)
     }
@@ -337,7 +337,7 @@ function BulkImportModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
       <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 flex-shrink-0">
-          <h2 className="font-bold text-base">Importer des leads</h2>
+          <h2 className="font-bold text-base">Import leads</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-gray-900 transition-colors">
             <X className="w-5 h-5" />
           </button>
@@ -350,7 +350,7 @@ function BulkImportModal({
               className={`px-6 py-3 text-sm font-medium transition-colors border-b-2 ${
                 tab === t ? 'border-violet-500 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700'
               }`}>
-              {t === 'csv' ? '📊 CSV / Coller' : '🔗 Scraper des URLs'}
+              {t === 'csv' ? '📊 CSV / Paste' : '🔗 Scrape URLs'}
             </button>
           ))}
         </div>
@@ -359,19 +359,19 @@ function BulkImportModal({
           {tab === 'csv' && (
             <>
               <p className="text-xs text-gray-500">
-                Colle un CSV avec les colonnes : <code className="text-violet-400">name, website, email, phone, city, category</code>.
-                Compatible avec les exports Google Maps, PagesJaunes, etc.
+                Paste a CSV with the columns: <code className="text-violet-400">name, website, email, phone, city, category</code>.
+                Works with Google Maps, Yelp and similar exports.
               </p>
               <textarea
                 value={csvText}
                 onChange={e => setCsvText(e.target.value)}
                 rows={8}
-                placeholder={'name,website,email,phone,city\nBoulangerie Dupont,https://dupont.fr,contact@dupont.fr,0612345678,Paris'}
+                placeholder={'name,website,email,phone,city\nSunrise Bakery,https://sunrisebakery.com,hello@sunrisebakery.com,(555) 123-4567,New York'}
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-mono text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500 resize-none"
               />
               <button onClick={parseCsvPreview}
                 className="px-4 py-2 rounded-lg bg-violet-50 border border-violet-200 text-violet-700 text-sm hover:bg-violet-100 transition-colors">
-                Prévisualiser ({parseCSV(csvText).length} lignes)
+                Preview ({parseCSV(csvText).length} rows)
               </button>
             </>
           )}
@@ -379,20 +379,20 @@ function BulkImportModal({
           {tab === 'urls' && (
             <>
               <p className="text-xs text-gray-500">
-                Colle une URL par ligne. Le scraper va extraire automatiquement : nom, email, téléphone, CMS.
+                Paste one URL per line. The scraper automatically extracts: name, email, phone, CMS.
               </p>
               <textarea
                 value={urlsText}
                 onChange={e => setUrlsText(e.target.value)}
                 rows={8}
-                placeholder={'https://boulangerie-dupont.fr\nhttps://salon-marieclaire.com\nhttps://restaurant-laumiere.fr'}
+                placeholder={'https://sunrisebakery.com\nhttps://maplehairstudio.com\nhttps://joesdiner.com'}
                 className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-xs font-mono text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500 resize-none"
               />
               <div className="flex items-center gap-3">
                 <button onClick={scrapeUrls} disabled={scraping}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-50 border border-violet-200 text-violet-700 text-sm hover:bg-violet-100 transition-colors disabled:opacity-50">
                   {scraping ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
-                  Lancer le scraping
+                  Start scraping
                 </button>
                 {scrapeProgress && <span className="text-xs text-gray-400">{scrapeProgress}</span>}
               </div>
@@ -402,7 +402,7 @@ function BulkImportModal({
           {/* Preview */}
           {preview.length > 0 && (
             <div>
-              <p className="text-xs text-gray-400 mb-2">{preview.length} leads prêts à importer :</p>
+              <p className="text-xs text-gray-400 mb-2">{preview.length} leads ready to import:</p>
               <div className="max-h-48 overflow-y-auto rounded-lg border border-gray-200 divide-y divide-gray-100">
                 {preview.slice(0, 20).map((l, i) => (
                   <div key={i} className="flex items-center gap-3 px-3 py-2 text-xs">
@@ -413,7 +413,7 @@ function BulkImportModal({
                   </div>
                 ))}
                 {preview.length > 20 && (
-                  <div className="px-3 py-2 text-xs text-gray-500">…et {preview.length - 20} autres</div>
+                  <div className="px-3 py-2 text-xs text-gray-500">…and {preview.length - 20} more</div>
                 )}
               </div>
             </div>
@@ -423,12 +423,12 @@ function BulkImportModal({
         <div className="flex gap-3 px-6 py-4 border-t border-gray-200 flex-shrink-0">
           <button onClick={onClose}
             className="flex-1 px-4 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm transition-colors">
-            Annuler
+            Cancel
           </button>
           <button onClick={handleImport} disabled={!preview.length || importing}
             className="flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white font-semibold text-sm transition-all disabled:opacity-50">
             {importing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-            Importer {preview.length > 0 ? `(${preview.length})` : ''}
+            Import {preview.length > 0 ? `(${preview.length})` : ''}
           </button>
         </div>
       </div>
@@ -489,7 +489,7 @@ function HasToggle({ value, onChange }: {
         : value === 'yes' ? 'bg-green-50 border-green-300 text-green-700'
         : 'bg-red-50 border-red-300 text-red-600'
       }`}>
-      {value === 'all' ? 'Tous' : value === 'yes' ? '✓ Oui' : '✗ Non'}
+      {value === 'all' ? 'All' : value === 'yes' ? '✓ Yes' : '✗ No'}
     </button>
   )
 }
@@ -512,7 +512,7 @@ function ColFilterDropdown({ value, onChange, options, placeholder }: {
 
   const label = value.length === 0 ? placeholder
     : value.length === 1 ? value[0]
-    : `${value.length} sélectionnés`
+    : `${value.length} selected`
 
   return (
     <div className="relative">
@@ -535,7 +535,7 @@ function ColFilterDropdown({ value, onChange, options, placeholder }: {
                 autoFocus
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Rechercher…"
+                placeholder="Search…"
                 className="w-full text-[11px] px-2 py-1 border border-gray-200 rounded focus:outline-none focus:border-violet-400 bg-white text-gray-800"
               />
             </div>
@@ -545,11 +545,11 @@ function ColFilterDropdown({ value, onChange, options, placeholder }: {
                   onClick={() => onChange([])}
                   className="w-full text-left px-3 py-1.5 text-[11px] text-gray-400 hover:bg-gray-50 border-b border-gray-100"
                 >
-                  — Tout effacer ({value.length})
+                  — Clear all ({value.length})
                 </button>
               )}
               {visible.length === 0 ? (
-                <div className="px-3 py-2.5 text-[11px] text-gray-400 text-center">Aucun résultat</div>
+                <div className="px-3 py-2.5 text-[11px] text-gray-400 text-center">No results</div>
               ) : (
                 visible.map(opt => {
                   const checked = value.includes(opt)
@@ -708,10 +708,10 @@ export default function CRMPage() {
   const handleSaveLead = async (data: Partial<Lead>) => {
     if (editingLead) {
       await updateLead(editingLead.id, data)
-      showToast('Lead mis à jour')
+      showToast('Lead updated')
     } else {
       await createLead(data as Lead & { business_name: string })
-      showToast('Lead ajouté')
+      showToast('Lead added')
     }
     setShowAddLead(false)
     setEditingLead(null)
@@ -721,13 +721,13 @@ export default function CRMPage() {
     setDeletingId(id)
     await deleteLead(id)
     setDeletingId(null)
-    showToast('Lead supprimé')
+    showToast('Lead deleted')
   }
 
   const handleBulkImport = async (newLeads: Partial<Lead>[]) => {
     const created = await bulkCreateLeads(newLeads)
     setShowBulkImport(false)
-    showToast(`${created} leads importés`)
+    showToast(`${created} leads imported`)
   }
 
   const handleStatusChange = async (id: string, status: Lead['status']) => {
@@ -754,7 +754,7 @@ export default function CRMPage() {
     if (!selected.size) return
     setBulkDeleting(true)
     await Promise.all([...selected].map(id => deleteLead(id)))
-    showToast(`${selected.size} leads supprimés`)
+    showToast(`${selected.size} leads deleted`)
     setSelected(new Set())
     setBulkDeleting(false)
   }
@@ -794,7 +794,7 @@ export default function CRMPage() {
             }`}
           >
             <MapPin className="w-3.5 h-3.5" />
-            Carte{mappableCount > 0 ? ` (${mappableCount})` : ''}
+            Map{mappableCount > 0 ? ` (${mappableCount})` : ''}
           </button>
           <ThemeToggle />
           {userEmail && (
@@ -876,7 +876,7 @@ export default function CRMPage() {
                     <a href={mapLead.google_maps_url} target="_blank" rel="noopener noreferrer"
                       className="flex items-center gap-2 text-xs text-gray-500 hover:text-gray-700">
                       <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
-                      Voir sur Google Maps
+                      View on Google Maps
                     </a>
                   )}
                 </div>
@@ -885,7 +885,7 @@ export default function CRMPage() {
                   <StatusBadge status={mapLead.status} onChange={s => { handleStatusChange(mapLead.id, s); setMapLead(p => p ? { ...p, status: s } : p) }} />
                   <button onClick={() => { setEditingLead(mapLead); setMapLead(null) }}
                     className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-900 px-2 py-1 rounded-lg hover:bg-gray-100 transition-colors">
-                    <Edit2 className="w-3 h-3" /> Modifier
+                    <Edit2 className="w-3 h-3" /> Edit
                   </button>
                 </div>
 
@@ -895,7 +895,7 @@ export default function CRMPage() {
               </div>
             ) : (
               <div className="border-t border-gray-100 px-4 py-3 flex-shrink-0 space-y-2">
-                <p className="text-xs text-gray-400">Clique sur un marqueur pour voir les détails</p>
+                <p className="text-xs text-gray-400">Click a marker to see details</p>
                 <div className="flex flex-wrap gap-x-3 gap-y-1">
                   {Object.entries(STATUS_CONFIG).map(([k, v]) => (
                     <div key={k} className="flex items-center gap-1">
@@ -915,11 +915,11 @@ export default function CRMPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
           {[
             { label: 'Total',     value: stats.total,       color: 'text-gray-950'      },
-            { label: 'Nouveaux',  value: stats.new,         color: 'text-blue-600'      },
-            { label: 'Contactés', value: stats.contacted,   color: 'text-amber-600'     },
-            { label: 'En cours',  value: stats.building,    color: 'text-violet-600'    },
-            { label: 'Livrés',    value: stats.built,       color: 'text-green-600'     },
-            { label: 'Avec email',value: stats.withEmail,   color: 'text-emerald-600'   },
+            { label: 'New',       value: stats.new,         color: 'text-blue-600'      },
+            { label: 'Contacted', value: stats.contacted,   color: 'text-amber-600'     },
+            { label: 'In progress', value: stats.building,    color: 'text-violet-600'    },
+            { label: 'Delivered', value: stats.built,       color: 'text-green-600'     },
+            { label: 'With email',value: stats.withEmail,   color: 'text-emerald-600'   },
           ].map(s => (
             <div key={s.label}
               className="bg-white border border-gray-200 rounded-xl px-4 py-3 text-center">
@@ -936,7 +936,7 @@ export default function CRMPage() {
             <input
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Rechercher…"
+              placeholder="Search…"
               className="w-full bg-white border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-violet-500"
             />
           </div>
@@ -946,7 +946,7 @@ export default function CRMPage() {
             onChange={e => setStatusFilter(e.target.value)}
             className="bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:border-violet-500 min-w-[140px]"
           >
-            <option value="all">Tous les statuts</option>
+            <option value="all">All statuses</option>
             {Object.entries(STATUS_CONFIG).map(([v, c]) => (
               <option key={v} value={v}>{c.label}</option>
             ))}
@@ -954,12 +954,12 @@ export default function CRMPage() {
 
           <button onClick={() => { setEditingLead(null); setShowAddLead(true) }}
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white font-semibold text-sm transition-all shadow-lg shadow-violet-950/40 whitespace-nowrap">
-            <Plus className="w-4 h-4" /> Ajouter
+            <Plus className="w-4 h-4" /> Add
           </button>
 
           <button onClick={() => setShowBulkImport(true)}
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 text-sm transition-colors whitespace-nowrap">
-            <Upload className="w-4 h-4" /> Importer
+            <Upload className="w-4 h-4" /> Import
           </button>
 
           {hasColFilters && (
@@ -968,7 +968,7 @@ export default function CRMPage() {
               phone:'all',minRating:'',minReviews:'',email:'all',website:'all',
               instagram:'all',facebook:'all',outreach:[],maps:'all',
             })} className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-violet-50 border border-violet-200 text-violet-700 text-sm font-medium hover:bg-violet-100 transition-colors whitespace-nowrap">
-              <X className="w-3.5 h-3.5" /> Reset filtres
+              <X className="w-3.5 h-3.5" /> Reset filters
             </button>
           )}
         </div>
@@ -977,17 +977,17 @@ export default function CRMPage() {
         {selected.size > 0 && (
           <div className="flex items-center justify-between px-4 py-2.5 mb-3 bg-violet-50 border border-violet-200 rounded-xl">
             <span className="text-sm text-violet-700 font-medium">
-              {selected.size} lead{selected.size > 1 ? 's' : ''} sélectionné{selected.size > 1 ? 's' : ''}
+              {selected.size} lead{selected.size > 1 ? 's' : ''} selected
             </span>
             <div className="flex items-center gap-2">
               <button onClick={() => setSelected(new Set())}
                 className="px-3 py-1.5 rounded-lg text-xs text-gray-500 hover:text-gray-900 hover:bg-white transition-colors">
-                Désélectionner
+                Deselect
               </button>
               <button onClick={handleBulkDelete} disabled={bulkDeleting}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-500/15 border border-red-500/30 text-red-400 hover:bg-red-500/25 transition-colors disabled:opacity-50">
                 {bulkDeleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
-                Supprimer ({selected.size})
+                Delete ({selected.size})
               </button>
             </div>
           </div>
@@ -1004,22 +1004,22 @@ export default function CRMPage() {
               <Building2 className="w-7 h-7 text-violet-400" />
             </div>
             <h3 className="font-bold text-lg mb-1">
-              {leads.length === 0 ? 'Aucun lead pour l\'instant' : 'Aucun résultat'}
+              {leads.length === 0 ? 'No leads yet' : 'No results'}
             </h3>
             <p className="text-gray-500 text-sm max-w-xs">
               {leads.length === 0
-                ? 'Commence par ajouter des leads manuellement ou en important un CSV.'
-                : 'Essaie de modifier tes filtres.'}
+                ? 'Start by adding leads manually or importing a CSV.'
+                : 'Try adjusting your filters.'}
             </p>
             {leads.length === 0 && (
               <div className="flex gap-3 mt-6">
                 <button onClick={() => setShowAddLead(true)}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-violet-600 to-pink-600 text-white text-sm font-semibold">
-                  <Plus className="w-4 h-4" /> Ajouter un lead
+                  <Plus className="w-4 h-4" /> Add a lead
                 </button>
                 <button onClick={() => setShowBulkImport(true)}
                   className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 text-sm">
-                  <Upload className="w-4 h-4" /> Importer CSV
+                  <Upload className="w-4 h-4" /> Import CSV
                 </button>
               </div>
             )}
@@ -1040,19 +1040,19 @@ export default function CRMPage() {
                     />
                   </div>
                   <div>Business</div>
-                  <div>Catégorie</div>
-                  <div>Adresse</div>
-                  <div>Arrond.</div>
-                  <div>CP / Dépt</div>
-                  <div>Téléphone</div>
-                  <div>Note</div>
-                  <div>Avis</div>
-                  <div>Horaires</div>
+                  <div>Category</div>
+                  <div>Address</div>
+                  <div>District</div>
+                  <div>ZIP / State</div>
+                  <div>Phone</div>
+                  <div>Rating</div>
+                  <div>Reviews</div>
+                  <div>Hours</div>
                   <div>Email</div>
-                  <div>Site web</div>
+                  <div>Website</div>
                   <div>Instagram</div>
                   <div>Facebook</div>
-                  <div>Statut</div>
+                  <div>Status</div>
                   <div>Maps</div>
                   <div />
                 </div>
@@ -1061,29 +1061,29 @@ export default function CRMPage() {
                 <div className="grid grid-cols-[auto_180px_110px_140px_120px_150px_160px_90px_80px_110px_90px_90px_120px_120px_110px_110px_auto] gap-x-2 px-4 py-1.5 border-b border-gray-100 bg-gray-50">
                   <div />
                   <ColFilterDropdown value={colFilters.business} onChange={v => setCF('business', v)}
-                    options={colOptions.business} placeholder="Filtrer…" />
+                    options={colOptions.business} placeholder="Filter…" />
                   <ColFilterDropdown value={colFilters.category} onChange={v => setCF('category', v)}
-                    options={colOptions.category} placeholder="Filtrer…" />
+                    options={colOptions.category} placeholder="Filter…" />
                   <ColFilterDropdown value={colFilters.address} onChange={v => setCF('address', v)}
-                    options={colOptions.address} placeholder="Filtrer…" />
+                    options={colOptions.address} placeholder="Filter…" />
                   <ColFilterDropdown value={colFilters.arrondissement} onChange={v => setCF('arrondissement', v)}
-                    options={colOptions.arrondissement} placeholder="Filtrer…" />
+                    options={colOptions.arrondissement} placeholder="Filter…" />
                   <ColFilterDropdown value={colFilters.postcode} onChange={v => setCF('postcode', v)}
-                    options={colOptions.postcode} placeholder="Filtrer…" />
+                    options={colOptions.postcode} placeholder="Filter…" />
                   <HasToggle value={colFilters.phone} onChange={v => setCF('phone', v)} />
                   <input type="number" min="0" max="5" step="0.1"
                     value={colFilters.minRating} onChange={e => setCF('minRating', e.target.value)}
-                    placeholder="≥ note" className="col-filter" />
+                    placeholder="≥ rating" className="col-filter" />
                   <input type="number" min="0"
                     value={colFilters.minReviews} onChange={e => setCF('minReviews', e.target.value)}
-                    placeholder="≥ avis" className="col-filter" />
+                    placeholder="≥ reviews" className="col-filter" />
                   <div />
                   <HasToggle value={colFilters.email} onChange={v => setCF('email', v)} />
                   <HasToggle value={colFilters.website} onChange={v => setCF('website', v)} />
                   <HasToggle value={colFilters.instagram} onChange={v => setCF('instagram', v)} />
                   <HasToggle value={colFilters.facebook} onChange={v => setCF('facebook', v)} />
                   <ColFilterDropdown value={colFilters.outreach} onChange={v => setCF('outreach', v)}
-                    options={colOptions.outreach} placeholder="Filtrer…" />
+                    options={colOptions.outreach} placeholder="Filter…" />
                   <HasToggle value={colFilters.maps} onChange={v => setCF('maps', v)} />
                   <div />
                 </div>
@@ -1142,7 +1142,7 @@ export default function CRMPage() {
 
                       {/* Reviews */}
                       <div className="text-gray-500">
-                        {lead.reviews != null ? lead.reviews.toLocaleString('fr') : <span className="text-gray-300">—</span>}
+                        {lead.reviews != null ? lead.reviews.toLocaleString('en-US') : <span className="text-gray-300">—</span>}
                       </div>
 
                       {/* Opening hours */}
@@ -1226,7 +1226,7 @@ export default function CRMPage() {
                 {/* Footer */}
                 <div className="px-4 py-3 border-t border-gray-200 text-xs text-gray-400">
                   {filtered.length} lead{filtered.length !== 1 ? 's' : ''}
-                  {statusFilter !== 'all' || search ? ` (filtrés sur ${leads.length})` : ''}
+                  {statusFilter !== 'all' || search ? ` (filtered from ${leads.length})` : ''}
                 </div>
               </div>
             </div>

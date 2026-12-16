@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Zap } from "lucide-react";
 
 export const metadata = {
-  title: "Politique de confidentialité — Adorable",
-  description: "Comment Adorable collecte, utilise et protège vos données personnelles.",
+  title: "Privacy Policy — Adorable",
+  description: "How Adorable collects, uses and protects your personal data.",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -27,144 +27,139 @@ export default function PrivacyPage() {
           <span className="font-black text-lg tracking-tight text-gray-950">adorable</span>
         </Link>
         <Link href="/login" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-          Se connecter
+          Log in
         </Link>
       </nav>
 
       {/* Content */}
       <main className="max-w-3xl mx-auto px-6 py-16">
         <div className="mb-12">
-          <h1 className="text-4xl font-black mb-3">Politique de confidentialité</h1>
-          <p className="text-gray-500 text-sm">Dernière mise à jour : avril 2025</p>
+          <h1 className="text-4xl font-black mb-3">Privacy Policy</h1>
+          <p className="text-gray-500 text-sm">Last updated: April 2025</p>
         </div>
 
-        <Section title="1. Qui sommes-nous ?">
+        <Section title="1. Who we are">
           <p>
-            Le présent service est exploité par la société <strong className="text-gray-900">Adorable</strong> (ci-après «&nbsp;nous&nbsp;»), joignable à l'adresse{" "}
+            This service is operated by <strong className="text-gray-900">Adorable</strong> (&quot;we&quot;, &quot;us&quot;), reachable at{" "}
             <a href="mailto:hello@adorable.click" className="text-violet-600 hover:underline">
               hello@adorable.click
             </a>
             .
           </p>
           <p>
-            Adorable est un service de création de sites web par intelligence artificielle, accessible à l'adresse{" "}
+            Adorable is an AI-powered website builder available at{" "}
             <span className="text-gray-900">adorable.click</span>.
           </p>
         </Section>
 
-        <Section title="2. Données collectées">
-          <p>Nous collectons les données suivantes :</p>
+        <Section title="2. Information we collect">
+          <p>We collect the following information:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
             <li>
-              <strong className="text-gray-900">Données de compte :</strong> adresse e-mail, mot de passe (hashé), date d'inscription, fournisseur d'authentification (email/Google).
+              <strong className="text-gray-900">Account data:</strong> email address, password (hashed), sign-up date, authentication provider (email/Google).
             </li>
             <li>
-              <strong className="text-gray-900">Données de contenu :</strong> textes, images et informations que vous saisissez pour créer votre site.
+              <strong className="text-gray-900">Content data:</strong> text, images and information you enter to build your site.
             </li>
             <li>
-              <strong className="text-gray-900">Données de paiement :</strong> gérées exclusivement par Stripe. Nous ne stockons aucune information bancaire.
+              <strong className="text-gray-900">Payment data:</strong> handled exclusively by Stripe. We never store card or bank details.
             </li>
             <li>
-              <strong className="text-gray-900">Données de navigation :</strong> adresse IP, type de navigateur, pages visitées, durée de session, à des fins d'analyse et de sécurité.
+              <strong className="text-gray-900">Usage data:</strong> IP address, browser type, pages visited and session length, for analytics and security.
             </li>
             <li>
-              <strong className="text-gray-900">Données de formulaires :</strong> les réponses soumises via les formulaires de contact générés sur vos sites sont stockées dans notre base de données et vous sont transmises par e-mail.
+              <strong className="text-gray-900">Form data:</strong> submissions made through contact forms on your sites are stored in our database and forwarded to you by email.
             </li>
           </ul>
         </Section>
 
-        <Section title="3. Finalités du traitement">
-          <p>Vos données sont utilisées pour :</p>
+        <Section title="3. How we use your information">
+          <p>We use your information to:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
-            <li>Créer et gérer votre compte utilisateur</li>
-            <li>Fournir le service de génération et d'hébergement de sites web</li>
-            <li>Traiter vos paiements et gérer vos abonnements</li>
-            <li>Vous envoyer des e-mails transactionnels (confirmation d'inscription, notifications de formulaire, alertes de déploiement)</li>
-            <li>Améliorer et sécuriser notre service</li>
-            <li>Respecter nos obligations légales</li>
+            <li>Create and manage your user account</li>
+            <li>Provide website generation and hosting</li>
+            <li>Process payments and manage your subscription</li>
+            <li>Send you transactional emails (sign-up confirmation, form notifications, publishing alerts)</li>
+            <li>Improve and secure our service</li>
+            <li>Comply with our legal obligations</li>
           </ul>
           <p>
-            La base légale du traitement est l'exécution du contrat (fourniture du service), votre consentement (e-mails marketing, si applicable), et nos intérêts légitimes (sécurité, amélioration du service).
+            We process your data to perform our contract with you (providing the service), with your consent (marketing emails, where applicable), and for our legitimate interests (security and service improvement).
           </p>
         </Section>
 
-        <Section title="4. Partage des données">
-          <p>Nous ne vendons jamais vos données. Elles peuvent être partagées avec les sous-traitants suivants, strictement dans le cadre de la fourniture du service :</p>
+        <Section title="4. Sharing your information">
+          <p>We never sell your data. It may be shared with the following service providers, strictly to deliver the service:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
             <li>
-              <strong className="text-gray-900">Supabase</strong> — base de données et authentification (États-Unis, couverture SCCs)
+              <strong className="text-gray-900">Supabase</strong> — database and authentication (United States)
             </li>
             <li>
-              <strong className="text-gray-900">Vercel</strong> — hébergement des sites publiés (États-Unis, couverture SCCs)
+              <strong className="text-gray-900">Vercel</strong> — hosting of published sites (United States)
             </li>
             <li>
-              <strong className="text-gray-900">Stripe</strong> — traitement des paiements (États-Unis, certifié PCI-DSS)
+              <strong className="text-gray-900">Stripe</strong> — payment processing (United States, PCI-DSS certified)
             </li>
             <li>
-              <strong className="text-gray-900">Resend</strong> — envoi d'e-mails transactionnels (États-Unis, couverture SCCs)
+              <strong className="text-gray-900">Resend</strong> — transactional email delivery (United States)
             </li>
             <li>
-              <strong className="text-gray-900">Anthropic</strong> — génération de contenu par IA (États-Unis, couverture SCCs)
+              <strong className="text-gray-900">Anthropic</strong> — AI content generation (United States)
             </li>
           </ul>
         </Section>
 
-        <Section title="5. Durée de conservation">
+        <Section title="5. Data retention">
           <ul className="list-disc list-inside space-y-1.5 ml-2">
-            <li>Données de compte : conservées pendant toute la durée de l'abonnement, puis supprimées dans un délai de 90 jours après résiliation.</li>
-            <li>Données de facturation : conservées 10 ans conformément aux obligations légales françaises.</li>
-            <li>Logs de sécurité : conservés 12 mois maximum.</li>
+            <li>Account data: kept for the life of your subscription, then deleted within 90 days of cancellation.</li>
+            <li>Billing records: kept as long as required by applicable tax and accounting laws.</li>
+            <li>Security logs: kept for up to 12 months.</li>
           </ul>
         </Section>
 
-        <Section title="6. Vos droits (RGPD)">
-          <p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez des droits suivants :</p>
+        <Section title="6. Your rights">
+          <p>Depending on where you live (including under the CCPA/CPRA in California and the GDPR in the EU), you may have the following rights:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
-            <li><strong className="text-gray-900">Accès</strong> — obtenir une copie de vos données</li>
-            <li><strong className="text-gray-900">Rectification</strong> — corriger des données inexactes</li>
-            <li><strong className="text-gray-900">Effacement</strong> — demander la suppression de vos données («&nbsp;droit à l'oubli&nbsp;»)</li>
-            <li><strong className="text-gray-900">Portabilité</strong> — recevoir vos données dans un format structuré</li>
-            <li><strong className="text-gray-900">Opposition</strong> — vous opposer à certains traitements</li>
-            <li><strong className="text-gray-900">Limitation</strong> — limiter le traitement de vos données</li>
+            <li><strong className="text-gray-900">Access</strong> — get a copy of your data</li>
+            <li><strong className="text-gray-900">Correction</strong> — fix inaccurate data</li>
+            <li><strong className="text-gray-900">Deletion</strong> — ask us to delete your data</li>
+            <li><strong className="text-gray-900">Portability</strong> — receive your data in a structured format</li>
+            <li><strong className="text-gray-900">Objection</strong> — object to certain processing</li>
+            <li><strong className="text-gray-900">Restriction</strong> — limit how we process your data</li>
           </ul>
           <p>
-            Pour exercer ces droits, contactez-nous à{" "}
+            To exercise these rights, contact us at{" "}
             <a href="mailto:hello@adorable.click" className="text-violet-600 hover:underline">
               hello@adorable.click
             </a>
-            . Vous disposez également du droit d'introduire une réclamation auprès de la{" "}
-            <strong className="text-gray-900">CNIL</strong> (Commission Nationale de l'Informatique et des Libertés) à l'adresse{" "}
-            <a href="https://www.cnil.fr" className="text-violet-600 hover:underline" target="_blank" rel="noopener">
-              cnil.fr
-            </a>
-            .
+            . We will never discriminate against you for exercising your privacy rights.
           </p>
         </Section>
 
         <Section title="7. Cookies">
-          <p>Nous utilisons uniquement des cookies strictement nécessaires au fonctionnement du service :</p>
+          <p>We only use cookies that are strictly necessary for the service to work:</p>
           <ul className="list-disc list-inside space-y-1.5 ml-2">
-            <li>Cookies de session d'authentification (Supabase)</li>
-            <li>Préférences d'interface (thème clair/sombre)</li>
+            <li>Authentication session cookies (Supabase)</li>
+            <li>Interface preferences (light/dark theme)</li>
           </ul>
-          <p>Nous n'utilisons pas de cookies publicitaires ni de traceurs tiers à des fins de ciblage commercial.</p>
+          <p>We do not use advertising cookies or third-party trackers for ad targeting.</p>
         </Section>
 
-        <Section title="8. Sécurité">
+        <Section title="8. Security">
           <p>
-            Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données : chiffrement HTTPS, accès restreints, mots de passe hashés (bcrypt via Supabase Auth). Aucun système n'est infaillible ; en cas de violation de données vous concernant, nous vous en informerons dans les délais légaux.
+            We use appropriate technical and organizational measures to protect your data: HTTPS encryption, restricted access and hashed passwords (bcrypt via Supabase Auth). No system is perfect; if a data breach affects you, we will notify you as required by law.
           </p>
         </Section>
 
-        <Section title="9. Modifications">
+        <Section title="9. Changes">
           <p>
-            Nous pouvons mettre à jour cette politique. En cas de changement substantiel, vous en serez informé par e-mail ou via une notification dans l'application. La date de dernière mise à jour figure en haut de cette page.
+            We may update this policy. If we make material changes, we will let you know by email or through a notice in the app. The &quot;last updated&quot; date at the top of this page shows when it last changed.
           </p>
         </Section>
 
         <Section title="10. Contact">
           <p>
-            Pour toute question relative à la protection de vos données :{" "}
+            Questions about your privacy?{" "}
             <a href="mailto:hello@adorable.click" className="text-violet-600 hover:underline">
               hello@adorable.click
             </a>
@@ -182,11 +177,11 @@ export default function PrivacyPage() {
             <span className="font-black text-sm text-gray-950">adorable</span>
           </div>
           <div className="flex gap-6 text-xs text-gray-400">
-            <Link href="/terms" className="hover:text-gray-700 transition-colors">CGU</Link>
-            <Link href="/privacy" className="hover:text-gray-700 transition-colors">Confidentialité</Link>
+            <Link href="/terms" className="hover:text-gray-700 transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-gray-700 transition-colors">Privacy</Link>
             <a href="mailto:hello@adorable.click" className="hover:text-gray-700 transition-colors">Contact</a>
           </div>
-          <p className="text-xs text-gray-400">© 2025 Adorable · Fait en France</p>
+          <p className="text-xs text-gray-400">© 2025 Adorable</p>
         </div>
       </footer>
     </div>

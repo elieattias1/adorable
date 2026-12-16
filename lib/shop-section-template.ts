@@ -26,9 +26,9 @@ export function ShopSection() {
   const [error,         setError]         = useState(null)
 
   const CATEGORY_LABELS = {
-    pain: '🥖 Pains', viennoiserie: '🥐 Viennoiseries',
-    patisserie: '🎂 Pâtisseries', snack: '🥪 Snacks',
-    boisson: '☕ Boissons', other: '🛍 Autres',
+    pain: '🥖 Breads', viennoiserie: '🥐 Pastries',
+    patisserie: '🎂 Desserts', snack: '🥪 Savory',
+    boisson: '☕ Drinks', other: '🛍 Other',
   }
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export function ShopSection() {
 
   const handleCheckout = async () => {
     if (!customerName.trim() || !customerEmail.trim()) {
-      setError('Merci de renseigner ton nom et ton email.')
+      setError('Please enter your name and email.')
       return
     }
     setCheckingOut(true)
@@ -78,10 +78,10 @@ export function ShopSection() {
       if (data.url) {
         window.location.href = data.url
       } else {
-        setError(data.error ?? 'Erreur lors de la commande.')
+        setError(data.error ?? 'Something went wrong with your order.')
       }
     } catch {
-      setError('Erreur réseau — réessaie dans quelques instants.')
+      setError('Network error — please try again in a moment.')
     } finally {
       setCheckingOut(false)
     }
@@ -102,16 +102,16 @@ export function ShopSection() {
       <div className="max-w-5xl mx-auto px-6">
         <div className="flex items-end justify-between mb-10">
           <div>
-            <p className="text-orange-700 text-sm font-semibold tracking-widest uppercase mb-2">Notre boutique</p>
-            <h2 className="text-4xl font-bold text-stone-900" style={{fontFamily:"'Playfair Display', serif"}}>Commander en ligne</h2>
-            <p className="text-stone-500 mt-2">Commandez et récupérez en boulangerie — paiement sécurisé</p>
+            <p className="text-orange-700 text-sm font-semibold tracking-widest uppercase mb-2">Our shop</p>
+            <h2 className="text-4xl font-bold text-stone-900" style={{fontFamily:"'Playfair Display', serif"}}>Order online</h2>
+            <p className="text-stone-500 mt-2">Order ahead and pick up at the bakery — secure checkout</p>
           </div>
           {totalItems > 0 && (
             <button
               onClick={() => setShowCart(true)}
               className="flex items-center gap-2 px-4 py-2.5 bg-orange-700 hover:bg-orange-800 text-white rounded-xl font-semibold text-sm transition-colors shadow-sm"
             >
-              🛒 Mon panier · {totalItems} article{totalItems > 1 ? 's' : ''} · {(totalCents / 100).toFixed(2).replace('.', ',')}€
+              🛒 My cart · {totalItems} item{totalItems > 1 ? 's' : ''} · \${(totalCents / 100).toFixed(2)}
             </button>
           )}
         </div>
@@ -131,7 +131,7 @@ export function ShopSection() {
                     {product.description && (
                       <p className="text-xs text-stone-500 mt-0.5 line-clamp-2">{product.description}</p>
                     )}
-                    <p className="text-orange-700 font-bold text-sm mt-1.5">{(product.price / 100).toFixed(2).replace('.', ',')}€</p>
+                    <p className="text-orange-700 font-bold text-sm mt-1.5">\${(product.price / 100).toFixed(2)}</p>
                     <div className="flex items-center gap-2 mt-2">
                       {(cart[product.id] ?? 0) > 0 ? (
                         <div className="flex items-center gap-2 w-full justify-between bg-orange-50 rounded-xl px-2 py-1">
@@ -144,7 +144,7 @@ export function ShopSection() {
                       ) : (
                         <button onClick={() => addToCart(product.id)}
                           className="w-full py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold rounded-xl transition-colors">
-                          Ajouter
+                          Add
                         </button>
                       )}
                     </div>
@@ -161,7 +161,7 @@ export function ShopSection() {
         <div className="fixed inset-0 bg-black/60 z-50 flex items-end md:items-center justify-center p-4">
           <div className="bg-white rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between px-5 py-4 border-b">
-              <h3 className="font-bold text-gray-900">Mon panier</h3>
+              <h3 className="font-bold text-gray-900">My cart</h3>
               <button onClick={() => setShowCart(false)} className="text-gray-400 hover:text-gray-900 text-xl">✕</button>
             </div>
 
@@ -171,7 +171,7 @@ export function ShopSection() {
                   {product.photo_url && <img src={product.photo_url} className="w-12 h-12 rounded-xl object-cover" />}
                   <div className="flex-1">
                     <p className="text-sm font-medium text-gray-900">{product.name}</p>
-                    <p className="text-xs text-orange-700">{(product.price / 100).toFixed(2).replace('.', ',')}€ × {qty}</p>
+                    <p className="text-xs text-orange-700">\${(product.price / 100).toFixed(2)} × {qty}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button onClick={() => removeFromCart(product.id)} className="w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold flex items-center justify-center">−</button>
@@ -184,21 +184,21 @@ export function ShopSection() {
               <div className="border-t pt-3">
                 <div className="flex justify-between font-bold text-gray-900 mb-4">
                   <span>Total</span>
-                  <span>{(totalCents / 100).toFixed(2).replace('.', ',')}€</span>
+                  <span>\${(totalCents / 100).toFixed(2)}</span>
                 </div>
 
                 <div className="space-y-2 mb-4">
                   <input value={customerName} onChange={e => setCustomerName(e.target.value)}
-                    placeholder="Ton prénom et nom *"
+                    placeholder="Your full name *"
                     className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:border-orange-400 focus:outline-none" />
                   <input value={customerEmail} onChange={e => setCustomerEmail(e.target.value)}
-                    placeholder="Ton email *" type="email"
+                    placeholder="Your email *" type="email"
                     className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:border-orange-400 focus:outline-none" />
                   <input value={customerPhone} onChange={e => setCustomerPhone(e.target.value)}
-                    placeholder="Téléphone (optionnel)" type="tel"
+                    placeholder="Phone (optional)" type="tel"
                     className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:border-orange-400 focus:outline-none" />
                   <textarea value={note} onChange={e => setNote(e.target.value)}
-                    placeholder="Note pour la boulangerie (optionnel)" rows={2}
+                    placeholder="Note for the bakery (optional)" rows={2}
                     className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:border-orange-400 focus:outline-none resize-none" />
                 </div>
 
@@ -210,11 +210,11 @@ export function ShopSection() {
                   className="w-full py-3 bg-orange-700 hover:bg-orange-800 text-white rounded-xl font-bold text-sm disabled:opacity-60 transition-colors flex items-center justify-center gap-2"
                 >
                   {checkingOut
-                    ? <><div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Redirection…</>
-                    : <>💳 Payer {(totalCents / 100).toFixed(2).replace('.', ',')}€ en ligne</>
+                    ? <><div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Redirecting…</>
+                    : <>💳 Pay \${(totalCents / 100).toFixed(2)} online</>
                   }
                 </button>
-                <p className="text-[10px] text-gray-400 text-center mt-2">Paiement sécurisé par Stripe</p>
+                <p className="text-[10px] text-gray-400 text-center mt-2">Secure payment by Stripe</p>
               </div>
             </div>
           </div>

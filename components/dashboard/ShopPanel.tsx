@@ -41,11 +41,11 @@ const STATUS_COLORS: Record<string, string> = {
 }
 
 const STATUS_LABELS: Record<string, string> = {
-  pending:   'En attente',
-  preparing: 'En préparation',
-  ready:     'Prêt',
-  delivered: 'Récupéré',
-  cancelled: 'Annulé',
+  pending:   'New',
+  preparing: 'Preparing',
+  ready:     'Ready',
+  delivered: 'Picked up',
+  cancelled: 'Cancelled',
 }
 
 const STATUS_NEXT: Record<string, string | null> = {
@@ -57,14 +57,14 @@ const STATUS_NEXT: Record<string, string | null> = {
 }
 
 const CATEGORY_LABELS: Record<string, string> = {
-  pain:         '🥖 Pains',
-  viennoiserie: '🥐 Viennoiseries',
-  patisserie:   '🎂 Pâtisseries',
-  entremet:     '🎂 Entremets / Gâteaux',
-  snack:        '🥪 Snacks / Salé',
-  boisson:      '☕ Boissons',
+  pain:         '🥖 Breads',
+  viennoiserie: '🥐 Pastries',
+  patisserie:   '🎂 Desserts',
+  entremet:     '🎂 Cakes',
+  snack:        '🥪 Savory',
+  boisson:      '☕ Drinks',
   service:      '🛍 Services',
-  other:        '🛍 Autres',
+  other:        '🛍 Other',
 }
 
 // ─── Main Panel ───────────────────────────────────────────────────────────────
@@ -91,7 +91,7 @@ export default function ShopPanel({ siteId, hideOrders }: { siteId: string; hide
   }
 
   const handleDeleteProduct = async (id: string) => {
-    if (!confirm('Supprimer ce produit ?')) return
+    if (!confirm('Delete this product?')) return
     await fetch(`/api/products?id=${id}`, { method: 'DELETE' })
     setProducts(prev => prev.filter(p => p.id !== id))
   }
@@ -114,8 +114,8 @@ export default function ShopPanel({ siteId, hideOrders }: { siteId: string; hide
       {!hideOrders && (
         <div className="flex border-b border-gray-200 px-4 pt-3 flex-shrink-0 gap-1">
           {([
-            { key: 'products', label: 'Produits',                                                       icon: Package },
-            { key: 'orders',   label: `Commandes${activeOrders > 0 ? ` (${activeOrders})` : ''}`,      icon: ShoppingBag },
+            { key: 'products', label: 'Products',                                                       icon: Package },
+            { key: 'orders',   label: `Orders${activeOrders > 0 ? ` (${activeOrders})` : ''}`,      icon: ShoppingBag },
           ] as const).map(({ key, label, icon: Icon }) => (
             <button
               key={key}
@@ -182,12 +182,12 @@ function ProductsTab({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-gray-500">{products.length} produit{products.length !== 1 ? 's' : ''}</p>
+        <p className="text-xs text-gray-500">{products.length} product{products.length !== 1 ? 's' : ''}</p>
         <button
           onClick={() => setShowNew(true)}
           className="flex items-center gap-1.5 px-3 py-1.5 bg-violet-600 hover:bg-violet-700 text-white rounded-lg text-xs font-medium transition-colors"
         >
-          <Plus className="w-3.5 h-3.5" /> Ajouter
+          <Plus className="w-3.5 h-3.5" /> Add
         </button>
       </div>
 
@@ -207,9 +207,9 @@ function ProductsTab({
       {products.length === 0 && (
         <div className="text-center py-10 text-gray-400">
           <Package className="w-8 h-8 mx-auto mb-2 opacity-40" />
-          <p className="text-sm">Aucun produit — ajoutes-en un !</p>
+          <p className="text-sm">No products yet — add one!</p>
           <button onClick={() => setShowNew(true)} className="mt-3 text-violet-600 text-xs hover:underline">
-            Ajouter un produit
+            Add a product
           </button>
         </div>
       )}
@@ -263,7 +263,7 @@ function ProductCard({ product, siteId, onEdit, onDelete, onRefresh }: {
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
-        title="Changer la photo"
+        title="Change photo"
         className="relative w-10 h-10 rounded-lg flex-shrink-0 overflow-hidden group"
       >
         {product.photo_url ? (
@@ -282,7 +282,7 @@ function ProductCard({ product, siteId, onEdit, onDelete, onRefresh }: {
       </button>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-900 truncate">{product.name}</p>
-        <p className="text-xs text-gray-500">{(product.price / 100).toFixed(2).replace('.', ',')} €</p>
+        <p className="text-xs text-gray-500">${(product.price / 100).toFixed(2)}</p>
       </div>
       <div className="flex items-center gap-1 flex-shrink-0">
         <button onClick={onEdit} className="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg hover:bg-gray-100">
@@ -359,7 +359,7 @@ function ProductModal({ siteId, product, onSave, onClose }: {
     })
     const data = await res.json()
     setSaving(false)
-    if (!res.ok) { setSaveError(data.error ?? "Erreur lors de l'enregistrement"); return }
+    if (!res.ok) { setSaveError(data.error ?? 'Error while saving'); return }
     onSave()
   }
 
@@ -369,7 +369,7 @@ function ProductModal({ siteId, product, onSave, onClose }: {
 
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 flex-shrink-0">
-          <h2 className="font-bold text-gray-900">{product ? 'Modifier le produit' : 'Nouveau produit'}</h2>
+          <h2 className="font-bold text-gray-900">{product ? 'Edit product' : 'New product'}</h2>
           <button onClick={onClose} className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
             <X className="w-4 h-4" />
           </button>
@@ -380,7 +380,7 @@ function ProductModal({ siteId, product, onSave, onClose }: {
           {/* Library shortcuts (new product only) */}
           {!product && (
             <div>
-              <p className="text-xs font-medium text-gray-500 mb-2">Remplir depuis la bibliothèque</p>
+              <p className="text-xs font-medium text-gray-500 mb-2">Fill from library</p>
               <div className="flex flex-wrap gap-1.5">
                 {BAKERY_PRODUCTS.slice(0, 10).map(p => (
                   <button key={p.slug} onClick={() => fillFromLibrary(p.slug)}
@@ -426,7 +426,7 @@ function ProductModal({ siteId, product, onSave, onClose }: {
               >
                 {uploading
                   ? <div className="w-5 h-5 border-2 border-violet-500 border-t-transparent rounded-full animate-spin" />
-                  : <><Upload className="w-5 h-5 text-gray-300" /><span className="text-xs text-gray-400">Cliquer ou déposer une image</span></>
+                  : <><Upload className="w-5 h-5 text-gray-300" /><span className="text-xs text-gray-400">Click or drop an image</span></>
                 }
               </div>
             )}
@@ -434,7 +434,7 @@ function ProductModal({ siteId, product, onSave, onClose }: {
 
           {/* Name */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-1.5 block">Nom *</label>
+            <label className="text-xs font-medium text-gray-500 mb-1.5 block">Name *</label>
             <input value={name} onChange={e => setName(e.target.value)} placeholder="Ex : Croissant au beurre"
               className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-2.5 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/10" />
           </div>
@@ -442,13 +442,13 @@ function ProductModal({ siteId, product, onSave, onClose }: {
           {/* Price + Category */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-gray-500 mb-1.5 block">Prix (€) *</label>
-              <input value={price} onChange={e => setPrice(e.target.value)} placeholder="1.40"
+              <label className="text-xs font-medium text-gray-500 mb-1.5 block">Price ($) *</label>
+              <input value={price} onChange={e => setPrice(e.target.value)} placeholder="4.25"
                 type="number" step="0.01" min="0.01"
                 className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-2.5 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/10" />
             </div>
             <div>
-              <label className="text-xs font-medium text-gray-500 mb-1.5 block">Catégorie</label>
+              <label className="text-xs font-medium text-gray-500 mb-1.5 block">Category</label>
               <select value={category} onChange={e => setCategory(e.target.value)}
                 className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-2.5 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/10 bg-white">
                 {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
@@ -460,8 +460,8 @@ function ProductModal({ siteId, product, onSave, onClose }: {
 
           {/* Description */}
           <div>
-            <label className="text-xs font-medium text-gray-500 mb-1.5 block">Description <span className="font-normal text-gray-400">(optionnel)</span></label>
-            <input value={description} onChange={e => setDescription(e.target.value)} placeholder="Ex : Pur beurre AOP, feuilletage maison"
+            <label className="text-xs font-medium text-gray-500 mb-1.5 block">Description <span className="font-normal text-gray-400">(optional)</span></label>
+            <input value={description} onChange={e => setDescription(e.target.value)} placeholder="E.g. All-butter, laminated in house"
               className="w-full text-sm border border-gray-200 rounded-xl px-3.5 py-2.5 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-500/10" />
           </div>
 
@@ -471,7 +471,7 @@ function ProductModal({ siteId, product, onSave, onClose }: {
               onClick={() => setActive(v => !v)}>
               <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${active ? 'translate-x-4' : 'translate-x-0.5'}`} />
             </div>
-            <span className="text-sm text-gray-700">Visible sur le site</span>
+            <span className="text-sm text-gray-700">Visible on site</span>
           </label>
 
           {saveError && (
@@ -482,12 +482,12 @@ function ProductModal({ siteId, product, onSave, onClose }: {
         {/* Footer */}
         <div className="flex items-center justify-end gap-2 px-5 py-4 border-t border-gray-100 flex-shrink-0">
           <button onClick={onClose} className="px-4 py-2 text-sm text-gray-500 hover:text-gray-900 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors">
-            Annuler
+            Cancel
           </button>
           <button onClick={handleSave} disabled={saving || !name.trim() || !price}
             className="px-5 py-2 text-sm bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-semibold disabled:opacity-50 flex items-center gap-2 transition-colors">
             {saving && <div className="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin" />}
-            Enregistrer
+            Save
           </button>
         </div>
       </div>
@@ -517,14 +517,14 @@ function OrdersTab({ orders, onStatusChange }: {
             <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${STATUS_COLORS[order.status] ?? 'bg-gray-100 text-gray-700'}`}>
               {STATUS_LABELS[order.status] ?? order.status}
             </span>
-            <p className="text-sm font-bold text-gray-900">{(order.total_cents / 100).toFixed(2).replace('.', ',')} €</p>
+            <p className="text-sm font-bold text-gray-900">${(order.total_cents / 100).toFixed(2)}</p>
           </div>
         </div>
 
         <div className="space-y-0.5">
           {order.order_items.map((item, i) => (
             <p key={i} className="text-xs text-gray-600">
-              {item.quantity}× {item.name} — {(item.price_cents / 100).toFixed(2).replace('.', ',')} €
+              {item.quantity}× {item.name} — ${(item.price_cents / 100).toFixed(2)}
             </p>
           ))}
         </div>
@@ -535,7 +535,7 @@ function OrdersTab({ orders, onStatusChange }: {
 
         <div className="flex items-center justify-between pt-1">
           <p className="text-[10px] text-gray-400">
-            {new Date(order.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+            {new Date(order.created_at).toLocaleDateString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
           </p>
           {next && (
             <button
@@ -553,7 +553,7 @@ function OrdersTab({ orders, onStatusChange }: {
   if (orders.length === 0) return (
     <div className="text-center py-10 text-gray-400">
       <ShoppingBag className="w-8 h-8 mx-auto mb-2 opacity-40" />
-      <p className="text-sm">Aucune commande pour l'instant</p>
+      <p className="text-sm">No orders yet</p>
     </div>
   )
 
@@ -561,13 +561,13 @@ function OrdersTab({ orders, onStatusChange }: {
     <div className="space-y-4">
       {active.length > 0 && (
         <div className="space-y-2">
-          <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">En cours ({active.length})</p>
+          <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Active ({active.length})</p>
           {active.map(o => <OrderCard key={o.id} order={o} />)}
         </div>
       )}
       {past.length > 0 && (
         <div className="space-y-2">
-          <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Terminées ({past.length})</p>
+          <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider">Completed ({past.length})</p>
           {past.map(o => <OrderCard key={o.id} order={o} />)}
         </div>
       )}

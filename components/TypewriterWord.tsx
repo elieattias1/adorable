@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const WORDS = [
-  "commerce",
-  "boulangerie",
-  "salon de coiffure",
-  "café",
+  "business",
+  "bakery",
+  "hair salon",
+  "coffee shop",
   "restaurant",
-  "salon de beauté",
-  "librairie",
-  // 'fleuriste',
+  "beauty salon",
+  "bookstore",
+  // 'florist',
 ];
 
 const TYPE_SPEED = 70;

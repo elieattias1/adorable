@@ -18,7 +18,7 @@ export async function POST(req: NextRequest, { params }: Params) {
   const { domain } = await req.json()
 
   if (!domain || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(domain)) {
-    return NextResponse.json({ error: 'Domaine invalide' }, { status: 400 })
+    return NextResponse.json({ error: 'Invalid domain' }, { status: 400 })
   }
 
   // Verify ownership
