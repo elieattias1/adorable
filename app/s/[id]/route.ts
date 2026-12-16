@@ -127,6 +127,10 @@ This site is being migrated — open the editor to regenerate it.
     var REACT_DOM   = ${cdnJson.reactDom};
     var LUCIDE      = ${cdnJson.lucide};
 
+    function notify(status) {
+      try { if (window.parent !== window) window.parent.postMessage({ type: 'adorable-preview', siteId: ${JSON.stringify(id)}, status: status }, '*'); } catch (e) {}
+    }
+
     function hideLoading() {
       var el = document.getElementById('sitebot-loading');
       if (el) el.remove();
@@ -135,6 +139,7 @@ This site is being migrated — open the editor to regenerate it.
     function showError(msg) {
       hideLoading();
       document.body.style.cssText = 'margin:0;background:#0f0f13';
+      notify('error');
       document.getElementById('root').innerHTML =
         '<pre style="color:#f87171;padding:24px;font-size:12px;font-family:monospace;white-space:pre-wrap">' + msg + '</pre>';
     }
@@ -187,7 +192,7 @@ This site is being migrated — open the editor to regenerate it.
       var s    = document.createElement('script');
       s.type   = 'module';
       s.src    = url;
-      s.onload = function () { hideLoading(); URL.revokeObjectURL(url); };
+      s.onload = function () { hideLoading(); URL.revokeObjectURL(url); setTimeout(function () { var r = document.getElementById('root'); notify(r && r.children.length ? 'ready' : 'error'); }, 600); };
       s.onerror = function () { showError('Module render error.'); URL.revokeObjectURL(url); };
       document.body.appendChild(s);
     }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Trash2, Globe, Calendar, PenLine, LayoutDashboard, Mail, ExternalLink } from 'lucide-react'
 import type { Tables } from '@/types/supabase'
@@ -59,6 +59,17 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
   const emoji   = TYPE_EMOJIS[site.type] ?? '📄'
   const hasCode = isReactCode(site.html)
 
+  // Only reveal the live preview once the site has actually rendered
+  // (the preview page posts a message); otherwise keep the gradient fallback.
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      const d = e.data
+      if (d?.type === 'adorable-preview' && d.siteId === site.id) setIframeOk(d.status === 'ready')
+    }
+    window.addEventListener('message', onMsg)
+    return () => window.removeEventListener('message', onMsg)
+  }, [site.id])
+
   const handleDelete = async (e: React.MouseEvent) => {
     e.stopPropagation()
     if (!confirm(`Delete "${site.name}"?`)) return
@@ -92,7 +103,6 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
               src={`/s/${site.id}?preview=1`}
               title="preview"
               loading="lazy"
-              onLoad={() => setIframeOk(true)}
               style={{
                 position: 'absolute',
                 top: 0,
@@ -111,7 +121,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
         {/* Hover overlay */}
         <div className={`absolute inset-0 bg-black/40 flex items-center justify-center transition-opacity ${hovering ? 'opacity-100' : 'opacity-0'}`}>
           <span className="text-xs font-semibold bg-white/20 backdrop-blur px-3 py-1.5 rounded-full flex items-center gap-1.5">
-            <LayoutDashboard className="w-3.5 h-3.5" /> Voir le dashboard
+            <LayoutDashboard className="w-3.5 h-3.5" /> Open dashboard
           </span>
         </div>
 

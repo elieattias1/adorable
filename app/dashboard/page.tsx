@@ -415,7 +415,7 @@ export default function DashboardPage() {
             onClick={() => setShowNewSite(true)}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:from-violet-500 hover:to-pink-500 text-white font-semibold text-sm transition-all shadow-lg shadow-violet-950/40"
           >
-            <Plus className="w-4 h-4" /> Nouveau site
+            <Plus className="w-4 h-4" /> New site
           </button>
         </div>
 
