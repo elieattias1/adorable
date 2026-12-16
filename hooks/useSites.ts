@@ -40,7 +40,16 @@ export function useSites() {
     setSites(prev => prev.filter(s => s.id !== id))
   }
 
-  return { sites, loading, error, createSite, deleteSite, refetch: fetchSites }
+  const setHidden = async (ids: string[], hidden: boolean) => {
+    setSites(prev => prev.map(s => (ids.includes(s.id) ? { ...s, hidden } as Site : s)))
+    await fetch('/api/sites', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids, hidden }),
+    })
+  }
+
+  return { sites, loading, error, createSite, deleteSite, setHidden, refetch: fetchSites }
 }
 
 // ─── useProfile ───────────────────────────────────────────────────────────────

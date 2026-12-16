@@ -277,7 +277,10 @@ export default function DashboardPage() {
   const router   = useRouter()
   const supabase = createClient()
 
-  const { sites, loading, createSite, deleteSite } = useSites()
+  const { sites: allSites, loading, createSite, deleteSite, setHidden } = useSites()
+  const [showHidden, setShowHidden] = useState(false)
+  const hiddenCount = allSites.filter((s: any) => s.hidden).length
+  const sites = showHidden ? allSites : allSites.filter((s: any) => !s.hidden)
   const { profile, startCheckout, openPortal }      = useProfile()
 
   const [showProfile,   setShowProfile]   = useState(false)
@@ -408,6 +411,11 @@ export default function DashboardPage() {
                 {sites.length === 0
                   ? 'No sites yet'
                   : `${sites.length} site${sites.length > 1 ? 's' : ''}`}
+                {hiddenCount > 0 && (
+                  <button onClick={() => setShowHidden(v => !v)} className="ml-2 text-violet-600 hover:underline">
+                    {showHidden ? 'Hide hidden sites' : `Show ${hiddenCount} hidden`}
+                  </button>
+                )}
               </p>
             )}
           </div>
@@ -467,6 +475,7 @@ export default function DashboardPage() {
                   setToast({ msg: 'Site deleted', type: 'success' })
                 }}
                 onViewSubmissions={id => setSubmissionsSite({ id, name: site.name })}
+                onToggleHidden={(id, hidden) => setHidden([id], hidden)}
               />
             ))}
             <button

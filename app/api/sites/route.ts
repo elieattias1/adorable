@@ -35,9 +35,14 @@ export async function GET() {
     return acc
   }, {})
 
+  const hiddenIds = new Set<string>(
+    Array.isArray(user.user_metadata?.hidden_site_ids) ? user.user_metadata.hidden_site_ids : []
+  )
+
   const sitesWithCounts = (sites ?? []).map(s => ({
     ...s,
     unread_submissions: unreadBySite[s.id] ?? 0,
+    hidden: hiddenIds.has(s.id),
   }))
 
   return NextResponse.json({ sites: sitesWithCounts })
@@ -106,4 +111,29 @@ export async function DELETE(req: NextRequest) {
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json({ success: true })
+}
+
+// PATCH /api/sites — hide or unhide sites on the dashboard (stored on the user, no schema change)
+// Body: { ids: string[], hidden: boolean }
+export async function PATCH(req: NextRequest) {
+  const supabase = await createServerSupabaseClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+  const body = await req.json().catch(() => null)
+  const ids: string[] = Array.isArray(body?.ids) ? body.ids.filter((x: unknown) => typeof x === 'string') : []
+  if (!ids.length || typeof body?.hidden !== 'boolean') {
+    return NextResponse.json({ error: 'ids[] and hidden required' }, { status: 400 })
+  }
+
+  const current = new Set<string>(
+    Array.isArray(user.user_metadata?.hidden_site_ids) ? user.user_metadata.hidden_site_ids : []
+  )
+  for (const id of ids) body.hidden ? current.add(id) : current.delete(id)
+
+  const { error } = await supabaseAdmin.auth.admin.updateUserById(user.id, {
+    user_metadata: { ...user.user_metadata, hidden_site_ids: [...current] },
+  })
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  return NextResponse.json({ hidden_site_ids: [...current] })
 }

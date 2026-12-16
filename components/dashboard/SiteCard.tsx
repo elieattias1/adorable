@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Trash2, Globe, Calendar, PenLine, LayoutDashboard, Mail, ExternalLink } from 'lucide-react'
+import { Trash2, Globe, Calendar, PenLine, LayoutDashboard, Mail, ExternalLink, EyeOff, Eye } from 'lucide-react'
 import type { Tables } from '@/types/supabase'
 
 type Site = Tables<'sites'>
@@ -34,8 +34,9 @@ const TYPE_EMOJIS: Record<string, string> = {
 const SCALE = 0.22
 
 interface SiteCardProps {
-  site: Site & { unread_submissions?: number }
+  site: Site & { unread_submissions?: number; hidden?: boolean }
   onDelete: (id: string) => void
+  onToggleHidden?: (id: string, hidden: boolean) => void
   onViewSubmissions?: (siteId: string) => void
 }
 
@@ -49,7 +50,7 @@ function isReactCode(html: string | null): boolean {
   return !t.startsWith('{') && !t.startsWith('[')
 }
 
-export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCardProps) {
+export default function SiteCard({ site, onDelete, onViewSubmissions, onToggleHidden }: SiteCardProps) {
   const router   = useRouter()
   const [deleting,  setDeleting]  = useState(false)
   const [hovering,  setHovering]  = useState(false)
@@ -153,7 +154,7 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
                   className="flex items-center gap-1 text-[11px] font-semibold text-violet-700 bg-violet-50 border border-violet-200 px-1.5 py-0.5 rounded-full hover:bg-violet-100 transition-colors"
                 >
                   <Mail className="w-2.5 h-2.5" />
-                  {site.unread_submissions} nouveau{site.unread_submissions > 1 ? 'x' : ''}
+                  {site.unread_submissions} new
                 </button>
               )}
             </div>
@@ -194,6 +195,16 @@ export default function SiteCard({ site, onDelete, onViewSubmissions }: SiteCard
             >
               <PenLine className="w-3.5 h-3.5" />
             </button>
+
+            {onToggleHidden && (
+              <button
+                onClick={e => { e.stopPropagation(); onToggleHidden(site.id, !site.hidden) }}
+                className={`p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all ${hovering ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                title={site.hidden ? 'Show on dashboard' : 'Hide from dashboard'}
+              >
+                {site.hidden ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+              </button>
+            )}
 
             <button
               onClick={handleDelete}
