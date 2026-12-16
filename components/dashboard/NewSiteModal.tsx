@@ -76,7 +76,9 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
       .order('quality_score', { ascending: false, nullsFirst: false })
       .limit(200)
       .then(({ data }) => {
-        setTemplates((data as ScrapedTemplate[]) ?? [])
+        // US-facing gallery: leave out the scraped French reference sites.
+        const FRENCH = new Set(['Boulangerie', 'Pâtisserie', 'Patisserie', 'Immobilier', 'Association'])
+        setTemplates(((data as ScrapedTemplate[]) ?? []).filter(t => !FRENCH.has(t.industry)))
         setTplLoading(false)
       })
   }, [open])
