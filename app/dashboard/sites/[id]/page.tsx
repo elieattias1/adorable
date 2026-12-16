@@ -183,7 +183,7 @@ function SEOSection({ site, onSave }: { site: Site; onSave: (p: object) => Promi
           <div className="bg-white rounded-lg p-4 font-sans">
             <div className="text-xs text-gray-400 mb-1 flex items-center gap-1">
               <div className="w-4 h-4 rounded-full bg-gray-200 flex-shrink-0" />
-              <span>Your site · sitebot.vercel.app</span>
+              <span>Your site · adorable.click</span>
             </div>
             <div className="text-[#1a0dab] text-[18px] font-normal leading-tight mb-0.5 hover:underline cursor-pointer">{title || '(Untitled)'}</div>
             <div className="text-gray-600 text-sm leading-snug line-clamp-2">{desc || '(No description provided)'}</div>
@@ -194,7 +194,7 @@ function SEOSection({ site, onSave }: { site: Site; onSave: (p: object) => Promi
           <div className="border border-gray-200 rounded-lg overflow-hidden font-sans bg-white">
             <div className="h-24 bg-gradient-to-br from-violet-500 to-pink-500 flex items-center justify-center text-white/50 text-sm">OG image (1200×630)</div>
             <div className="px-3 py-2.5 border-t border-gray-200">
-              <div className="text-[11px] text-gray-500 uppercase mb-0.5">SITEBOT.VERCEL.APP</div>
+              <div className="text-[11px] text-gray-500 uppercase mb-0.5">ADORABLE.CLICK</div>
               <div className="text-sm font-semibold text-gray-900 leading-tight truncate">{title || '(Untitled)'}</div>
               <div className="text-xs text-gray-500 truncate">{desc || '(No description)'}</div>
             </div>

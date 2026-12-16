@@ -78,7 +78,7 @@ export default function NewSiteModal({ open, onClose, onCreateSite, onPlanLimit 
       .then(({ data }) => {
         // US-facing gallery: leave out the scraped French reference sites.
         const FRENCH = new Set(['Boulangerie', 'Pâtisserie', 'Patisserie', 'Immobilier', 'Association'])
-        setTemplates(((data as ScrapedTemplate[]) ?? []).filter(t => !FRENCH.has(t.industry)))
+        setTemplates(((data as ScrapedTemplate[]) ?? []).filter(t => !FRENCH.has(t.industry) && !!t.screenshot_url))
         setTplLoading(false)
       })
   }, [open])

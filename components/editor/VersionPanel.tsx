@@ -68,7 +68,7 @@ export default function VersionPanel({ versions, isPro, onRestore, onClose, onUp
                       <div className="flex items-center gap-1.5">
                         {isLocked && <Lock className="w-3 h-3 text-yellow-500 flex-shrink-0" />}
                         <p className="text-xs font-medium text-gray-900 truncate">
-                          {v.note || `Version ${versions.length - i}`}
+                          {(v.note || '').replace(/[*_`#>]/g, '').replace(/^[^A-Za-z0-9]+/, '').trim() || `Version ${versions.length - i}`}
                         </p>
                       </div>
                       <p className="text-[11px] text-gray-400 mt-0.5">{formatDate(v.created_at)}</p>
